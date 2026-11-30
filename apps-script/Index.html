@@ -270,7 +270,7 @@
     .search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--ink-3)}
     .search .input{padding-left:44px;background:var(--surface)}
     .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md,14px);padding:4px;gap:2px}
-    .seg button{flex:1;border:0;background:none;padding:9px 14px;border-radius:var(--r-sm,10px);font-weight:800;font-size:13px;color:var(--ink-3);cursor:pointer;white-space:nowrap;transition:.2s}
+    .seg button{flex:1;border:0;background:none;min-height:44px;padding:9px 14px;border-radius:var(--r-sm,10px);font-weight:800;font-size:13px;color:var(--ink-3);cursor:pointer;white-space:nowrap;transition:.2s}
     .seg button.on{background:var(--surface-solid);color:var(--ink);box-shadow:0 2px 0 var(--line-2),0 4px 10px -4px rgba(0,0,0,.15)}
 
     /* ---------- Kartītes ---------- */
@@ -305,7 +305,7 @@
     .note{margin:0 18px 14px 22px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);font-size:14px;color:var(--ink-2);white-space:pre-wrap;word-break:break-word}
     .note b{color:var(--ink)}
     .links{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px 22px}
-    .chip-link{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:var(--r-sm,10px);background:var(--brand-soft);color:var(--brand);text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 2px 0 rgba(29,95,143,.18);transition:transform .1s}
+    .chip-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border-radius:var(--r-sm,10px);background:var(--brand-soft);color:var(--brand);text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 2px 0 rgba(29,95,143,.18);transition:transform .1s}
     .chip-link:active{transform:translateY(2px);box-shadow:none}
     .chip-link.map{background:var(--sand-soft);color:var(--sand-2);box-shadow:0 2px 0 rgba(154,100,32,.18)}
 
@@ -467,7 +467,7 @@
       .tab-ind{top:6px;bottom:calc(6px + env(safe-area-inset-bottom));background:var(--brand-soft);box-shadow:none}
       .tab{flex-direction:column;gap:3px;padding:8px 2px 7px;font-size:11.5px;min-height:56px}
       .tab svg{display:block;width:22px;height:22px}
-      .tab .count{position:absolute;top:4px;left:calc(50% + 6px);min-width:19px;height:19px;font-size:10.5px;padding:0 5px;box-shadow:0 0 0 2px var(--surface-solid)}
+      .tab .count{position:absolute;top:4px;left:calc(50% + 6px);min-width:19px;height:19px;font-size:11px;padding:0 5px;box-shadow:0 0 0 2px var(--surface-solid)}
 
       main{padding:14px 14px 24px}
       .view-head{margin:2px 2px 12px}
@@ -832,7 +832,7 @@
     :root[data-theme="dark"] .pill.done{color:#5fd08a!important}
     .seg,.kind-filter,#filterSeg{border-radius:var(--r-sm,10px)!important;padding:4px}
     .xl-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:var(--r-pill,999px);background:var(--ink,#17201c);color:var(--bg,#fff);font:inherit;font-weight:800;font-size:14px;cursor:pointer;flex:none}.xl-btn:disabled{opacity:.5}
-    .seg button,.kind-filter button,#filterSeg button{border-radius:var(--r-xs,7px)!important;min-height:36px}
+    .seg button,.kind-filter button,#filterSeg button{border-radius:var(--r-xs,7px)!important;min-height:44px}
     .stat .badge{display:none!important}
     .stat{padding:16px!important}
     .stats{gap:12px!important}
