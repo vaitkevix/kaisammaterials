@@ -898,6 +898,129 @@
         /* Bez 3D maisa un sniegpārslām — tāpat kā Izvešanā */
     .hero .scene,.shadow3d,.sack,.float-flake,#flakes{display:none!important}
     .lock .ic{animation:none!important}
+
+    /* ===== 2026-12-04: Izvešanas iespējas — labošana, vēsture, termiņi, vairākas bildes, karte, AI, atskaite. © VAITKEVIX, SIA ===== */
+    .dlg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(10,16,22,.55);backdrop-filter:blur(3px)}
+    .dlg[hidden]{display:none}
+    .dlg-box{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border-radius:var(--r-lg,20px);background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow-hi)}
+    .dlg-box h3{margin:0 0 6px;font-size:18px;font-weight:800}
+    .dlg-box>p{margin:0 0 14px;color:var(--ink-2);font-size:14px}
+    .dlg-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+    .dlg-actions .btn{min-height:48px}
+    .dlg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .btn-ghost{background:var(--surface-2);color:var(--ink);border:1px solid var(--line-2)}
+    .btn-danger{color:#fff;background:linear-gradient(180deg,#ef4444,#c02626)}
+    .btn-wa{color:#fff;background:#1fa855;text-decoration:none}
+    .share-text{min-height:110px;font-size:14px}
+    .share-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.share-opts .btn{min-height:46px;flex:1}
+    .switch-row{position:relative;display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--line-2);cursor:pointer}
+    .switch-row .st{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+    .switch-row b{font-size:14.5px;font-weight:800}.switch-row small{font-size:12.5px;color:var(--ink-3);font-weight:600}
+    .switch-row input{position:absolute;opacity:0;width:1px;height:1px}
+    .sw{flex:none;position:relative;width:52px;height:32px;border-radius:var(--r-pill,999px);background:var(--line-2);transition:background .2s}
+    .sw::after{content:'';position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+    .switch-row input:checked + .sw{background:#ef4444}.switch-row input:checked + .sw::after{transform:translateX(20px)}
+    .switch-row input:focus-visible + .sw{outline:3px solid var(--brand-soft)}
+    .switch-row:has(input:checked){border-color:#ef4444;background:rgba(239,68,68,.09)}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 18px 12px 22px}
+    .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-pill,999px);font-size:11.5px;font-weight:800;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
+    .tag svg{width:12px;height:12px}
+    .tag.urgent,.tag.w3{background:rgba(239,68,68,.14);color:#dc2626}.tag.w2{background:rgba(245,158,11,.17);color:#b45309}
+    .pill.cancel{background:var(--surface-2);color:var(--ink-3)}
+    .task.is-cancel{opacity:.72}
+    .task.is-hilite{outline:3px solid var(--brand);outline-offset:2px}
+    details.hist{margin:0 18px 14px 22px}
+    details.hist summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:800;color:var(--ink-3);min-height:32px}
+    details.hist summary::-webkit-details-marker{display:none}
+    details.hist[open] summary{color:var(--brand)}
+    details.hist ol{list-style:none;margin:8px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line)}
+    details.hist li{position:relative;margin:0 0 7px;font-size:12.5px;line-height:1.35;color:var(--ink-2)}
+    details.hist li::before{content:'';position:absolute;left:-17px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+    details.hist li small{display:block;color:var(--ink-3);font-size:11px}
+    .tl{display:flex;align-items:flex-start;margin:0 18px 14px 22px}
+    .tl-s{flex:1;position:relative;text-align:center;font-size:11.5px;font-weight:800;color:var(--ink-3);padding-top:17px;min-width:0;line-height:1.2}
+    .tl-s::before{content:'';position:absolute;top:2px;left:50%;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--surface-solid);border:2px solid var(--line-2);box-sizing:border-box;z-index:1}
+    .tl-s::after{content:'';position:absolute;top:6.5px;left:-50%;right:50%;height:2px;background:var(--line-2)}
+    .tl-s:first-child::after{display:none}
+    .tl-s.ok{color:var(--ink-2)}.tl-s.ok::before{background:var(--brand);border-color:var(--brand)}
+    .tl-s.ok::after,.tl-s.warn::after,.tl-s.bad::after{background:var(--brand)}
+    .tl-s.warn{color:#b45309}.tl-s.warn::before{background:#d97706;border-color:#d97706}
+    .tl-s.bad{color:#b91c1c}.tl-s.bad::before{background:#dc2626;border-color:#dc2626}
+    .tl-s.now::before{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+    .tl-s small{display:block;margin-top:2px;font-weight:600;font-size:10.5px;color:var(--ink-3)}
+    .mdrop input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+    .mdrop .mthumbs{display:none;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:10px}
+    .mdrop.some .mthumbs{display:grid}
+    .mdrop.full .drop-empty{display:none}
+    .mdrop.busy .drop-empty{opacity:.6;pointer-events:none}
+    .mthumb{position:relative;aspect-ratio:1;border-radius:var(--r-md,14px);overflow:hidden;background:#000}
+    .mthumb img{display:block;width:100%;height:100%;object-fit:cover}
+    .mthumb .rm{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;display:grid;place-items:center}
+    .pgroup{margin:0 18px 12px 22px}
+    .pgroup .pl{font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+    .pthumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+    .pthumbs::-webkit-scrollbar{display:none}
+    .pthumbs .ph{position:relative;flex:none;width:96px;height:96px;border-radius:var(--r-md,14px);overflow:hidden;background:var(--surface-2);border:1px solid var(--line)}
+    .pthumbs .ph img{width:100%;height:100%;object-fit:cover;display:block}
+    .pthumbs .ph .rm{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.62);color:#fff;cursor:pointer;display:grid;place-items:center}
+    .pthumbs .ph .rm svg{width:13px;height:13px}
+    .recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px}
+    .recent[hidden]{display:none}
+    .recent .rl{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--ink-3)}
+    .recent .rl svg{width:14px;height:14px}
+    .recent .rc,.recent .nc{border:1px solid var(--line-2);background:var(--surface-2);color:var(--ink-2);border-radius:var(--r-pill,999px);padding:7px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:34px}
+    .recent .nc{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+    .recent .nb,.link-btn{border:0;background:none;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:800;color:var(--brand);cursor:pointer;text-decoration:underline}
+    .ac-opt.new{border-bottom:1px dashed var(--line-2)}
+    .ac-opt.new small{opacity:.6}
+    .spinner.sm{width:14px;height:14px;border-width:2px}
+    .sort-seg{margin-bottom:8px}
+    .sort-seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px}
+    .sort-seg svg{width:15px;height:15px}
+    .sort-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 4px 14px;font-size:12.5px;font-weight:600;color:var(--ink-3)}
+    .sort-info svg{width:14px;height:14px;flex:none}
+    .map-card{padding:0;overflow:hidden;margin-bottom:14px;position:relative}
+    .map-card[hidden]{display:none}
+    #map{height:min(62vh,520px);width:100%;background:#dfe7e2}
+    .map-msg{position:absolute;left:10px;right:10px;bottom:10px;z-index:500;padding:9px 12px;border-radius:var(--r-md,14px);background:rgba(22,30,27,.82);color:#fff;font-size:12.5px;font-weight:700;text-align:center}
+    .map-msg[hidden]{display:none}
+    .mp{min-width:200px;font-family:inherit}.mp b{display:block;font-size:14px;margin-bottom:2px}.mp small{display:block;color:#5b6660;font-weight:600}
+    .mp .tags{margin:6px 0 0}.mp-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mp-b .chip-link{min-height:40px;padding:7px 12px;font-size:13px}
+    .leaflet-popup-content-wrapper{border-radius:var(--r-lg,20px)}
+    .od-card{margin-bottom:14px;border-left:4px solid #dc2626}
+    .od-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:800;font-size:15px}
+    .od-h svg{width:16px;height:16px;color:#dc2626}
+    .od-h small{font-weight:600;color:var(--ink-3);font-size:12.5px}
+    .od-n{background:#dc2626;color:#fff;border-radius:var(--r-pill,999px);padding:1px 9px;font-size:12.5px}
+    .od-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+    .od-row:first-of-type{margin-top:10px}
+    .od-a{min-width:0}.od-a b{display:block;font-size:14px;overflow-wrap:anywhere}.od-a small{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+    .od-row .tag{flex:none}
+    .ai-note{margin-top:10px;padding:9px 12px;border-radius:var(--r-md,14px);font-size:13.5px;line-height:1.45;background:var(--brand-soft);border:1px solid var(--line-2);color:var(--ink)}
+    .ai-note[hidden]{display:none}
+    .ai-note.ok{background:var(--green-soft)}.ai-note.warn{background:var(--amber-soft)}
+    .ai-ask{display:flex;gap:8px}.ai-ask .input{flex:1;min-width:0}.ai-ask .btn{flex:none;width:auto;padding:0 16px;min-height:50px}
+    .ai-answer{margin-top:10px;padding:12px 14px;border-radius:var(--r-md,14px);background:var(--brand-soft);border:1px solid var(--line);font-size:14px;line-height:1.5;white-space:pre-wrap}
+    .ai-only[hidden]{display:none!important}
+    .ai-row{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+    .speed-grid,.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+    .speed-grid div,.cmp-grid div{padding:10px;border-radius:var(--r-md,14px);background:var(--surface-2);border:1px solid var(--line);text-align:center;min-width:0}
+    .speed-grid b,.cmp-grid b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+    .speed-grid small,.cmp-grid small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:700}
+    .cmp-grid .d{font-size:12px;font-weight:800}.cmp-grid .d.up{color:var(--green)}.cmp-grid .d.down{color:var(--red)}
+    .fc-nums{display:flex;gap:28px;margin-top:4px}.fc-nums b{display:block;font-size:26px;font-weight:800}.fc-nums small{color:var(--ink-2);font-size:12.5px}
+    .day-card{margin-bottom:12px;padding:14px;border-radius:var(--r-lg,20px);border:1px solid var(--line);background:var(--surface-2)}
+    .day-card h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:800}
+    .day-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+    .day-nums div{padding:8px;border-radius:var(--r-md,14px);background:var(--surface-solid);border:1px solid var(--line);text-align:center}
+    .day-nums b{display:block;font-size:19px;font-weight:800}.day-nums small{font-size:11px;font-weight:700;color:var(--ink-3)}
+    .day-card ul{margin:6px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink-2)}
+    .seg button.mine{flex:none}
+    .tb-row{display:flex;gap:8px;align-items:stretch}.tb-row .seg{flex:1;min-width:0}
+    .mine-btn{flex:none;min-height:44px;padding:0 14px;border-radius:var(--r-md,14px);border:1px solid var(--line-2);background:var(--surface-2);font-weight:800;font-size:13px;color:var(--ink-3);cursor:pointer}
+    .mine-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+    .stat-acts{display:flex;justify-content:flex-end;margin:-4px 0 14px}
+    @media (max-width:520px){.dlg-row{grid-template-columns:1fr}.sort-seg button{font-size:12px;padding:9px 2px;gap:4px}.sort-seg svg{width:13px;height:13px}.cmp-grid,.speed-grid{gap:6px}.cmp-grid b,.speed-grid b{font-size:17px}}
   </style>
 
 <!--SH-THEME--><link rel="stylesheet" href="sh-theme.css?v=4"><script>/*SH tēma: kopīga ar portālu (sh_theme), mainās uzreiz*/(function(d){d.setAttribute("data-sh","kais");function a(t){d.setAttribute("data-theme",t==="dark"?"dark":"light")}try{a(localStorage.getItem("sh_theme"))}catch(e){}addEventListener("storage",function(e){if(e.key==="sh_theme")a(e.newValue)});addEventListener("message",function(e){var m=e.data;if(e.origin===location.origin&&m&&m.sh==="theme")a(m.t)})})(document.documentElement)</script><!--/SH-THEME-->
@@ -1020,6 +1143,9 @@
       <p>Norādiet, kur, kādu materiālu un cik maisu piegādāt.</p>
     </div>
     <form id="taskForm" class="card panel" onsubmit="handleFormSubmit(event)" novalidate>
+      <div class="ai-row ai-only" hidden>
+        <button type="button" class="chip-link" id="aiMsgBtn" onclick="aiFromMsg()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg> Pieteikt no ziņas (AI)</button>
+      </div>
       <div class="field">
         <label class="label" for="address">Adrese</label>
         <div class="ac" id="ac">
@@ -1033,6 +1159,8 @@
           <div class="ac-list" id="acList" role="listbox"></div>
           <select id="address" hidden><option value=""></option></select>
         </div>
+        <div class="recent" id="recentAddr" hidden></div>
+        <div class="recent" id="nearAddr" hidden></div>
       </div>
       <div class="field">
         <label class="label" for="requester">Pasūtītājs</label>
@@ -1055,8 +1183,16 @@
         <div class="qty-foot"><div class="quick" id="quickQty"></div><span class="kg-hint" id="kgHint"></span></div>
       </div>
       <div class="field">
-        <span class="label">Bilde <span class="opt">· nav obligāti</span></span>
+        <label class="switch-row" for="urgent"><span class="st"><b>Steidzami</b><small>Kurjers redzēs pieteikumu saraksta augšā</small></span><input type="checkbox" id="urgent"><span class="sw" aria-hidden="true"></span></label>
+      </div>
+      <div class="field">
+        <label class="label" for="deadline">Piegādāt līdz <span class="opt">· nav obligāti, citādi 3 dienu laikā</span></label>
+        <input type="date" id="deadline" class="input">
+      </div>
+      <div class="field">
+        <span class="label">Bildes <span class="opt">· nav obligāti, līdz 5</span></span>
         <div id="dz-new"></div>
+        <div class="ai-note" id="aip_new" hidden></div>
       </div>
       <div class="field" style="margin-bottom:24px">
         <label class="label" for="comment">Komentārs <span class="opt">· nav obligāti</span></label>
@@ -1065,7 +1201,7 @@
       <button type="submit" id="submitBtn" class="btn btn-primary btn-block">Nosūtīt pieteikumu</button>
     </form>
     <details class="card" id="regCard" style="margin-top:16px;padding:16px 18px" ontoggle="if(this.open)regLoad()">
-      <summary style="cursor:pointer;font-weight:800">🔁 Sezonas pieteikumi <small style="font-weight:600;color:var(--ink-3)">· ziemā ik N dienas vai pēc sniega izsaukuma</small></summary>
+      <summary style="cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg> Sezonas pieteikumi <small style="font-weight:600;color:var(--ink-3)">· ziemā ik N dienas vai pēc sniega izsaukuma</small></summary>
       <div id="regBody" style="margin-top:12px">Lādē…</div>
     </details>
   </section>
@@ -1085,15 +1221,20 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input class="input" id="searchInput" placeholder="Meklēt adresi, pasūtītāju, materiālu, ID…" oninput="onSearch(this.value)">
       </div>
-      <div class="seg" id="filterSeg">
-        <button class="on" data-f="all" onclick="setFilter('all')">Visi</button>
-        <button data-f="pending" onclick="setFilter('pending')">Gaida</button>
-        <button data-f="done" onclick="setFilter('done')">Piegādāti</button>
+      <div class="tb-row">
+        <div class="seg" id="filterSeg">
+          <button class="on" data-f="all" onclick="setFilter('all')">Visi</button>
+          <button data-f="pending" onclick="setFilter('pending')">Gaida</button>
+          <button data-f="done" onclick="setFilter('done')">Piegādāti</button>
+          <button data-f="cancelled" onclick="setFilter('cancelled')">Atcelti</button>
+        </div>
+        <button type="button" class="mine-btn" id="mineBtn" onclick="toggleMine()" aria-pressed="false" title="Tikai mani pieteikumi">Mani</button>
       </div>
       <button class="xl-btn" id="xlBtn" onclick="exportXlsx()" title="Lejupielādēt redzamos pieteikumus Excel failā">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Excel
       </button>
     </div>
+    <div id="odBox"></div>
     <div class="list" id="tasksContainer"></div>
   </section>
 
@@ -1103,6 +1244,9 @@
       <h2>Gaidošās piegādes</h2>
       <p>Atveriet pieteikumu un atzīmējiet piegādi.</p>
     </div>
+    <div id="sortBar"></div>
+    <div id="sortInfo"></div>
+    <div class="card map-card" id="mapWrap" hidden><div id="map"></div><div class="map-msg" id="mapMsg" hidden></div></div>
     <div id="carrierContainer"></div>
   </section>
 
@@ -1115,6 +1259,11 @@
     <div class="stat-filters">
       <select class="select" id="statYear" onchange="state.statYear=+this.value;state.statMonth='all';renderStatsView()"></select>
       <select class="select" id="statMonth" onchange="state.statMonth=this.value;renderStatsView()"></select>
+    </div>
+    <div class="stat-acts">
+      <button type="button" class="xl-btn" id="pdfBtn" onclick="exportPdf()" title="Atskaite par izvēlēto periodu — drukā izvēlieties «Saglabāt kā PDF»">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg><span id="pdfLabel">Atskaite PDF</span>
+      </button>
     </div>
     <div id="statsTop"><div class="skel"></div></div>
     <div class="card section-card" id="addrCard">
@@ -1146,6 +1295,8 @@
   <div class="viewer-body" id="viewerBody"></div>
 </div>
 
+<div class="dlg" id="dlg" hidden onclick="if(event.target===this)dlgClose(false)"><div class="dlg-box" id="dlgBox" role="dialog" aria-modal="true"></div></div>
+
 <div class="toasts" id="toasts"></div>
 
 <script>
@@ -1170,7 +1321,8 @@
   const PAGE = 25;
   const state = { addresses:[], people:[], sia:[], phones:{}, tasks:[], loaded:false, filter:'all', q:'', unlocked:false, tab:'new-task',
                   limit:PAGE, sig:'', loading:false, lastLoad:0, material:MATERIALS[0],
-                  statYear:null, statMonth:'all', addrQ:'', statsDirty:true, addrRows:[] };
+                  statYear:null, statMonth:'all', addrQ:'', statsDirty:true, addrRows:[],
+                  newAddr:'', mine:false, ai:false, aiA:null, aiSum:{}, carrierSort:'new', routeI:0 };
   const photos = {};
   let processing = 0;
   const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1213,7 +1365,7 @@
   function meKais(){ try { return JSON.parse(localStorage.getItem('shx_kais_user') || 'null') || {}; } catch(e){ return {}; } }
   const PROB_REASONS = ['Nav kur nolikt', 'Slēgts / nav piekļuves', 'Nav materiāla', 'Cits'];
   function probHtml(t){
-    return (t.problem ? `<div class="note" style="border-left:3px solid var(--red,#dc2626)"><b>⚠ Problēma:</b> ${esc(t.problem)}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank">bilde</a>` : ''}</div>` : '')
+    return (t.problem ? `<div class="note" style="border-left:3px solid var(--red,#dc2626)"><b>Problēma:</b> ${esc(t.problem)}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank">bilde</a>` : ''}</div>` : '')
       + (t.cancelled && isCancelled(t) ? `<div class="note"><b>Atcelts:</b> ${esc(t.cancelled)}</div>` : '');
   }
   function probForm(t){
@@ -1443,9 +1595,10 @@
   }
 
   function clearPhoto(key){
-    delete photos[key];
+    delete photos[key]; delete photoT[key];
     const dz = document.getElementById('dz_' + key);
     if (!dz) return;
+    if (dz.classList.contains('mdrop')){ aiNoteClear(key); return renderThumbs(key); }
     dz.classList.remove('has');
     dz.querySelector('input[type=file]').value = '';
     dz.querySelector('img').removeAttribute('src');
@@ -1496,7 +1649,7 @@
       inp.addEventListener('blur', () => setTimeout(() => { close(); commit(); }, 150));
       document.getElementById('acClear').addEventListener('click', () => { clear(); inp.focus(); render(); });
       list.addEventListener('mousedown', e => e.preventDefault());
-      list.addEventListener('click', e => { const b = e.target.closest('.ac-opt'); if (b) pick(shown[+b.dataset.i]); });
+      list.addEventListener('click', e => { const b = e.target.closest('.ac-opt'); if (!b) return; if (b.dataset.new) pickNew(); else pick(shown[+b.dataset.i]); });
     }
     function ready(){
       items = state.addresses.map(a => ({ a, n: norm(a) }));
@@ -1524,10 +1677,13 @@
       const res = match(q);
       shown = res.slice(0, MAX).map(r => r.a);
       act = shown.length ? 0 : -1;
-      list.innerHTML = shown.length
+      // 2026-12-04: vienreizēja adrese (nav Mājas lietas objektos) — tikai šim pieteikumam (kā Izvešanā)
+      const raw = q.trim().replace(/\s+/g, ' '), newOpt = raw.length >= 4 && items.length && !items.some(it => it.n === norm(raw))
+        ? `<button type="button" class="ac-opt new" data-new="1" role="option"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><b>Jauna adrese:</b> ${esc(raw)} <small>· tikai šim pieteikumam</small></span></button>` : '';
+      list.innerHTML = newOpt + (shown.length
         ? shown.map((a, i) => `<button type="button" class="ac-opt${i === act ? ' act' : ''}" data-i="${i}" role="option">${pinSvg}<span>${highlight(a, q)}</span></button>`).join('')
           + (res.length > MAX ? `<div class="ac-more">Vēl ${res.length - MAX} — rakstiet precīzāk</div>` : '')
-        : `<div class="ac-empty">${items.length ? 'Nekas netika atrasts. Pārbaudiet rakstību.' : 'Adrešu saraksts vēl nav ielādēts.'}</div>`;
+        : newOpt ? '' : `<div class="ac-empty">${items.length ? 'Nekas netika atrasts. Pārbaudiet rakstību.' : 'Adrešu saraksts vēl nav ielādēts.'}</div>`);
       open();
     }
     function onKey(e){
@@ -1546,7 +1702,13 @@
       inp.value = a; setValue(a); close();
       wrap.classList.add('has-text');
     }
-    function setValue(a){ sel.value = a; wrap.classList.toggle('picked', !!a); }
+    function pickNew(){ const a = inp.value.trim().replace(/\s+/g, ' '); state.newAddr = a; pick(a); inp.blur(); }
+    function set(a){ inp.value = a || ''; setValue(a || ''); wrap.classList.toggle('has-text', !!a); close(); }
+    function setValue(a){
+      if (a && ![].some.call(sel.options, o => o.value === a)) sel.add(new Option(a, a));
+      sel.value = a; wrap.classList.toggle('picked', !!a);
+      if (window.nearRender) nearRender();
+    }
     // Ja ierakstītais precīzi atbilst vienai adresei (vai atrasta tikai viena) — izvēlas to
     function commit(){
       if (sel.value || !inp.value.trim()) return;
@@ -1556,14 +1718,16 @@
     function clear(){ inp.value = ''; setValue(''); wrap.classList.remove('has-text'); close(); }
     function open(){ wrap.classList.add('open'); inp.setAttribute('aria-expanded', 'true'); }
     function close(){ wrap.classList.remove('open'); inp.setAttribute('aria-expanded', 'false'); }
-    return { init, ready, clear, commit };
+    return { init, ready, clear, commit, set };
   })();
 
   // ---------- Sākums ----------
   window.onload = function(){
     document.body.dataset.tab = state.tab;
     AddrSearch.init();
-    document.getElementById('dz-new').innerHTML = dropzone('new');
+    document.getElementById('dz-new').innerHTML = mdropzone('new');
+    { const dl = document.getElementById('deadline'), d0 = new Date(); dl.min = isoDay(d0); dl.max = isoDay(addDaysD(d0, 14)); }
+    loadGeo();
     document.getElementById('unitLbl').textContent = UNIT;
     document.getElementById('bagInfo').textContent = '1 maiss = ' + BAG_KG + ' kg';
     document.getElementById('quickQty').innerHTML = QTY_QUICK.map(n => `<button type="button" data-n="${n}" onclick="setQty(${n})">${n} ${bagWord(n)}</button>`).join('');
@@ -1584,7 +1748,7 @@
     Flakes.start();
     initHeroPause();
     google.script.run
-      .withSuccessHandler(setupDropdowns)
+      .withSuccessHandler(d => window.setupDropdowns(d))
       .withFailureHandler(err => toast('Neizdevās ielādēt sarakstus: ' + err.message, 'err'))
       .getInitialData();
     loadTasks();
@@ -1628,6 +1792,8 @@
     moveTabInd();
     if (id !== 'new-task' && Date.now() - state.lastLoad > 20000) loadTasks();
     if (id === 'analytics' && state.statsDirty) renderStatsView();
+    if (id === 'new-task' && state.addresses.length) nearInit(false);
+    if (id === 'carrier' && LMAP) setTimeout(() => LMAP.invalidateSize(), 60);
   }
 
   let searchTimer;
@@ -1652,7 +1818,11 @@
     document.getElementById('address').innerHTML = opts(state.addresses, '');
     AddrSearch.ready();
     document.getElementById('requester').innerHTML = opts(state.people, 'Izvēlieties pasūtītāju');
-    if (state.loaded){ renderTaskList(); renderCarrierList(); }
+    state.ai = !!data.ai;
+    document.querySelectorAll('.ai-only').forEach(e => { e.hidden = !state.ai; });
+    restoreMe();
+    if (state.tab === 'new-task') nearInit(false);
+    if (state.loaded){ renderTaskList(); renderCarrierList(); if (state.tab === 'analytics') renderStatsView(); }
   }
 
   function stepQty(d){
@@ -1683,18 +1853,27 @@
     if (!qty || num(qty) <= 0) return toast('Norādiet maisu skaitu', 'err');
     if (processing > 0) return toast('Bilde vēl tiek apstrādāta, uzgaidiet', 'err');
 
+    // Brīdinājums: šai adresei jau ir nepiegādāts pieteikums (kā Izvešanā)
+    const dup = state.tasks.find(t => !isDone(t) && !isCancelled(t) && anorm(t.address) === anorm(address));
+    if (!dup) return sendTask(address, requester, material, qty);
+    ask({ title: 'Šai adresei jau ir nepiegādāts pieteikums',
+      html: `<b>${esc(dup.address)}</b><br>${esc(dup.date)} · ${esc(matOf(dup))} · ${esc(q(ordered(dup)))} · ${esc(dup.requester)}<br><br>Vai tiešām nosūtīt vēl vienu?`,
+      ok: 'Sūtīt tāpat', cancel: 'Nesūtīt' }).then(yes => { if (yes) sendTask(address, requester, material, qty); });
+  }
+  function sendTask(address, requester, material, qty){
     const btn = document.getElementById('submitBtn');
     setBusy(btn, true, 'Saglabā…');
-
-    google.script.run
+    stampPhotos('new', address).then(list => google.script.run
       .withSuccessHandler(res => {
         setBusy(btn, false, 'Nosūtīt pieteikumu');
         if (res && res.status === 'success'){
           Flakes.burst(btn);
           toast('Pieteikums izveidots');
+          rememberMe(requester, address);
           document.getElementById('taskForm').reset();
-          AddrSearch.clear();
+          AddrSearch.clear(); state.newAddr = '';
           clearPhoto('new');
+          restoreMe(); nearRender();
           loadTasks();
         } else {
           toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err');
@@ -1707,9 +1886,12 @@
       .saveTask({
         address, requester, material,
         bagsEst: Math.round(num(qty)),     // pasūtīto maisu skaits
-        photo: photos['new'] || '',
+        photos: list,
+        jaunaAdrese: !!state.newAddr && state.newAddr === address,
+        urgent: document.getElementById('urgent').checked,
+        deadline: document.getElementById('deadline').value,
         comment: document.getElementById('comment').value
-      });
+      }));
   }
 
   // ---------- Pieteikumu ielāde ----------
@@ -1732,6 +1914,7 @@
           state.loaded = true;
           renderAll();
         }
+        if (window.__deepId) openDeep();
         if (manual === true) toast(changed ? 'Saraksts atjaunots' : 'Jaunu izmaiņu nav');
       })
       .withFailureHandler(err => {
@@ -1753,6 +1936,13 @@
     renderTaskList();
     renderCarrierList();
     if (state.tab === 'analytics') renderStatsView(); else state.statsDirty = true;
+  }
+  /** Saglabāšanas atbilde ar svaigu sarakstu (labošana, dzēšana, bildes) */
+  function useTasks(res){
+    if (res && Array.isArray(res.tasks)){
+      const list = res.tasks.slice().sort((a,b) => b.rowIndex - a.rowIndex);
+      state.sig = JSON.stringify(list); state.tasks = list; state.loaded = true; state.lastLoad = Date.now(); renderAll();
+    } else loadTasks();
   }
 
   function renderSkeletons(){
@@ -1954,7 +2144,7 @@
       await pool(need, 8, async u => { TT[u] = await thumb(u, 320); });
       list.forEach(t => { const a = n(t.bagsEst), b = n(t.m3Hauled);
         const r = ws.addRow([t.id, t.date, t.address, t.requester, t.material, a, a == null ? null : a * BAG_KG, t.comment, t.status, t.sia, b, b == null ? null : b * BAG_KG, t.carrierComment, t.deliveredAt,
-          t.photoBefore ? { text: 'Bilde', hyperlink: t.photoBefore } : '', t.photoAfter ? { text: 'Bilde', hyperlink: t.photoAfter } : '']);
+          urlsOf(t.photoBefore)[0] ? { text: 'Bilde', hyperlink: urlsOf(t.photoBefore)[0] } : '', urlsOf(t.photoAfter)[0] ? { text: 'Bilde', hyperlink: urlsOf(t.photoAfter)[0] } : '']);
         [15, 16].forEach(c => { if (r.getCell(c).value) r.getCell(c).font = { color: { argb: 'FF1F5FBF' }, underline: true }; });
         let img = false; [[15, t.photoBefore], [16, t.photoAfter]].forEach(([c, v]) => { const u = urlsOf(v)[0], th = u && TT[u]; if (!th) return; img = true;
           const hh = 84, ww = Math.min(124, Math.round(th.w / th.h * hh));
@@ -1974,31 +2164,34 @@
     } catch (e) { toast(e.message || 'Neizdevās izveidot Excel', 'error'); }
     finally { btn.disabled = false; }
   }
-  function visibleTasks(){
+  function listMatch(t){
     const qs = state.q.trim().toLowerCase();
-    return state.tasks.filter(t => {
-      if (state.filter === 'pending' && (isDone(t) || isCancelled(t))) return false;
-      if (state.filter === 'done' && !isDone(t)) return false;
-      if (!qs) return true;
-      return [t.id, t.address, t.requester, t.material, t.comment, t.sia].join(' ').toLowerCase().includes(qs);
-    });
+    if (state.filter === 'cancelled'){ if (!isCancelled(t)) return false; }
+    else if (isCancelled(t)) return false;
+    if (state.filter === 'pending' && isDone(t)) return false;
+    if (state.filter === 'done' && !isDone(t)) return false;
+    if (state.mine){ const u = meKais(), c = courierName(); if (!((u.name && t.requester === u.name) || (c && t.sia === c))) return false; }
+    if (!qs) return true;
+    return [t.id, t.address, t.requester, t.material, t.comment, t.sia].join(' ').toLowerCase().includes(qs);
+  }
+  function visibleTasks(){ return state.tasks.filter(listMatch); }
+  function toggleMine(){
+    state.mine = !state.mine; state.limit = PAGE;
+    const b = document.getElementById('mineBtn'); b.classList.toggle('on', state.mine); b.setAttribute('aria-pressed', state.mine);
+    renderTaskList();
   }
 
   // ---------- Saraksts ----------
   function renderTaskList(){
     const box = document.getElementById('tasksContainer');
     if (!state.loaded) return;
-    const qs = state.q.trim().toLowerCase();
-    const list = state.tasks.filter(t => {
-      if (state.filter === 'pending' && (isDone(t) || isCancelled(t))) return false;
-      if (state.filter === 'done' && !isDone(t)) return false;
-      if (!qs) return true;
-      return [t.id, t.address, t.requester, t.material, t.comment, t.sia].join(' ').toLowerCase().includes(qs);
-    });
+    const od = state.tasks.filter(isOverdue);
+    document.getElementById('odBox').innerHTML = od.length && state.filter !== 'done' && state.filter !== 'cancelled' ? overdueCard(od) : '';
+    const list = visibleTasks();
 
     if (!list.length){
       box.innerHTML = state.tasks.length
-        ? emptyState(IC.inbox, 'Nekas netika atrasts', 'Pamēģiniet citu filtru vai meklēšanas vārdu.')
+        ? emptyState(IC.inbox, state.filter === 'cancelled' ? 'Nav atceltu pieteikumu' : 'Nekas netika atrasts', 'Pamēģiniet citu filtru vai meklēšanas vārdu.')
         : emptyState(IC.flakeBig, 'Vēl nav pieteikumu', 'Izveidojiet pirmo pieteikumu cilnē “Jauns”.');
       return;
     }
@@ -2006,28 +2199,34 @@
     const shown = list.slice(0, state.limit);
     const rest = list.length - shown.length;
     box.innerHTML = shown.map((t, i) => `
-      <article class="card task tilt ${isDone(t) ? 'is-done' : ''} ${i < 8 ? 'anim' : ''}" data-tilt="4" ${i < 8 ? `style="animation-delay:${i * 45}ms"` : ''}>
+      <article class="card task tilt ${isDone(t) ? 'is-done' : ''} ${isCancelled(t) ? 'is-cancel' : ''} ${i < 8 ? 'anim' : ''}" data-id="${esc(t.id)}" data-tilt="4" ${i < 8 ? `style="animation-delay:${i * 45}ms"` : ''}>
         <span class="glare"></span>
         <div class="task-top">
           <div>
             <h3 class="addr">${esc(t.address)}</h3>
             <div class="sub">${esc(t.id)} · ${esc(t.date)}</div>
           </div>
-          <span class="pill ${isDone(t) ? 'done' : 'pending'}">${statusText(t)}</span>
+          <span class="pill ${isDone(t) ? 'done' : isCancelled(t) ? 'cancel' : 'pending'}">${statusText(t)}</span>
         </div>
+        ${tagsHtml(t)}
         <div class="meta three">
           ${metaItem(IC.user, 'Pasūtītājs', t.requester)}
           ${matItem(t)}
           ${metaItem(IC.bag, 'Pasūtīts', t.bagsEst !== '' && t.bagsEst != null ? q(ordered(t)) : '')}
         </div>
+        ${timelineHtml(t)}
         ${t.comment ? `<div class="note">${esc(t.comment)}</div>` : ''}
         ${probHtml(t)}
+        ${photosHtml(t, 'before')}
         <div class="links">
           ${isDone(t) || isCancelled(t) ? '' : callLink(t)}
           <a class="chip-link map" href="${mapsUrl(t.address)}" target="_blank">${IC.pin} Kartē</a>
+          ${canEdit(t) ? `<button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="editTask(this.dataset.id)">${IC.edit} Labot</button>` : ''}
+          ${canBefore(t) ? `<button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="addPhotosPick(this.dataset.id, 'before')">${IC.cam} Pievienot bildi</button>` : ''}
           ${canCancel(t) && !isCancelled(t) ? `<button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="cancelTask(this.dataset.id)">${IC.x} Atcelt</button>` : ''}
           ${isCancelled(t) && meKais().role === 'admin' ? `<button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="cancelTask(this.dataset.id, true)">Atjaunot</button>` : ''}
-          ${t.photoBefore ? `<a class="chip-link" href="${esc(t.photoBefore)}" target="_blank">${IC.cam} Bilde</a>` : ''}
+          ${canDelete(t) ? `<button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="deleteTaskAsk(this.dataset.id)">${IC.trash} Dzēst</button>` : ''}
+          <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="shareTask(this.dataset.id)">${IC.share} Dalīties</button>
         </div>
         ${isDone(t) ? `
           <div class="done-block">
@@ -2036,8 +2235,10 @@
               ${metaItem(IC.scale, 'Piegādāts', q(delivered(t)))}
             </div>
             ${t.carrierComment ? `<div class="note"><b>Kurjers:</b> ${esc(t.carrierComment)}</div>` : ''}
-            ${t.photoAfter ? `<div class="links"><a class="chip-link" href="${esc(t.photoAfter)}" target="_blank">${IC.cam} Bilde pēc piegādes</a></div>` : ''}
+            ${photosHtml(t, 'after')}
+            ${canAfter(t) ? `<div class="links"><button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="addPhotosPick(this.dataset.id, 'after')">${IC.cam} Pievienot bildi pēc piegādes</button></div>` : ''}
           </div>` : ''}
+        ${historyHtml(t)}
       </article>`).join('')
       + (rest > 0 ? `<button class="more-btn" onclick="showMore()">Rādīt vēl (${rest})</button>` : '');
   }
@@ -2131,7 +2332,12 @@
           <tbody>${tRows}</tbody>
           <tfoot><tr><td>Kopā</td><td>${tot.n}</td><td>${tot.done}</td><td>${fmt(tot.ord)}</td><td class="q">${fmt(tot.qty)}</td><td>${fmt(tot.qty * BAG_KG)}</td></tr></tfoot>
         </table></div>
-      </div>`;
+      </div>
+      ${cmpCard(rows, Y, M)}
+      ${speedCard(inPeriod)}
+      ${forecastCard(rows)}
+      ${(() => { const od = state.tasks.filter(isOverdue); return od.length ? overdueCard(od) : ''; })()}
+      ${aiStatsCard(periodName)}`;
     animateBars(top);
 
     const A = {};
@@ -2209,6 +2415,7 @@
 
     head.style.display = '';
     if (!state.loaded) return;
+    renderSortBar();
 
     const openRows = {};
     box.querySelectorAll('details.complete[open]').forEach(d => {
@@ -2220,9 +2427,9 @@
       };
     });
 
-    let pending = state.tasks.filter(t => !isDone(t) && !isCancelled(t));
-    if (state.route && pending.length) pending = routeOrder(pending);
-    const docs = routeBar(pending) + pickupHtml() + docCardsHtml();
+    const pending = carrierSorted(state.tasks.filter(t => !isDone(t) && !isCancelled(t)));
+    if (state.carrierSort === 'map') updateMap(pending);
+    const docs = dayCardHtml() + routeBar(pending) + pickupHtml() + docCardsHtml();
     if (!pending.length){
       box.innerHTML = docs + emptyState(IC.flakeBig, 'Viss piegādāts!', 'Šobrīd nav neviena gaidoša pieteikuma.');
       return;
@@ -2233,14 +2440,15 @@
     box.innerHTML = docs + '<div class="list">' + pending.map((t, i) => {
       const r = t.rowIndex;
       return `
-      <article class="card task ${i < 8 ? 'anim' : ''}" ${i < 8 ? `style="animation-delay:${i * 45}ms"` : ''}>
+      <article class="card task ${i < 8 ? 'anim' : ''}" data-id="${esc(t.id)}" ${i < 8 ? `style="animation-delay:${i * 45}ms"` : ''}>
         <div class="task-top">
           <div>
             <h3 class="addr">${esc(t.address)}</h3>
-            <div class="sub">${esc(t.id)} · ${esc(t.date)}</div>
+            <div class="sub">${esc(t.id)} · ${esc(t.date)}${kmTxt(t)}</div>
           </div>
-          ${state.route ? `<span class="pill pending">Nr. ${i + 1}</span>` : `<span class="pill pending">${statusText(t)}</span>`}
+          ${state.carrierSort === 'route' ? `<span class="pill pending">Nr. ${i + 1}</span>` : `<span class="pill pending">${statusText(t)}</span>`}
         </div>
+        ${tagsHtml(t)}
         <div class="meta three">
           ${metaItem(IC.user, 'Pasūtītājs', t.requester)}
           ${matItem(t)}
@@ -2254,8 +2462,8 @@
           ${pickupLinks(t)}
           <a class="chip-link map" href="${mapsUrl(t.address)}" target="_blank">${IC.pin} Navigēt</a>
           <a class="chip-link" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank">Waze</a>
-          ${t.photoBefore ? `<a class="chip-link" href="${esc(t.photoBefore)}" target="_blank">${IC.cam} Bilde</a>` : ''}
         </div>
+        ${photosHtml(t, 'before', true)}
         <details class="complete" data-r="${r}" ${openRows[r] ? 'open' : ''}>
           <summary>${IC.check} Atzīmēt piegādi ${IC.chev}</summary>
           <div class="body">
@@ -2270,8 +2478,9 @@
               </div>
             </div>
             <div class="field">
-              <span class="label">Bilde pēc piegādes <span class="opt">· nav obligāti</span></span>
-              ${dropzone('c' + r)}
+              <span class="label">Bildes pēc piegādes <span class="opt">· nav obligāti, līdz 5</span></span>
+              ${mdropzone('c' + r)}
+              <div class="ai-note" id="aip_c${r}" hidden></div>
             </div>
             <div class="field" style="margin-bottom:22px">
               <label class="label" for="cc_${r}">Komentārs <span class="opt">· nav obligāti</span></label>
@@ -2290,14 +2499,15 @@
       const m = document.getElementById('qty_' + r); if (m) m.value = v.qty;
       const c = document.getElementById('cc_' + r); if (c) c.value = v.cc;
     });
-    Object.keys(photos).filter(k => k[0] === 'c').forEach(k => {
+    Object.keys(photos).filter(k => /^c\d+$/.test(k)).forEach(renderThumbs);
+    Object.keys(photos).filter(k => /^p\d+$/.test(k)).forEach(k => {
       const dz = document.getElementById('dz_' + k);
       if (dz){ dz.querySelector('img').src = photos[k]; dz.classList.add('has'); }
     });
   }
 
   // ---------- Dienas karte / secība: tuvākais kaimiņš no atrašanās vietas ----------
-  const GEO = { c: {}, here: null, busy: false };
+  const GEO = { c: {}, here: null, busy: false, asked: {}, status: 'idle', acc: 0 };
   function kmD(a, b){ const R = 6371, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r, x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
   function routeOrder(list){
     const have = list.filter(t => GEO.c[t.address]), miss = list.filter(t => !GEO.c[t.address]), out = [];
@@ -2305,25 +2515,27 @@
     while (left.length){ let bi = 0, bd = 1e9; left.forEach((t, i) => { const d = kmD(cur, GEO.c[t.address]); if (d < bd){ bd = d; bi = i; } }); const t = left.splice(bi, 1)[0]; state.routeKm += bd; out.push(t); cur = GEO.c[t.address]; }
     return out.concat(miss);
   }
-  function routeStart(){
-    if (state.route){ state.route = false; return renderCarrierList(); }
-    state.route = true; state.routeI = 0; GEO.busy = true; renderCarrierList();
-    const need = [...new Set(state.tasks.filter(t => !isDone(t) && !isCancelled(t)).map(t => t.address))].filter(a => !(a in GEO.c));
+  /** Vecā poga «Dienas secība» — tagad kārtošanas josla (Tuvākās / Jaunākās / Maršruts / Karte) */
+  function routeStart(){ setCarrierSort(state.carrierSort === 'route' ? 'new' : 'route'); }
+  function geoFetch(){
+    const need = [...new Set(state.tasks.filter(t => !isDone(t) && !isCancelled(t)).map(t => t.address))].filter(a => !(a in GEO.c) && !GEO.asked[a]);
+    if (!need.length || GEO.busy) return;
+    GEO.busy = true; renderSortBar();
     const go = () => { const ch = need.splice(0, 5);   // Worker meklē ≤5 jaunas reizē (OpenStreetMap), pārējās — no keša
-      if (!ch.length){ GEO.busy = false; return renderCarrierList(); }
-      google.script.run.withSuccessHandler(res => { const c = (res && res.coords) || {}; ch.forEach(a => { GEO.c[a] = c[a] || null; }); renderCarrierList(); go(); })
+      if (!ch.length){ GEO.busy = false; saveGeo(); return renderCarrierList(); }
+      ch.forEach(a => { GEO.asked[a] = 1; });
+      google.script.run.withSuccessHandler(res => { const c = (res && res.coords) || {}; ch.forEach(a => { if (c[a]) GEO.c[a] = c[a]; }); renderCarrierList(); go(); })
         .withFailureHandler(() => { GEO.busy = false; renderCarrierList(); }).geocodeAddresses(ch); };
-    try { navigator.geolocation.getCurrentPosition(p => { GEO.here = [p.coords.latitude, p.coords.longitude]; go(); }, go, { timeout: 8000, maximumAge: 60000 }); } catch(e){ go(); }
+    go();
   }
   function routeBar(order){
-    if (!state.route) return `<button type="button" class="btn btn-block" style="margin-bottom:12px" onclick="routeStart()">${IC.pin} Dienas secība (tuvākā nākamā)</button>`;
-    if (!order.length) return '';
+    if (state.carrierSort !== 'route' || !order.length) return '';
     const i = Math.min(state.routeI || 0, order.length - 1), t = order[i];
     return `<div class="card pk-card"><h4>${IC.truck} Dienas secība · ${order.length} adreses${state.routeKm ? ' · ~' + Math.round(state.routeKm * 1.3) + ' km' : ''}${GEO.busy ? ' · meklē kartē…' : ''}</h4>
       <p style="margin:4px 0 10px">Nr. ${i + 1}: <b>${esc(t.address)}</b></p>
       <div class="links"><a class="chip-link" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank">Waze</a>
       <button type="button" class="chip-link" onclick="state.routeI=${(i + 1) % order.length};renderCarrierList()">Nākamais →</button>
-      <button type="button" class="chip-link" onclick="routeStart()">Izslēgt</button></div></div>`;
+      <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="openCard(this.dataset.id)">${IC.check} Atvērt</button></div></div>`;
   }
 
   // ---------- Sezonas pieteikumi (Worker kais_reg) ----------
@@ -2335,7 +2547,7 @@
     state.reg = r.list || [];
     const mo = (v) => MN.map((m, i) => `<option value="${i + 1}" ${i + 1 === v ? 'selected' : ''}>${m}</option>`).join('');
     b.innerHTML = (state.reg.length ? state.reg.map(x => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line,#e5e7eb)">
-        <div style="min-width:0"><b style="display:block;overflow-wrap:anywhere">${esc(x.adrese)}</b><small style="color:var(--ink-3)">${x.ik ? 'ik ' + x.ik + ' d. · nākamais ' + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? '❄ pēc sniega izsaukuma' : ''} · ${MN[x.no_men - 1]}–${MN[x.lidz_men - 1]} · ${esc(x.materials)}${x.maisi ? ' ' + esc(x.maisi) + ' m.' : ''}${x.aktivs ? '' : ' · <b>apturēts</b>'}</small></div>
+        <div style="min-width:0"><b style="display:block;overflow-wrap:anywhere">${esc(x.adrese)}</b><small style="color:var(--ink-3)">${x.ik ? 'ik ' + x.ik + ' d. · nākamais ' + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? 'pēc sniega izsaukuma' : ''} · ${MN[x.no_men - 1]}–${MN[x.lidz_men - 1]} · ${esc(x.materials)}${x.maisi ? ' ' + esc(x.maisi) + ' m.' : ''}${x.aktivs ? '' : ' · <b>apturēts</b>'}</small></div>
         <span style="display:flex;gap:6px;flex:none"><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regEdit(this.dataset.id)">Labot</button><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regToggle(this.dataset.id)">${x.aktivs ? 'Apturēt' : 'Ieslēgt'}</button></span></div>`).join('') : '<p style="color:var(--ink-3)">Vēl nav neviena.</p>')
       + `<div id="regForm" style="margin-top:14px"><input type="hidden" id="rg_id">
         <div class="field"><label class="label" for="rg_addr">Adrese</label><input class="input" id="rg_addr" list="rg_addrs" autocomplete="off"><datalist id="rg_addrs">${(state.addresses || []).map(a => '<option value="' + esc(a) + '">').join('')}</datalist></div>
@@ -2344,7 +2556,7 @@
         <div class="grid-2"><div class="field"><label class="label" for="rg_no">Sezona no</label><select class="select" id="rg_no">${mo(11)}</select></div><div class="field"><label class="label" for="rg_li">līdz</label><select class="select" id="rg_li">${mo(3)}</select></div></div>
         <div class="grid-2"><div class="field"><label class="label" for="rg_mat">Materiāls</label><select class="select" id="rg_mat">${MATERIALS.map(m => '<option>' + esc(m) + '</option>').join('')}</select></div>
           <div class="field"><label class="label" for="rg_mai">Maisi</label><input class="input" id="rg_mai" type="number" min="0" value="4"></div></div>
-        <label style="display:flex;gap:8px;align-items:center;margin:4px 0 14px;font-weight:700"><input type="checkbox" id="rg_sn"> ❄ Pieteikt automātiski pēc apstiprināta sniega izsaukuma</label>
+        <label style="display:flex;gap:8px;align-items:center;margin:4px 0 14px;font-weight:700"><input type="checkbox" id="rg_sn"> Pieteikt automātiski pēc apstiprināta sniega izsaukuma</label>
         <button type="button" class="btn btn-primary btn-block" id="rg_save" onclick="regSave()">Saglabāt</button></div>`;
   }
   function regEdit(id){
@@ -2426,7 +2638,7 @@
   function siaMode(){ try { return !!localStorage.getItem('shx_kais_courier') && !!localStorage.getItem('sh_t'); } catch(e){ return false; } }
   function acceptHtml(t){
     const dec = t.declined ? /^(.*?) · (\d\d\.\d\d\.\d{4} \d\d:\d\d) · ([\s\S]*)$/.exec(t.declined) : null;
-    const info = (t.accepted ? `<div class="note"><b>✓ Pieņēma:</b> ${esc(t.accepted)}</div>` : '') + (t.declined ? `<div class="note"><b>Nevar šajā datumā${dec ? ' · ' + esc(dec[1]) + ' · ' + esc(dec[2]) : ''}:</b> ${esc(dec ? dec[3] : t.declined)}</div>` : '');
+    const info = (t.accepted ? `<div class="note"><b>Pieņēma:</b> ${esc(t.accepted)}</div>` : '') + (t.declined ? `<div class="note"><b>Nevar šajā datumā${dec ? ' · ' + esc(dec[1]) + ' · ' + esc(dec[2]) : ''}:</b> ${esc(dec ? dec[3] : t.declined)}</div>` : '');
     if (!siaMode()) return info;
     const id = esc(t.id);
     return info + `<div class="links">${t.accepted ? '' : `<button type="button" class="btn btn-primary" data-id="${id}" onclick="carrierAnswer(this.dataset.id, true)">Pieņemu</button>`}<button type="button" class="btn" data-id="${id}" onclick="carrierAnswer(this.dataset.id, false)">Nevaru šajā datumā</button></div>`;
@@ -2435,7 +2647,7 @@
     let reason = '';
     if (!ok){ reason = (window.prompt('Kāpēc nevarat šajā datumā? (vadītājs saņems paziņojumu)', '') || '').trim(); if (!reason) return; }
     google.script.run
-      .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(ok ? 'Pieņemts ✓' : 'Vadītājam paziņots'); loadTasks(); } else toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); })
+      .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(ok ? 'Pieņemts' : 'Vadītājam paziņots'); useTasks(res); } else toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); })
       .withFailureHandler(err => toast('Kļūda: ' + err.message, 'err'))
       .carrierAnswer({ id: id, ok: !!ok, reason: reason.slice(0, 200) });
   }
@@ -2446,14 +2658,14 @@
     if (!qty) return toast('Ievadiet piegādāto maisu skaitu', 'err');
     if (processing > 0) return toast('Bilde vēl tiek apstrādāta, uzgaidiet', 'err');
 
-    const btn = document.getElementById('compBtn_' + r);
+    const btn = document.getElementById('compBtn_' + r), t = state.tasks.find(x => x.rowIndex === r) || {};
     setBusy(btn, true, 'Saglabā…');
 
-    google.script.run
+    stampPhotos('c' + r, t.address).then(list => google.script.run
       .withSuccessHandler(res => {
         if (res && res.status === 'success'){
           Flakes.burst(btn);
-          delete photos['c' + r];
+          delete photos['c' + r]; delete photoT['c' + r];
           const d = btn.closest('details'); if (d) d.open = false;
           toast('Piegāde atzīmēta');
           loadTasks();
@@ -2467,13 +2679,666 @@
         toast('Kļūda: ' + err.message, 'err');
       })
       .completeTask({
-        rowIndex: r,
+        rowIndex: r, id: t.id,
         sia: sia,
-        photoAfter: photos['c' + r] || '',
+        photosAfter: list,
         m3Hauled: Math.round(num(qty)),    // piegādāto maisu skaits
         carrierComment: document.getElementById('cc_' + r).value
+      }));
+  }
+  /* ================================================================
+   * 2026-12-04: Izvešanas iespējas Kaisāmmateriālā — labošana/dzēšana, vēsture, steidzams + termiņš,
+   * vienreizēja adrese, pēdējās/tuvākās adreses, vairākas bildes ar zīmogu, atskaite PDF, dalīšanās,
+   * karte un kārtošana kurjeram, AI, salīdzinājums/ātrums/prognoze. © VAITKEVIX, SIA
+   * ================================================================ */
+  Object.assign(IC, {
+    edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',
+    trash:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    share:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>',
+    bolt:'<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    alertSm:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>',
+    clockSm:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    clock18:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    mapIc:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    trend:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+    chat:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>'
+  });
+  const MAX_PHOTOS = 5, DUE_DAYS = 3;
+  const photoT = {};
+  const anorm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+  const urlsOfAll = s => String(s || '').split(/\s+/).filter(Boolean);
+  function isoDay(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function addDaysD(d, n){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function parseDT(s){ const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(s || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 12), +(m[5] || 0)) : null; }
+  function todayStr(){ const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function courierName(){ try { return localStorage.getItem('shx_kais_courier') || (meKais().role === 'kurjers' ? meKais().name : '') || ''; } catch(e){ return ''; } }
+  function findTask(id){ return state.tasks.find(t => t.id === id); }
+
+  // ---------- Tiesības (serveris pārbauda tāpat) ----------
+  function isOwn(t){ const u = meKais(); return u.role === 'pieteicejs' && !!u.name && u.name === t.requester; }
+  function isAdmUI(){ return meKais().role === 'admin'; }
+  function canEdit(t){ return !isCancelled(t) && (isAdmUI() || (isOwn(t) && !isDone(t))); }
+  function canDelete(t){ return isAdmUI() || (isOwn(t) && !isDone(t) && !isCancelled(t)); }
+  function canBefore(t){ return !isCancelled(t) && !isDone(t) && (isAdmUI() || isOwn(t)); }
+  function canAfter(t){ const c = courierName(); return isDone(t) && (isAdmUI() || (!!c && (!t.sia || t.sia === c))); }
+
+  // ---------- Dialogs ----------
+  let dlgResolve = null;
+  function dlgOpen(html){
+    document.getElementById('dlgBox').innerHTML = html;
+    document.getElementById('dlg').hidden = false;
+    document.body.style.overflow = 'hidden';
+    return new Promise(r => { dlgResolve = r; });
+  }
+  function dlgClose(v){
+    document.getElementById('dlg').hidden = true;
+    document.getElementById('dlgBox').innerHTML = '';
+    document.body.style.overflow = '';
+    if (dlgResolve){ const r = dlgResolve; dlgResolve = null; r(v); }
+  }
+  function ask(o){
+    return dlgOpen(`<h3>${esc(o.title)}</h3><p>${o.html || ''}</p>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${esc(o.cancel || 'Atcelt')}</button>
+        <button type="button" class="btn ${o.danger ? 'btn-danger' : 'btn-primary'}" onclick="dlgClose(true)">${esc(o.ok || 'Labi')}</button>
+      </div>`);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('dlg').hidden) dlgClose(false); });
+
+  // ---------- Vairākas bildes (līdz 5) ----------
+  function mdropzone(key){
+    return `<div class="drop mdrop" id="dz_${key}">
+        <input type="file" accept="image/*" multiple id="file_${key}" onchange="onMPhoto(event,'${key}')">
+        <div class="mthumbs" id="th_${key}"></div>
+        <label for="file_${key}" class="drop-empty">
+          <span class="ic">${IC.camLg}</span>
+          <span><b id="dzt_${key}">Pievienot bildes</b><small>Līdz ${MAX_PHOTOS} bildēm — uzņemiet vai izvēlieties no galerijas</small></span>
+        </label>
+      </div>`;
+  }
+  function renderThumbs(key){
+    const dz = document.getElementById('dz_' + key); if (!dz) return;
+    const list = photos[key] || [];
+    document.getElementById('th_' + key).innerHTML = list.map((src, i) => `<div class="mthumb"><img src="${src}" alt="Bilde ${i + 1}">
+        <button type="button" class="rm" onclick="rmLocalPhoto('${key}',${i})" aria-label="Noņemt bildi ${i + 1}">${IC.x}</button></div>`).join('');
+    dz.classList.toggle('some', list.length > 0);
+    dz.classList.toggle('full', list.length >= MAX_PHOTOS);
+    document.getElementById('dzt_' + key).textContent = list.length ? 'Pievienot vēl (' + list.length + '/' + MAX_PHOTOS + ')' : 'Pievienot bildes';
+  }
+  function onMPhoto(e, key){
+    let files = Array.from(e.target.files || []); e.target.value = '';
+    if (!files.length) return;
+    const room = MAX_PHOTOS - (photos[key] || []).length;
+    if (files.length > room){ toast('Var pievienot ne vairāk kā ' + MAX_PHOTOS + ' bildes', 'err'); files = files.slice(0, room); }
+    if (!files.length) return;
+    const dz = document.getElementById('dz_' + key); dz.classList.add('busy'); processing++;
+    const wasEmpty = !(photos[key] || []).length;
+    files.reduce((p, f) => p.then(() => processFile(f)).then(b64 => {
+      (photos[key] || (photos[key] = [])).push(b64);
+      (photoT[key] || (photoT[key] = [])).push(f.lastModified && f.lastModified < Date.now() + 60000 && f.lastModified > Date.now() - 30 * 864e5 ? f.lastModified : Date.now());
+      renderThumbs(key);
+    }).catch(() => toast('Neizdevās apstrādāt bildi', 'err')), Promise.resolve())
+      .finally(() => { const d = document.getElementById('dz_' + key); if (d) d.classList.remove('busy'); processing--;
+        if (state.ai && wasEmpty && (photos[key] || []).length) aiPhotoCheck(key); });
+  }
+  function rmLocalPhoto(key, i){
+    if (!photos[key]) return;
+    photos[key].splice(i, 1); if (photoT[key]) photoT[key].splice(i, 1);
+    if (!photos[key].length){ delete photos[key]; delete photoT[key]; aiNoteClear(key); }
+    renderThumbs(key);
+  }
+  /** Zīmogs bildē: datums, laiks un adrese (kā Izvešanā) */
+  function stampPhotos(key, addr){
+    const list = (photos[key] || []).slice(), times = (photoT[key] || []).slice();
+    return Promise.all(list.map((src, i) => stampOne(src, times[i] || Date.now(), addr).catch(() => src)));
+  }
+  function stampOne(src, t, addr){
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+        const fs = Math.max(14, Math.round(Math.min(w, h) * 0.034)), pad = Math.round(fs * 0.6), lh = Math.round(fs * 1.3);
+        const d = new Date(t), p = n => String(n).padStart(2, '0');
+        const l1 = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+        let l2 = String(addr || '').trim();
+        g.font = '700 ' + fs + 'px -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+        const maxW = w - pad * 4;
+        while (l2.length > 4 && g.measureText(l2).width > maxW) l2 = l2.slice(0, -2);
+        if (l2 !== String(addr || '').trim()) l2 = l2.replace(/\s+\S*$/, '') + '…';
+        const lines = l2 ? [l1, l2] : [l1], bw = Math.max.apply(null, lines.map(x => g.measureText(x).width)) + pad * 2, bh = lines.length * lh + pad, x = pad, y = h - bh - pad;
+        g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x, y, bw, bh);
+        g.fillStyle = '#ffffff'; g.textBaseline = 'top';
+        lines.forEach((ln, i) => g.fillText(ln, x + pad, y + pad / 2 + i * lh + (lh - fs) / 2));
+        const out = c.toDataURL('image/jpeg', 0.8); c.width = c.height = 0; resolve(out);
+      };
+      img.onerror = reject; img.src = src;
+    });
+  }
+  function shrinkData(src, max){
+    return new Promise(res => { const im = new Image();
+      im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.7)); };
+      im.onerror = () => res(src); im.src = src; });
+  }
+  /* Bildes pieteikumā: sīktēli (atver lielu jaunā cilnē), noņemšana tiem, kam drīkst */
+  function thumbSrc(u){
+    const m = /\/d\/([\w-]{20,})/.exec(u) || (/drive\.google\.com/.test(u) && /[?&]id=([\w-]{20,})/.exec(u));
+    return m ? 'https://vaitkevix.cloud/sh/api/img?id=' + m[1] + '&sz=w400' : u.replace(/([?&]sz=)w\d+/, '$1w400');
+  }
+  function photosHtml(t, field, noEdit){
+    const u = urlsOfAll(field === 'after' ? t.photoAfter : t.photoBefore).filter(x => /^https?:/.test(x));
+    if (!u.length) return '';
+    const can = !noEdit && (field === 'after' ? canAfter(t) : canBefore(t));
+    const label = field === 'after' ? 'Bilde pēc piegādes' : 'Bilde pie pieteikuma';
+    return `<div class="pgroup"><div class="pl">${IC.cam} ${u.length > 1 ? label.replace('Bilde', 'Bildes') + ' (' + u.length + ')' : label}</div><div class="pthumbs">` + u.map((x, i) => `<span class="ph">
+        <a href="${esc(x)}" target="_blank" rel="noopener"><img loading="lazy" alt="${label} ${i + 1}" src="${esc(thumbSrc(x))}"></a>
+        ${can ? `<button type="button" class="rm" data-id="${esc(t.id)}" data-f="${field}" data-u="${esc(x)}" onclick="removePhotoAsk(this.dataset.id, this.dataset.f, this.dataset.u)" aria-label="Noņemt bildi">${IC.x}</button>` : ''}</span>`).join('') + '</div></div>';
+  }
+  function removePhotoAsk(id, field, url){
+    ask({ title: 'Noņemt bildi?', html: 'Bilde vairs nebūs redzama pieteikumā.', ok: 'Noņemt', cancel: 'Paturēt', danger: true }).then(yes => {
+      if (!yes) return;
+      google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Bilde noņemta'); useTasks(res); } else toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); })
+        .withFailureHandler(err => toast('Kļūda: ' + err.message, 'err')).removePhoto({ id, field, url });
+    });
+  }
+  function addPhotosPick(id, field){
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+    inp.onchange = () => uploadPhotos(id, field, [...inp.files]);
+    inp.click();
+  }
+  function uploadPhotos(id, field, all){
+    const t = findTask(id); if (!t) return;
+    all = all.filter(f => /^image\//.test(f.type));
+    const files = all.slice(0, MAX_PHOTOS); if (!files.length) return toast('Tās nav bildes', 'err');
+    if (all.length > MAX_PHOTOS) toast('Vienā reizē līdz ' + MAX_PHOTOS + ' bildēm — pievienoju pirmās ' + MAX_PHOTOS);
+    toast('Augšupielādē ' + files.length + (files.length === 1 ? ' bildi…' : ' bildes…'));
+    Promise.all(files.map(f => processFile(f).then(src => stampOne(src, f.lastModified || Date.now(), t.address).catch(() => src)).catch(() => '')))
+      .then(list => {
+        list = list.filter(Boolean); if (!list.length) return toast('Neizdevās nolasīt bildi', 'err');
+        google.script.run
+          .withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Bildes pievienotas'); useTasks(res); } else toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); })
+          .withFailureHandler(err => toast('Kļūda: ' + err.message, 'err'))
+          .addPhotos({ id, field, photos: list });
       });
   }
+
+  // ---------- Pēdējās adreses un pasūtītājs ----------
+  function meLoad(){ try { return JSON.parse(localStorage.getItem('kais_me_v1') || '{}'); } catch(e){ return {}; } }
+  function rememberMe(req, addr){
+    const me = meLoad(); me.req = req;
+    me.recent = [addr].concat((me.recent || []).filter(a => a !== addr)).slice(0, 5);
+    try { localStorage.setItem('kais_me_v1', JSON.stringify(me)); } catch(e){}
+  }
+  function restoreMe(){
+    const me = meLoad(), sel = document.getElementById('requester');
+    if (me.req && state.people.includes(me.req) && !sel.value && !sel.disabled) sel.value = me.req;
+    const recent = (me.recent || []).filter(a => state.addresses.includes(a));
+    const box = document.getElementById('recentAddr');
+    box.hidden = !recent.length;
+    box.innerHTML = recent.length ? `<span class="rl">Pēdējās:</span>` + recent.map(a => `<button type="button" class="rc" data-a="${esc(a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(a)}</button>`).join('') : '';
+  }
+
+  // ---------- Atrašanās vieta, koordinātas (OpenStreetMap kešs Worker), tuvākās adreses ----------
+  function loadGeo(){
+    try { const g = JSON.parse(localStorage.getItem('kais_geo_v1') || '{}'); GEO.c = g.c || {}; state.carrierSort = ['new','near','route','map'].includes(g.sort) ? g.sort : 'new'; } catch(e){}
+  }
+  function saveGeo(){ try { localStorage.setItem('kais_geo_v1', JSON.stringify({ c: GEO.c, sort: state.carrierSort })); } catch(e){} }
+  function askLocation(force){
+    if (GEO.status === 'asking') return;
+    if (!force && GEO.here && Date.now() - GEO.t < 120000) return;
+    if (!navigator.geolocation){ GEO.status = 'none'; return renderCarrierList(); }
+    GEO.status = 'asking'; renderSortBar();
+    let done = false;
+    const fin = (p, st) => { if (done) return; done = true; if (p){ GEO.here = [p.coords.latitude, p.coords.longitude]; GEO.acc = Math.round(p.coords.accuracy || 0); GEO.t = Date.now(); } GEO.status = st; renderCarrierList(); };
+    setTimeout(() => fin(null, 'none'), 12000);
+    try { navigator.geolocation.getCurrentPosition(p => fin(p, 'ok'), err => fin(null, err && err.code === 1 ? 'denied' : 'none'), { enableHighAccuracy: true, timeout: 11000, maximumAge: 60000 }); }
+    catch(e){ fin(null, 'none'); }
+  }
+  const NEAR = { status: 'idle', here: null, busy: false };
+  function nearInit(force){
+    if (!force && NEAR.status !== 'idle') return nearRender();
+    if (!navigator.geolocation){ NEAR.status = 'none'; return nearRender(); }
+    NEAR.status = 'asking'; nearRender();
+    let done = false;
+    const fin = (here, st) => { if (done) return; done = true; NEAR.here = here; NEAR.status = st; nearRender(); if (here) nearGeocode(); };
+    setTimeout(() => fin(null, 'none'), 12000);
+    try { navigator.geolocation.getCurrentPosition(p => fin([p.coords.latitude, p.coords.longitude], 'ok'), err => fin(null, err && err.code === 1 ? 'denied' : 'none'), { enableHighAccuracy: true, timeout: 11000, maximumAge: 60000 }); }
+    catch(e){ fin(null, 'none'); }
+  }
+  function nearGeocode(){
+    if (NEAR.busy) return;
+    const need = state.addresses.filter(a => !(a in GEO.c) && !GEO.asked[a]);
+    if (!need.length) return nearRender();
+    NEAR.busy = true; nearRender();
+    const batch = need.slice(0, 40); batch.forEach(a => { GEO.asked[a] = 1; });
+    google.script.run
+      .withSuccessHandler(res => {
+        NEAR.busy = false;
+        if (res && res.status === 'success'){ Object.keys(res.coords || {}).forEach(a => { if (res.coords[a]) GEO.c[a] = res.coords[a]; }); saveGeo(); nearRender(); if (need.length > 40) setTimeout(nearGeocode, 300); }
+        else nearRender();
+      })
+      .withFailureHandler(() => { NEAR.busy = false; nearRender(); })
+      .geocodeAddresses(batch);
+  }
+  function nearList(){
+    if (!NEAR.here) return [];
+    return state.addresses.map(a => { const c = GEO.c[a]; return c ? { a, d: kmD(NEAR.here, c) } : null; }).filter(x => x && x.d <= 0.5).sort((x, y) => x.d - y.d).slice(0, 3);
+  }
+  function nearRender(){
+    const box = document.getElementById('nearAddr'); if (!box) return;
+    if (document.getElementById('address').value){ box.hidden = true; return; }
+    const st = NEAR.status; let html = '';
+    if (st === 'asking' || (st === 'ok' && NEAR.busy && !nearList().length)) html = `<span class="rl"><span class="spinner sm"></span> Meklē tuvākās adreses…</span>`;
+    else if (st === 'ok'){
+      const L = nearList();
+      html = L.length ? `<span class="rl">${IC.pin} Tuvumā:</span>` + L.map(x => `<button type="button" class="nc" data-a="${esc(x.a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(x.a)} <small>${x.d < 0.05 ? '&lt;50 m' : Math.round(x.d * 100) * 10 + ' m'}</small></button>`).join('')
+        : `<span class="rl">${IC.pin} Tuvumā nav zināmu adrešu</span> <button type="button" class="nb" onclick="nearInit(true)">Meklēt vēlreiz</button>`;
+    }
+    else if (st === 'denied') html = `<span class="rl">${IC.pin} Atrašanās vietai nav atļaujas</span> <button type="button" class="nb" onclick="nearInit(true)">Mēģināt vēlreiz</button>`;
+    else if (st === 'none') html = `<button type="button" class="nb" onclick="nearInit(true)">${IC.pin} Atrast tuvāko adresi</button>`;
+    box.innerHTML = html; box.hidden = !html;
+  }
+
+  // ---------- Kurjers: kārtošana (Jaunākās / Tuvākās / Maršruts / Karte) ----------
+  function setCarrierSort(s){
+    state.carrierSort = s; state.routeI = 0; saveGeo();
+    if (s !== 'new'){ if (!GEO.here) askLocation(true); geoFetch(); }
+    renderCarrierList();
+  }
+  function taskKm(t){ const c = GEO.c[t.address]; return GEO.here && c ? kmD(GEO.here, c) * 1.3 : null; }
+  function kmTxt(t){ if (state.carrierSort === 'new') return ''; const k = taskKm(t); return k == null ? '' : ' · ~' + fmt(k, 1) + ' km'; }
+  function carrierSorted(list){
+    const pri = t => (t.urgent ? 2 : 0) + (isOverdue(t) ? 1 : 0);
+    if (state.carrierSort === 'route') return routeOrder(list);
+    if (state.carrierSort === 'near' || state.carrierSort === 'map'){
+      if (!GEO.here) return list.slice().sort((a, b) => pri(b) - pri(a) || b.rowIndex - a.rowIndex);
+      return list.slice().sort((a, b) => { const x = taskKm(a), y = taskKm(b); return (x == null) - (y == null) || (x || 0) - (y || 0); });
+    }
+    return list.slice().sort((a, b) => pri(b) - pri(a) || b.rowIndex - a.rowIndex);
+  }
+  function renderSortBar(){
+    const bar = document.getElementById('sortBar'), info = document.getElementById('sortInfo'); if (!bar) return;
+    if (!state.unlocked || !state.loaded || !state.tasks.some(t => !isDone(t) && !isCancelled(t))){ bar.innerHTML = ''; info.innerHTML = ''; showMap(false); return; }
+    const mode = state.carrierSort; let msg = '';
+    if (mode !== 'new'){
+      if (GEO.status === 'asking') msg = `<span class="spinner sm"></span> Nosaka atrašanās vietu…`;
+      else if (GEO.here) msg = `${IC.pin} No tavas atrašanās vietas${GEO.acc ? ' (±' + GEO.acc + ' m)' : ''}${GEO.busy ? ' · meklē adreses kartē…' : ''} <button type="button" class="link-btn" onclick="askLocation(true)">Atjaunot</button>`;
+      else if (GEO.status === 'denied') msg = `${IC.alertSm} Atrašanās vietai nav atļaujas — atļauj to pārlūka iestatījumos <button type="button" class="link-btn" onclick="askLocation(true)">Mēģināt vēlreiz</button>`;
+      else msg = `${IC.alertSm} Atrašanās vietu neizdevās noteikt <button type="button" class="link-btn" onclick="askLocation(true)">Mēģināt vēlreiz</button>`;
+    }
+    const b = (k, ic, t) => `<button type="button" class="${mode === k ? 'on' : ''}" title="${t}" aria-label="${t}" onclick="setCarrierSort('${k}')">${ic} <span>${t}</span></button>`;
+    bar.innerHTML = `<div class="seg sort-seg">${b('new', IC.clockSm, 'Jaunākās')}${b('near', IC.pin, 'Tuvākās')}${b('route', IC.truck, 'Maršruts')}${b('map', IC.mapIc, 'Karte')}</div>`;
+    info.innerHTML = msg ? `<div class="sort-info">${msg}</div>` : '';
+    showMap(mode === 'map');
+  }
+  function openCard(id){
+    if (LMAP) LMAP.closePopup();
+    const card = document.querySelector('#carrierContainer .task[data-id="' + CSS.escape(id) + '"]'); if (!card) return;
+    card.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    const d = card.querySelector('details.complete'); if (d) d.open = true;
+  }
+  let LMAP = null, LLAYER = null, leafletP = null;
+  function loadLeaflet(){
+    if (window.L) return Promise.resolve();
+    if (leafletP) return leafletP;
+    leafletP = new Promise((res, rej) => {
+      const base = 'https://unpkg.com/leaflet@1.9.4/dist/';
+      const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'leaflet.css';
+      css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.appendChild(css);
+      const s = document.createElement('script'); s.src = base + 'leaflet.js';
+      s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; s.crossOrigin = '';
+      s.onload = () => res(); s.onerror = () => { leafletP = null; rej(new Error('nevarēja ielādēt karti')); };
+      document.head.appendChild(s);
+    });
+    return leafletP;
+  }
+  function mapMsg(t){ const m = document.getElementById('mapMsg'); m.hidden = !t; m.innerHTML = t || ''; }
+  function showMap(on){ const w = document.getElementById('mapWrap'); if (!w) return; w.hidden = !on; if (on && LMAP) setTimeout(() => LMAP.invalidateSize(), 50); }
+  const MAT_C = { salt: '#5c7da0', sand: '#c48a3a', mix: '#8b5a2b', none: '#6d7672' };
+  function updateMap(list){
+    loadLeaflet().then(() => {
+      if (state.carrierSort !== 'map') return;
+      if (!LMAP){
+        LMAP = L.map('map', { zoomControl: true, attributionControl: true }).setView([56.95, 24.11], 12);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(LMAP);
+        LLAYER = L.layerGroup().addTo(LMAP);
+      }
+      LMAP.invalidateSize(); LLAYER.clearLayers();
+      const pts = []; let missing = 0;
+      list.forEach(t => {
+        const c = GEO.c[t.address]; if (!c){ missing++; return; }
+        const hot = t.urgent || isOverdue(t), k = taskKm(t);
+        L.circleMarker(c, { radius: 10, color: hot ? '#dc2626' : '#ffffff', weight: hot ? 4 : 2, fillColor: MAT_C[matKey(matOf(t))], fillOpacity: .95 })
+          .bindPopup(`<div class="mp"><b>${esc(t.address)}</b><small>${esc(matOf(t))} · ${esc(q(ordered(t)))}${k != null ? ' · ~' + fmt(k, 1) + ' km' : ''}</small>${tagsHtml(t)}
+            <div class="mp-b"><a class="chip-link map" href="${mapsUrl(t.address)}" target="_blank">${IC.pin} Navigēt</a>
+            <a class="chip-link" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank">Waze</a>
+            <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="openCard(this.dataset.id)">${IC.check} Atzīmēt</button></div></div>`).addTo(LLAYER);
+        pts.push(c);
+      });
+      if (GEO.here){ L.circleMarker(GEO.here, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip('Tu esi šeit').addTo(LLAYER); pts.push(GEO.here); }
+      if (pts.length) LMAP.fitBounds(pts, { padding: [28, 28], maxZoom: 15 });
+      mapMsg(GEO.busy ? 'Meklē adreses kartē…' : missing ? missing + ' ' + (missing === 1 ? 'adrese nav atrasta' : 'adreses nav atrastas') + ' kartē — tās ir sarakstā zemāk' : '');
+    }).catch(e => mapMsg('Karti neizdevās ielādēt (' + esc(e.message) + '). Saraksts zemāk strādā.'));
+  }
+
+  // ---------- Termiņi, birkas, laika josla, vēsture ----------
+  function dWord(n){ return n % 10 === 1 && n % 100 !== 11 ? 'dienu' : 'dienas'; }
+  function dueDateOf(t){ const p = parseDate(t.deadline); if (p) return new Date(p.y, p.m, p.d); const c = parseDate(t.date); return c ? new Date(c.y, c.m, c.d + DUE_DAYS) : null; }
+  function dueLeft(t){ const d = dueDateOf(t); if (!d) return null; const today = new Date(); today.setHours(0, 0, 0, 0); return Math.round((d - today) / 864e5); }
+  function dueText(t){ const d = dueDateOf(t); return d ? String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' : ''; }
+  function isOverdue(t){ if (isDone(t) || isCancelled(t)) return false; const l = dueLeft(t); return l != null && l < 0; }
+  function tagsHtml(t){
+    if (isDone(t) || isCancelled(t)) return '';
+    const out = [], left = dueLeft(t);
+    if (t.urgent) out.push(`<span class="tag urgent">${IC.bolt} Steidzami</span>`);
+    if (left != null){
+      if (left < 0) out.push(`<span class="tag w3">${IC.alertSm} Kavēts ${-left} ${dWord(-left)}</span>`);
+      else if (left === 0) out.push(`<span class="tag w2">${IC.clockSm} Termiņš šodien</span>`);
+      else if (left === 1) out.push(`<span class="tag w2">${IC.clockSm} Termiņš rīt</span>`);
+      else out.push(`<span class="tag">${IC.clockSm} Līdz ${dueText(t)}</span>`);
+    }
+    if (t.problem) out.push(`<span class="tag w2">${IC.alertSm} Problēma</span>`);
+    if (t.accepted) out.push(`<span class="tag">Pieņemts · ${esc(String(t.accepted).split(' · ')[0])}</span>`);
+    return out.length ? `<div class="tags">${out.join('')}</div>` : '';
+  }
+  function timelineHtml(t){
+    const short = s => { const m = /^(\d{1,2})\.(\d{1,2})/.exec(String(s || '')); return m ? m[1].padStart(2, '0') + '.' + m[2].padStart(2, '0') : ''; };
+    const acc = /(\d\d\.\d\d\.\d{4})/.exec(String(t.accepted || ''));
+    const steps = [`<div class="tl-s ok">Pieteikts<small>${short(t.date)}</small></div>`];
+    if (t.accepted) steps.push(`<div class="tl-s ok">Pieņemts<small>${acc ? short(acc[1]) : '&nbsp;'}</small></div>`);
+    if (t.problem && !isCancelled(t)) steps.push(`<div class="tl-s warn">Problēma<small>${short(t.problem)}</small></div>`);
+    if (isDone(t)) steps.push(`<div class="tl-s ok">Piegādāts<small>${short(t.deliveredAt) || '&nbsp;'}</small></div>`);
+    else if (isCancelled(t)) steps.push(`<div class="tl-s bad">Atcelts<small>${short(t.cancelled) || '&nbsp;'}</small></div>`);
+    else steps.push(`<div class="tl-s now">Gaida piegādi<small>līdz ${dueText(t)}</small></div>`);
+    return '<div class="tl">' + steps.join('') + '</div>';
+  }
+  function historyHtml(t){
+    let lines = String(t.history || '').split('\n').filter(Boolean);
+    if (!lines.length || !/Izveidots/.test(lines[0])) lines.unshift(t.date + ' · Izveidots' + (t.requester ? ' (' + t.requester + ')' : ''));
+    const has = re => lines.some(l => re.test(l));
+    if (t.problem && !has(/Nevar piegādāt|Problēma/)) lines.push(String(t.problem).replace(/^([\d.: ]+) · /, '$1 · Problēma: '));
+    if (isDone(t) && !has(/Piegādāts/)) lines.push((t.deliveredAt || '') + ' · Piegādāts' + (t.m3Hauled ? ' · ' + bags(delivered(t)) : '') + (t.sia ? ' · ' + t.sia : ''));
+    if (isCancelled(t) && t.cancelled && !has(/Atcelts/)) lines.push(String(t.cancelled).replace(/^([\d.: ]+) · /, '$1 · Atcelts: '));
+    const items = lines.map(l => { const m = /^([\d.: ]*?) · ([\s\S]*)$/.exec(l); return m ? `<li>${esc(m[2])}<small>${esc(m[1].trim() || 'laiks nav zināms')}</small></li>` : `<li>${esc(l)}</li>`; }).join('');
+    return `<details class="hist"><summary>${IC.clockSm} Vēsture (${lines.length})</summary><ol>${items}</ol></details>`;
+  }
+  function overdueCard(list){
+    list = list.slice().sort((a, b) => dueLeft(a) - dueLeft(b));
+    const rows = list.slice(0, 10).map(t => `<div class="od-row"><div class="od-a"><b>${esc(t.address)}</b><small>${esc(t.requester)} · ${esc(matOf(t))} · pieteikts ${esc(String(t.date).slice(0, 10))}</small></div>
+      <span class="tag w3">${IC.alertSm} ${-dueLeft(t)} ${dWord(-dueLeft(t))}</span></div>`).join('');
+    return `<div class="card section-card od-card"><div class="od-h">${IC.alertSm} Nokavētie <span class="od-n">${list.length}</span> <small>· nav piegādāti līdz termiņam</small></div>${rows}
+      ${list.length > 10 ? `<p class="hint" style="margin:8px 0 0">un vēl ${list.length - 10}…</p>` : ''}</div>`;
+  }
+
+  // ---------- Labot / dzēst ----------
+  let editId = '';
+  function editTask(id){
+    const t = findTask(id); if (!t) return;
+    editId = id;
+    const adm = isAdmUI(), done = isDone(t);
+    const opts = (list, cur) => (cur && !list.includes(cur) ? [cur].concat(list) : list).map(v => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    const dl = dueDateOf(t), d0 = new Date();
+    dlgOpen(`<h3>Labot pieteikumu</h3><p>${esc(t.id)} · ${esc(t.date)}</p>
+      <div class="field"><label class="label" for="ed_addr">Adrese</label><select class="select" id="ed_addr">${opts(state.addresses, t.address)}</select></div>
+      ${adm ? `<div class="field"><label class="label" for="ed_req">Pasūtītājs</label><select class="select" id="ed_req">${opts(state.people, t.requester)}</select></div>` : ''}
+      <div class="dlg-row">
+        <div class="field"><label class="label" for="ed_mat">Materiāls</label><select class="select" id="ed_mat">${opts(MATERIALS, t.material)}</select></div>
+        <div class="field"><label class="label" for="ed_bags">Pasūtīti maisi</label><input class="input" id="ed_bags" type="number" min="1" step="1" inputmode="numeric" value="${esc(String(t.bagsEst || ''))}"></div>
+      </div>
+      ${done ? '' : `<div class="field"><label class="switch-row" for="ed_urgent"><span class="st"><b>Steidzami</b></span><input type="checkbox" id="ed_urgent" ${t.urgent ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label></div>
+      <div class="field"><label class="label" for="ed_due">Piegādāt līdz</label><input class="input" id="ed_due" type="date" min="${isoDay(d0)}" max="${isoDay(addDaysD(d0, 14))}" value="${dl ? isoDay(dl) : ''}" data-v="${dl ? isoDay(dl) : ''}"></div>`}
+      <div class="field"><label class="label" for="ed_comment">Komentārs</label><textarea class="textarea" id="ed_comment"></textarea></div>
+      ${done ? `<div class="field"><label class="label" for="ed_qty">Piegādāti maisi</label><input class="input" id="ed_qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(String(t.m3Hauled || ''))}"></div>
+      <div class="field"><label class="label" for="ed_ckom">Kurjera komentārs</label><textarea class="textarea" id="ed_ckom"></textarea></div>
+      <p class="hint" style="margin:0 0 8px;color:var(--ink-3);font-size:12.5px">Pieteikums jau piegādāts — labot var administrators.</p>` : ''}
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Aizvērt</button>
+        <button type="button" class="btn btn-primary" id="ed_save" onclick="saveEdit()">Saglabāt</button>
+      </div>`);
+    document.getElementById('ed_comment').value = t.comment || '';
+    if (done) document.getElementById('ed_ckom').value = t.carrierComment || '';
+  }
+  function saveEdit(){
+    const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+    const data = { id: editId, address: v('ed_addr'), material: v('ed_mat'), bagsEst: v('ed_bags'), comment: v('ed_comment') };
+    if (document.getElementById('ed_req')) data.requester = v('ed_req');
+    if (document.getElementById('ed_urgent')){ data.urgent = document.getElementById('ed_urgent').checked; const due = document.getElementById('ed_due'); if (due.value && due.value !== due.dataset.v) data.deadline = due.value; }
+    if (document.getElementById('ed_qty')){ data.m3Hauled = v('ed_qty'); data.carrierComment = v('ed_ckom'); }
+    if (!data.address) return toast('Izvēlieties adresi', 'err');
+    if (!(num(data.bagsEst) > 0)) return toast('Norādiet maisu skaitu', 'err');
+    const btn = document.getElementById('ed_save'); setBusy(btn, true, 'Saglabā…');
+    google.script.run
+      .withSuccessHandler(res => { if (res && res.status === 'success'){ dlgClose(true); toast('Pieteikums izlabots'); useTasks(res); } else { setBusy(btn, false, 'Saglabāt'); toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); } })
+      .withFailureHandler(err => { setBusy(btn, false, 'Saglabāt'); toast('Kļūda: ' + err.message, 'err'); })
+      .updateTask(data);
+  }
+  function deleteTaskAsk(id){
+    const t = findTask(id); if (!t) return;
+    ask({ title: 'Dzēst pieteikumu?', html: `<b>${esc(t.address)}</b><br>${esc(t.date)} · ${esc(matOf(t))} · ${esc(q(ordered(t)))}${isDone(t) ? ' · piegādāts' : ''}<br><br>Pieteikums pazudīs no sarakstiem, statistikas un atskaitēm.`,
+      ok: 'Dzēst', cancel: 'Paturēt', danger: true }).then(yes => {
+      if (!yes) return;
+      google.script.run
+        .withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Pieteikums dzēsts'); useTasks(res); } else toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err'); })
+        .withFailureHandler(err => toast('Kļūda: ' + err.message, 'err'))
+        .deleteTask(id);
+    });
+  }
+
+  // ---------- Dalīties, saite uz pieteikumu, dienas kopsavilkums ----------
+  function taskLink(id){ return 'https://vaitkevix.cloud/sh/#kais/id=' + encodeURIComponent(id); }
+  function taskSummary(t){
+    const st = isDone(t) ? ' · piegādāts' + (t.m3Hauled ? ' (' + bags(delivered(t)) + ')' : '') : isCancelled(t) ? ' · atcelts' : ' · līdz ' + dueText(t);
+    return t.address + ' · ' + matOf(t) + ' · ' + q(ordered(t)) + st + (t.urgent && !isDone(t) && !isCancelled(t) ? ' · STEIDZAMI' : '');
+  }
+  function shareTask(id){ const t = findTask(id); if (t) shareText('Dalīties ar pieteikumu', taskSummary(t) + '\n' + taskLink(t.id)); }
+  function shareText(title, text){
+    window.__shareText = text;
+    dlgOpen(`<h3>${esc(title)}</h3>
+      <textarea class="textarea share-text" id="shareTxt" readonly onclick="this.setSelectionRange(0, this.value.length)">${esc(text)}</textarea>
+      <div class="share-opts">
+        <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
+        ${navigator.share ? `<button type="button" class="btn btn-primary" onclick="shareNative()">Dalīties citur…</button>` : ''}
+        <button type="button" class="btn btn-ghost" onclick="copyShare()">Kopēt tekstu</button>
+      </div>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Aizvērt</button></div>`);
+  }
+  function shareNative(){
+    const fail = () => toast('Šeit dalīties neizdevās — izmantojiet WhatsApp vai Kopēt tekstu', 'err');
+    try { const p = navigator.share({ text: window.__shareText || '' }); if (p && p.catch) p.catch(err => { if (!err || err.name !== 'AbortError') fail(); }); } catch(e){ fail(); }
+  }
+  function copyShare(){
+    const ta = document.getElementById('shareTxt'), text = window.__shareText || ''; let ok = false;
+    if (ta){ ta.removeAttribute('readonly'); ta.focus(); ta.setSelectionRange(0, ta.value.length); try { ok = document.execCommand('copy'); } catch(e){} ta.setAttribute('readonly', ''); }
+    if (ok) return toast('Teksts nokopēts');
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Teksts nokopēts'), () => toast('Turiet pirkstu uz teksta un izvēlieties Kopēt', 'err'));
+    else toast('Turiet pirkstu uz teksta un izvēlieties Kopēt', 'err');
+  }
+  (function readDeep(){
+    try {
+      google.script.url.getLocation(loc => {
+        const id = (loc && loc.parameter && loc.parameter.id) || ((/(?:^|[&#?])id=(KM-\d+)/.exec((loc && loc.hash) || '') || [])[1]);
+        if (id){ window.__deepId = String(id); if (state.loaded) openDeep(); }
+      });
+    } catch(e){}
+  })();
+  function openDeep(){
+    const id = window.__deepId; if (!id || !state.loaded) return;
+    window.__deepId = '';
+    const t = findTask(id);
+    if (!t) return toast('Pieteikums ' + id + ' netika atrasts', 'err');
+    state.filter = isCancelled(t) ? 'cancelled' : 'all';
+    document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === state.filter));
+    state.mine = false; document.getElementById('mineBtn').classList.remove('on');
+    state.q = t.id; const si = document.getElementById('searchInput'); if (si) si.value = t.id;
+    switchTab('task-list'); renderTaskList();
+    setTimeout(() => {
+      const el = document.querySelector('#tasksContainer article[data-id="' + CSS.escape(t.id) + '"]'); if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('is-hilite'); void el.offsetWidth; el.classList.add('is-hilite');
+    }, 250);
+  }
+  function todayLists(){
+    const today = todayStr();
+    return { today, done: state.tasks.filter(t => isDone(t) && String(t.deliveredAt || '').indexOf(today) === 0),
+      probs: state.tasks.filter(t => !isDone(t) && !isCancelled(t) && String(t.problem || '').indexOf(today) === 0) };
+  }
+  function dayCardHtml(){
+    const { done, probs } = todayLists();
+    if (!done.length && !probs.length) return '';
+    const n = done.reduce((s, t) => s + delivered(t), 0);
+    return `<div class="day-card"><h4>${IC.check} Šodien piegādāts</h4>
+      <div class="day-nums"><div><b>${done.length}</b><small>adreses</small></div><div><b>${fmt(n)}</b><small>maisi · ${kg(n)}</small></div><div><b>${probs.length}</b><small>problēmas</small></div></div>
+      <details><summary style="cursor:pointer;font-weight:800;font-size:13px">Saraksts (${done.length + probs.length})</summary><ul>
+        ${done.map(t => `<li>${esc(t.address)} · ${esc(matOf(t))} · ${esc(bags(delivered(t)))}</li>`).join('')}
+        ${probs.map(t => `<li>Nevarēja: ${esc(t.address)} · ${esc(String(t.problem).replace(/^[\d.: ]+ · [^·]* · /, ''))}</li>`).join('')}</ul></details>
+      <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;min-height:48px" onclick="shareDay()">${IC.share} Nosūtīt kopsavilkumu</button></div>`;
+  }
+  function shareDay(){
+    const { today, done, probs } = todayLists(), n = done.reduce((s, t) => s + delivered(t), 0);
+    const lines = ['Kaisāmmateriāls ' + today + ': ' + done.length + ' adreses, ' + bags(n) + ' (' + kg(n) + ')' + (probs.length ? ', ' + probs.length + ' nevarēja piegādāt' : '')];
+    done.forEach(t => lines.push('+ ' + t.address + ' — ' + matOf(t) + ', ' + bags(delivered(t))));
+    probs.forEach(t => lines.push('– ' + t.address + ' — ' + String(t.problem).replace(/^[\d.: ]+ · [^·]* · /, '')));
+    shareText('Dienas kopsavilkums', lines.join('\n'));
+  }
+
+  // ---------- Atskaite PDF (Worker HTML → pārlūka druka «Saglabāt kā PDF») ----------
+  function exportPdf(){
+    if (!state.loaded) return toast('Dati vēl lādējas, uzgaidiet', 'err');
+    const Y = state.statYear || new Date().getFullYear(), M = state.statMonth;
+    const btn = document.getElementById('pdfBtn'), lbl = document.getElementById('pdfLabel');
+    btn.disabled = true; lbl.textContent = 'Gatavo PDF…';
+    const done = () => { btn.disabled = false; lbl.textContent = 'Atskaite PDF'; };
+    google.script.run
+      .withSuccessHandler(res => { done();
+        if (!res || res.status !== 'success') return toast('Kļūda: ' + ((res && res.message) || 'nezināma kļūda'), 'err');
+        printHtml(res.html);
+        toast(res.count ? 'Atskaite atvērta — drukā izvēlieties «Saglabāt kā PDF»' : 'Šajā periodā nav piegādātu pieteikumu'); })
+      .withFailureHandler(err => { done(); toast('Kļūda: ' + err.message, 'err'); })
+      .reportPdf(Y, M === 'all' ? -1 : +M);
+  }
+  function printHtml(html){
+    const old = document.getElementById('printFrame'); if (old) old.remove();
+    const f = document.createElement('iframe'); f.id = 'printFrame';
+    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch(e){ const w = window.open('', '_blank'); if (w){ w.document.write(html); w.document.close(); } } };
+    document.body.appendChild(f); f.srcdoc = html;
+  }
+
+  // ---------- Statistika: salīdzinājums, ātrums, prognoze ----------
+  function cmpCard(rows, Y, M){
+    const now = new Date(), cy = now.getFullYear(), cm = now.getMonth(), cd = now.getDate();
+    let cur, prev, label, prevLabel;
+    if (M === 'all'){
+      const lim = Y === cy ? cm * 100 + cd : 1231;
+      cur = r => r.d.y === Y && r.d.m * 100 + r.d.d <= lim; prev = r => r.d.y === Y - 1 && r.d.m * 100 + r.d.d <= lim;
+      label = String(Y); prevLabel = (Y - 1) + (Y === cy ? ' (tajā pašā periodā)' : '');
+    } else {
+      const m = +M, py = m ? Y : Y - 1, pm = m ? m - 1 : 11, lim = Y === cy && m === cm ? cd : 31;
+      cur = r => r.d.y === Y && r.d.m === m && r.d.d <= lim; prev = r => r.d.y === py && r.d.m === pm && r.d.d <= lim;
+      label = cap(MONTHS[m]); prevLabel = cap(MONTHS[pm]) + (py !== Y ? ' ' + py : '') + (lim < 31 ? ' (līdz ' + lim + '.)' : '');
+    }
+    const agg = f => { const o = emptyAgg(); rows.filter(f).forEach(r => addTo(o, r.t)); return o; };
+    const A = agg(cur), B = agg(prev);
+    if (!B.n) return '';
+    const dl = (a, b) => { if (!b) return '<span class="d">—</span>'; const p = Math.round((a - b) / b * 100); return `<span class="d ${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${p > 0 ? '+' : ''}${p}%</span>`; };
+    return `<div class="card section-card"><h4>${IC.trend} Salīdzinājums</h4>
+      <p class="hint">${esc(label)} pret ${esc(prevLabel)}</p>
+      <div class="cmp-grid">
+        <div><b>${A.n}</b><small>pieteikumi · bija ${B.n}</small>${dl(A.n, B.n)}</div>
+        <div><b>${A.done}</b><small>piegādes · bija ${B.done}</small>${dl(A.done, B.done)}</div>
+        <div><b>${fmt(A.qty)}</b><small>maisi · bija ${fmt(B.qty)}</small>${dl(A.qty, B.qty)}</div>
+      </div></div>`;
+  }
+  function speedCard(inPeriod){
+    const L = inPeriod.map(r => r.t).filter(t => isDone(t) && t.deliveredAt).map(t => { const a = parseDT(t.date), b = parseDT(t.deliveredAt); return a && b && b >= a ? { h: (b - a) / 36e5, t } : null; }).filter(Boolean);
+    if (!L.length) return '';
+    const hrs = L.map(x => x.h).sort((a, b) => a - b), fmtH = h => h < 24 ? Math.max(1, Math.round(h)) + ' h' : fmt(Math.round(h / 2.4) / 10, 1) + ' d.';
+    const avgH = hrs.reduce((s, h) => s + h, 0) / hrs.length, med = hrs[Math.floor(hrs.length / 2)], inTime = Math.round(hrs.filter(h => h <= DUE_DAYS * 24).length / hrs.length * 100);
+    const S = {}; L.forEach(x => { const k = x.t.sia || '—'; (S[k] = S[k] || []).push(x.h); });
+    const av = a => a.reduce((s, h) => s + h, 0) / a.length;
+    const sRows = Object.entries(S).sort((a, b) => av(a[1]) - av(b[1])).map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}</td><td class="q">${fmtH(av(a))}</td></tr>`).join('');
+    return `<div class="card section-card"><h4>${IC.clock18} Piegādes ātrums</h4>
+      <p class="hint">Laiks no pieteikuma līdz piegādei · ${hrs.length} ${hrs.length === 1 ? 'piegāde' : 'piegādes'}</p>
+      <div class="speed-grid"><div><b>${fmtH(avgH)}</b><small>vidēji</small></div><div><b>${fmtH(med)}</b><small>mediāna</small></div><div><b>${inTime}%</b><small>${DUE_DAYS} dienās</small></div></div>
+      ${Object.keys(S).length ? `<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Kurjers</th><th>Piegād.</th><th>Vidēji</th></tr></thead><tbody>${sRows}</tbody></table></div>` : ''}</div>`;
+  }
+  function forecastCard(rows){
+    const now = new Date(), nm = (now.getMonth() + 1) % 12, ny = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
+    const agg = (y, m) => { const o = { n: 0, q: 0 }; rows.forEach(r => { if (r.d.y === y && r.d.m === m){ o.n++; if (isDone(r.t)) o.q += delivered(r.t); } }); return o; };
+    const last = agg(ny - 1, nm); let est, basis;
+    if (last.n){ est = last; basis = `pēc ${MONTHS[nm]} ${ny - 1}`; }
+    else {
+      const have = [1, 2, 3].map(i => { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); return agg(d.getFullYear(), d.getMonth()); }).filter(o => o.n);
+      if (!have.length) return '';
+      est = { n: have.reduce((s, o) => s + o.n, 0) / have.length, q: have.reduce((s, o) => s + o.q, 0) / have.length };
+      basis = `vidēji pēdējos ${have.length} mēnešos`;
+    }
+    return `<div class="card section-card"><h4>${IC.clock18} Prognoze · ${cap(MONTHS[nm])} ${ny}</h4>
+      <div class="fc-nums"><div><b>~${fmt(Math.round(est.n))}</b><small>pieteikumi</small></div><div><b>~${fmt(est.q)}</b><small>maisi · ~${kg(est.q)}</small></div></div>
+      <p class="hint" style="margin:6px 0 0">Aprēķināts ${basis}. Tas ir aptuvens novērtējums plānošanai (sāls un smilšu krājumiem).</p></div>`;
+  }
+
+  // ---------- AI ----------
+  function aiRun(fn, args, ok, fail){
+    try { google.script.run.withSuccessHandler(res => { if (res && res.status === 'success') ok(res); else fail((res && res.message) || 'AI kļūda'); })
+      .withFailureHandler(e => fail(e.message || 'AI kļūda'))[fn].apply(null, args); } catch(e){ fail('AI nav pieejams'); }
+  }
+  function aiNoteClear(key){ const n = document.getElementById('aip_' + key); if (n){ n.hidden = true; n.innerHTML = ''; } }
+  function aiPhotoCheck(key){
+    const note = document.getElementById('aip_' + key), src = (photos[key] || [])[0];
+    if (!note || !src) return;
+    note.className = 'ai-note'; note.hidden = false; note.innerHTML = '<span class="spinner sm"></span> AI pārbauda bildi…';
+    shrinkData(src, 640).then(small => aiRun('aiCheckPhoto', [small], res => {
+      if (!(photos[key] || []).length) return aiNoteClear(key);
+      const d = res.data || {};
+      if (d.ok){ note.className = 'ai-note ok'; note.textContent = 'Bilde der' + (d.bags ? ' · bildē ~' + bags(d.bags) : ''); setTimeout(() => { note.hidden = true; }, 3500); return; }
+      note.className = 'ai-note warn'; note.innerHTML = `${IC.alertSm} ${esc(d.note || 'Bilde nav skaidra')} — ieteicams uzņemt vēlreiz.`;
+    }, () => aiNoteClear(key)));
+  }
+  function aiFromMsg(){
+    dlgOpen(`<h3>Pieteikt no ziņas (AI)</h3><p>Ielīmējiet ziņu — AI aizpildīs adresi, pasūtītāju, materiālu, maisu skaitu un komentāru. Pēc tam pārbaudiet.</p>
+      <textarea id="aiMsg" class="textarea" style="min-height:130px" placeholder="Piem., Dzelzavas 104 vajag 6 maisus sāls, nolikt pie vārtiem, steidzami"></textarea>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Atcelt</button>
+      <button type="button" class="btn btn-primary" onclick="dlgClose(document.getElementById('aiMsg').value)">Aizpildīt</button></div>`).then(txt => {
+      if (!txt || !String(txt).trim()) return;
+      const btn = document.getElementById('aiMsgBtn'); btn.disabled = true; const lbl = btn.innerHTML; btn.innerHTML = '<span class="spinner sm"></span> AI lasa ziņu…';
+      const done = () => { btn.disabled = false; btn.innerHTML = lbl; };
+      aiRun('aiParseMessage', [String(txt)], res => {
+        done();
+        const d = res.data || {};
+        if (d.address){ AddrSearch.set(d.address); state.newAddr = ''; }
+        if (d.requester){ const sel = document.getElementById('requester'); if (!sel.disabled && [...sel.options].some(o => o.value === d.requester)) sel.value = d.requester; }
+        if (d.material && MATERIALS.includes(d.material)) pickMat(d.material);
+        if (d.bags) setQty(+d.bags);
+        document.getElementById('urgent').checked = !!d.urgent;
+        if (d.comment) document.getElementById('comment').value = d.comment;
+        toast(d.address ? 'Aizpildīts — pārbaudiet un nosūtiet' : 'Adresi sarakstā neatradu — izvēlieties to', d.address ? 'ok' : 'err');
+      }, msg => { done(); toast(msg, 'err'); });
+    });
+    setTimeout(() => { const t = document.getElementById('aiMsg'); if (t) t.focus(); }, 60);
+  }
+  function aiStatsCard(periodName){
+    if (!state.ai) return '';
+    const a = state.aiA, sum = state.aiSum[state.statYear + '-' + state.statMonth];
+    return `<div class="card section-card"><h4>${IC.chat} Jautāt AI</h4>
+      <div class="ai-ask"><input id="aiQ" class="input" placeholder="Piem., cik sāls piegādāts Hipokrāta ielā janvārī?" value="${esc(a ? a.q : '')}" onkeydown="if(event.key==='Enter')aiAskRun()">
+        <button type="button" class="btn btn-primary" id="aiQBtn" onclick="aiAskRun()">Jautāt</button></div>
+      ${a && a.text ? `<div class="ai-answer">${esc(a.text)}</div>` : ''}
+      <button type="button" class="btn btn-ghost btn-block" id="aiSumBtn" style="margin-top:10px;min-height:48px" onclick="aiSumRun()">Kopsavilkums · ${esc(periodName)}</button>
+      ${sum ? `<div class="ai-answer">${esc(sum)}</div>` : ''}</div>`;
+  }
+  function aiAskRun(){
+    const q = (document.getElementById('aiQ').value || '').trim(); if (!q) return;
+    const btn = document.getElementById('aiQBtn'); setBusy(btn, true, 'Domā…');
+    aiRun('aiAsk', [q], res => { state.aiA = { q, text: res.text }; renderStatsView(); }, msg => { setBusy(btn, false, 'Jautāt'); toast(msg, 'err'); });
+  }
+  function aiSumRun(){
+    const btn = document.getElementById('aiSumBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner sm"></span> AI raksta kopsavilkumu…';
+    const sk = state.statYear + '-' + state.statMonth;
+    aiRun('aiMonthSummary', [state.statYear, state.statMonth === 'all' ? -1 : +state.statMonth], res => { state.aiSum[sk] = res.text; renderStatsView(); }, msg => { toast(msg, 'err'); renderStatsView(); });
+  }
+
 </script>
 
 <script>
