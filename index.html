@@ -16,7 +16,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://vaitkevix.cloud/sh/api">
   <script>
-  /* Ātrā versija: google.script.run → Cloudflare (dati Cloudflare D1, bez Google). © VAITKEVIX, SIA */
+  /* Ātrā versija: google.script.run → Cloudflare (dati Cloudflare D1, bez Google). © VAITKEVIX */
   (function () {
     var API = 'https://vaitkevix.cloud/sh/api/kais';
     function call(fn, args, ok, fail, uo) {
@@ -46,7 +46,7 @@
     google.script = { run: runner(), url: { getLocation: function (cb) { cb({ parameter: q, parameters: {}, hash: location.hash.slice(1) }); } }, host: { close: function () {}, setHeight: function () {} } };
   })();
   </script>
-<script>/*SH viena saite: lietotne strādā tikai portālā vaitkevix.cloud/sh. © VAITKEVIX, SIA*/(function(){try{if(window.top!==window)return}catch(e){return}var h=location.hash.slice(1);location.replace('https://vaitkevix.cloud/sh/#kais'+(h?'/'+h:''))})()</script>
+<script>/*SH viena saite: lietotne strādā tikai portālā vaitkevix.cloud/sh. © VAITKEVIX*/(function(){try{if(window.top!==window)return}catch(e){return}var h=location.hash.slice(1);location.replace('https://vaitkevix.cloud/sh/#kais'+(h?'/'+h:''))})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -558,7 +558,7 @@
     /* =====================================================================
        VIENOTAIS STILS — kā Izvešanas pieteikumi un Aizvietošana
        (zaļā krāsa, stikla virsmas, mazāk noapaļoti stūri)
-       © VAITKEVIX, SIA
+       © VAITKEVIX
        ===================================================================== */
     :root{
       --bg:#e8efe9; --bg-blob-1:rgba(245,150,50,.44); --bg-blob-2:rgba(16,150,130,.36); --bg-blob-3:rgba(150,205,60,.28);
@@ -713,7 +713,7 @@
       /* ================================================================
        SH VIENOTAIS STILS — kopīgs visām SH lietotnēm (Aizvietošana, Izvešana,
        Kaisāmmateriāls, Personāls, Budžets). Mierīgs pelēks fons, viens zaļais
-       akcents, krāsa tikai tur, kur tā kaut ko nozīmē. © VAITKEVIX, SIA
+       akcents, krāsa tikai tur, kur tā kaut ko nozīmē. © VAITKEVIX
        ================================================================ */
     :root{
       --bg:#f3f4f3; --bg-blob-1:transparent; --bg-blob-2:transparent; --bg-blob-3:transparent;
@@ -899,7 +899,7 @@
     .hero .scene,.shadow3d,.sack,.float-flake,#flakes{display:none!important}
     .lock .ic{animation:none!important}
 
-    /* ===== 2026-12-04: Izvešanas iespējas — labošana, vēsture, termiņi, vairākas bildes, karte, AI, atskaite. © VAITKEVIX, SIA ===== */
+    /* ===== 2026-12-04: Izvešanas iespējas — labošana, vēsture, termiņi, vairākas bildes, karte, AI, atskaite. © VAITKEVIX ===== */
     .dlg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(10,16,22,.55);backdrop-filter:blur(3px)}
     .dlg[hidden]{display:none}
     .dlg-box{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:20px;border-radius:var(--r-lg,20px);background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow-hi)}
@@ -2129,7 +2129,7 @@
 
   // ---------- Excel (agrāk Google tabula «Kaisāmmateriāls · Pieteikumi») ----------
   function loadX(){ return window.ExcelJS ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload = res; s.onerror = () => rej(new Error('Neizdevās ielādēt Excel bibliotēku')); document.head.appendChild(s); }); }
-  // Bilžu sīktēli Excel failam (pārlūkā samazina). © VAITKEVIX, SIA
+  // Bilžu sīktēli Excel failam (pārlūkā samazina). © VAITKEVIX
   const TH_ = {}, urlsOf = s => String(s || '').split(/\s+/).filter(u => /^https?:/.test(u));
   function thumb(url, w){ const k = url + '|' + w;
     return TH_[k] || (TH_[k] = (async () => { try { const r = await fetch(url.replace(/([?&]sz=)w\d+/, '$1w600')); if (!r.ok) return null;
@@ -2142,7 +2142,7 @@
     try {
       await loadX();
       const list = visibleTasks();
-      const wb = new ExcelJS.Workbook(); wb.creator = 'SH | Kaisāmmateriāls · © VAITKEVIX, SIA';
+      const wb = new ExcelJS.Workbook(); wb.creator = 'SH | Kaisāmmateriāls · © VAITKEVIX';
       const ws = wb.addWorksheet('Pieteikumi', { views: [{ state: 'frozen', ySplit: 1 }] });
       ws.columns = [['ID', 17], ['Datums', 16], ['Adrese', 34], ['Pasūtītājs', 20], ['Materiāls', 16], ['Pasūtīti maisi', 10], ['Pasūtīts (kg)', 11], ['Komentārs', 30], ['Statuss', 14],
         ['Kurjers', 20], ['Piegādāti maisi', 10], ['Piegādāts (kg)', 11], ['Kurjera komentārs', 30], ['Piegādes laiks', 16], ['Bilde (pieteikums)', 18], ['Bilde (pēc piegādes)', 18]].map(([header, width]) => ({ header, width }));
@@ -2697,7 +2697,7 @@
   /* ================================================================
    * 2026-12-04: Izvešanas iespējas Kaisāmmateriālā — labošana/dzēšana, vēsture, steidzams + termiņš,
    * vienreizēja adrese, pēdējās/tuvākās adreses, vairākas bildes ar zīmogu, atskaite PDF, dalīšanās,
-   * karte un kārtošana kurjeram, AI, salīdzinājums/ātrums/prognoze. © VAITKEVIX, SIA
+   * karte un kārtošana kurjeram, AI, salīdzinājums/ātrums/prognoze. © VAITKEVIX
    * ================================================================ */
   Object.assign(IC, {
     edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>',

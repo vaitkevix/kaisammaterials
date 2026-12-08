@@ -5,4 +5,4 @@ pa visu telefona ekrānu (bez baltām joslām augšā un apakšā) un ļauj to p
 
 Dati un loģika atrodas Google Apps Script / Google Sheets — šī lapa tikai ielādē lietotni.
 
-© VAITKEVIX, SIA. Visas tiesības aizsargātas.
+© VAITKEVIX. Visas tiesības aizsargātas.
