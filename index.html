@@ -305,7 +305,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 /* Atvērts pieteikums / piegāde / problēma (9.3 / 9.5 / 9.6) — pilnekrāna lapa */
 .pane{position:fixed;inset:0;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--u-bg);animation:fadeUp .2s ease-out}
 .pane.white{background:var(--u-surf)}
-.pane.white .u-foot{background:linear-gradient(transparent,var(--u-surf) 30%)}
+.pane .u-foot{background:var(--u-bg);box-shadow:0 -1px 0 var(--u-line);margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px;padding-top:12px}
+.pane.white .u-foot{background:var(--u-surf)}
+@media(min-width:900px){.pane .u-foot{margin-left:-32px;margin-right:-32px;padding-left:32px;padding-right:32px}}
+.pane .u-wrap{padding-bottom:calc(16px + var(--u-safe-b,0px))}
 .pane .u-wrap{min-height:100%;padding-top:16px;max-width:640px}
 .pane .u-h1{overflow-wrap:anywhere}
 .pane .u-card .u-kv b{overflow-wrap:anywhere;max-width:62%}
