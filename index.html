@@ -1362,7 +1362,9 @@
   function isDone(t){ return t.status === 'Izpildīts' || t.status === 'Piegādāts'; }
   function isCancelled(t){ return t.status === 'Atcelts'; }
   function statusText(t){ return isDone(t) ? 'Piegādāts' : isCancelled(t) ? 'Atcelts' : 'Gaida piegādi'; }
-  function meKais(){ try { return JSON.parse(localStorage.getItem('shx_kais_user') || 'null') || {}; } catch(e){ return {}; } }
+  // Pārvaldnieka skatīšanās režīms (portāla viesis bez sesijas): tikai skatīties
+  function isGuest(){ try { return localStorage.getItem('sh_guest') === '1' && !localStorage.getItem('sh_t'); } catch(e){ return false; } }
+  function meKais(){ if (isGuest()) return {}; try { return JSON.parse(localStorage.getItem('shx_kais_user') || 'null') || {}; } catch(e){ return {}; } }
   const PROB_REASONS = ['Nav kur nolikt', 'Slēgts / nav piekļuves', 'Nav materiāla', 'Cits'];
   function probHtml(t){
     return (t.problem ? `<div class="note" style="border-left:3px solid var(--red,#dc2626)"><b>Problēma:</b> ${esc(t.problem)}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank">bilde</a>` : ''}</div>` : '')
@@ -1740,6 +1742,11 @@
       if (pu && pu.role === 'admin') state.unlocked = true;
       else if (!state.unlocked && localStorage.getItem('sh_t')) { const tb = document.querySelector('.tab[data-tab="carrier"]'); if (tb) tb.style.display = 'none'; }
     } catch(e){}
+    if (isGuest()) {   // viesis: bez «Jauns» un «Kurjers», uzreiz pieteikumu saraksts
+      state.unlocked = false;
+      document.querySelectorAll('.tab[data-tab="new-task"], .tab[data-tab="carrier"]').forEach(tb => tb.style.display = 'none');
+      switchTab('task-list');
+    }
     renderHeroStatic();
     renderSkeletons();
     moveTabInd();
@@ -1783,6 +1790,7 @@
   }
 
   function switchTab(id){
+    if (isGuest() && (id === 'new-task' || id === 'carrier')) id = 'task-list';
     const changed = state.tab !== id;
     state.tab = id;
     document.body.dataset.tab = id;
@@ -2192,7 +2200,7 @@
     if (!list.length){
       box.innerHTML = state.tasks.length
         ? emptyState(IC.inbox, state.filter === 'cancelled' ? 'Nav atceltu pieteikumu' : 'Nekas netika atrasts', 'Pamēģiniet citu filtru vai meklēšanas vārdu.')
-        : emptyState(IC.flakeBig, 'Vēl nav pieteikumu', 'Izveidojiet pirmo pieteikumu cilnē “Jauns”.');
+        : emptyState(IC.flakeBig, 'Vēl nav pieteikumu', isGuest() ? 'Šeit parādīsies kaisāmmateriāla pieteikumi.' : 'Izveidojiet pirmo pieteikumu cilnē “Jauns”.');
       return;
     }
 
@@ -2711,7 +2719,7 @@
   function addDaysD(d, n){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function parseDT(s){ const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(s || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 12), +(m[5] || 0)) : null; }
   function todayStr(){ const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear(); }
-  function courierName(){ try { return localStorage.getItem('shx_kais_courier') || (meKais().role === 'kurjers' ? meKais().name : '') || ''; } catch(e){ return ''; } }
+  function courierName(){ if (isGuest()) return ''; try { return localStorage.getItem('shx_kais_courier') || (meKais().role === 'kurjers' ? meKais().name : '') || ''; } catch(e){ return ''; } }
   function findTask(id){ return state.tasks.find(t => t.id === id); }
 
   // ---------- Tiesības (serveris pārbauda tāpat) ----------
