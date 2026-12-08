@@ -62,8 +62,8 @@ addon = open('sh-addon.js', encoding='utf-8').read()
 ver = hashlib.sha1(addon.encode()).hexdigest()[:8]
 shx = '''<style>@media(max-width:420px){.t-long{display:none}}@media(min-width:421px){.t-short{display:none}}</style><script>
 window.SHX = {
-  app: 'kais', title: 'Jauns pieteikums', api: 'https://vaitkevix.cloud/sh/api', icon: 'icon.png',
-  sub: 'Lai pieteiktu, ievadiet savu PIN kodu', hint: 'Tas pats PIN, kas Aizvietošanā.',
+  app: 'kais', title: ['Jauns pieteikums', 'Новая заявка', 'New request'], api: 'https://vaitkevix.cloud/sh/api', icon: 'icon.png',
+  sub: ['Lai pieteiktu, ievadiet savu PIN kodu', 'Чтобы подать заявку, введите свой PIN-код', 'To make a request, enter your PIN'], hint: ['Tas pats PIN, kas Aizvietošanā.', 'Тот же PIN, что и в «Замещении».', 'The same PIN as in Substitution.'],
   gateIn: '#new-task', ownMenu: '.actions', a2hs: true,
   homeTab: function (k) { return k === 'kurjers' ? 'carrier' : 'new-task'; },
   tourKind: function (u) { return state.tab === 'carrier' && state.unlocked ? 'kurjers' : (u && u.kind === 'admin' ? 'admin' : 'pieteicejs'); },
@@ -73,24 +73,24 @@ window.SHX = {
   onOut: function () { shxCourierOut(); },
   tours: {
     pieteicejs: [
-      { title: 'Sveiki!', text: 'Īsa pamācība, kā pieteikt kaisāmmateriālu. Aizņems pusminūti.' },
-      { sel: '#tabs', title: 'Cilnes', text: 'Jauns — pieteikt piegādi. Saraksts — visi pieteikumi un statuss. Kurjers — kurjeriem. Statistika — kopsavilkums.' },
-      { sel: '#ac', tab: 'new-task', title: 'Adrese', text: 'Sāciet rakstīt adresi un izvēlieties no saraksta.' },
-      { sel: '#requester', tab: 'new-task', title: 'Pasūtītājs', text: 'Jūsu vārds ir aizpildīts automātiski.' },
-      { sel: '#matPick', tab: 'new-task', title: 'Materiāls', text: 'Sāls, smilts vai mix.' },
-      { sel: '#qtyOrder', tab: 'new-task', title: 'Daudzums', text: 'Norādiet maisu skaitu ar − un +.' },
-      { sel: '#dz-new', tab: 'new-task', title: 'Bilde', text: 'Ja vajag, pievienojiet bildi.' },
-      { sel: '#submitBtn', tab: 'new-task', title: 'Nosūtīt', text: 'Pieteikums saglabājas uzreiz, arī ar vāju internetu.' },
-      { sel: '#searchInput', tab: 'task-list', title: 'Saraksts', text: 'Meklējiet pēc adreses, pasūtītāja vai materiāla un sekojiet statusam.' },
-      { sel: '.shx-help', tab: 'new-task', title: 'Izvēlne', text: 'Šeit ir pamācība, pievienošana sākuma ekrānam un iziešana.' },
-      { title: 'Viss gatavs!', text: 'Veiksmīgu darbu!' }
+      { title: ['Sveiki!', 'Здравствуйте!', 'Hello!'], text: ['Īsa pamācība, kā pieteikt kaisāmmateriālu. Aizņems pusminūti.', 'Короткая инструкция, как заказать посыпочный материал. Займёт полминуты.', 'A short guide to ordering gritting material. Takes half a minute.'] },
+      { sel: '#tabs', title: ['Cilnes', 'Вкладки', 'Tabs'], text: ['Jauns — pieteikt piegādi. Saraksts — visi pieteikumi un statuss. Kurjers — kurjeriem. Statistika — kopsavilkums.', 'Новая — заказать доставку. Заявки — все заявки и их статус. Курьер — для курьеров. Статистика — сводка.', 'New — order a delivery. Requests — all requests and their status. Courier — for couriers. Statistics — summary.'] },
+      { sel: '#ac', tab: 'new-task', title: ['Adrese', 'Адрес', 'Address'], text: ['Sāciet rakstīt adresi un izvēlieties no saraksta.', 'Начните вводить адрес и выберите из списка.', 'Start typing the address and choose from the list.'] },
+      { sel: '#requester', tab: 'new-task', title: ['Pasūtītājs', 'Заказчик', 'Ordered by'], text: ['Jūsu vārds ir aizpildīts automātiski.', 'Ваше имя заполнено автоматически.', 'Your name is filled in automatically.'] },
+      { sel: '#matPick', tab: 'new-task', title: ['Materiāls', 'Материал', 'Material'], text: ['Sāls, smilts vai mix.', 'Соль, песок или смесь.', 'Salt, sand or mix.'] },
+      { sel: '#qtyOrder', tab: 'new-task', title: ['Daudzums', 'Количество', 'Quantity'], text: ['Norādiet maisu skaitu ar − un +.', 'Укажите количество мешков кнопками − и +.', 'Set the number of bags with − and +.'] },
+      { sel: '#dz-new', tab: 'new-task', title: ['Bilde', 'Фото', 'Photo'], text: ['Ja vajag, pievienojiet bildi.', 'Если нужно, добавьте фото.', 'Add a photo if needed.'] },
+      { sel: '#submitBtn', tab: 'new-task', title: ['Nosūtīt', 'Отправить', 'Send'], text: ['Pieteikums saglabājas uzreiz, arī ar vāju internetu.', 'Заявка сохраняется сразу, даже при слабом интернете.', 'The request is saved right away, even with weak internet.'] },
+      { sel: '#searchInput', tab: 'task-list', title: ['Saraksts', 'Список', 'List'], text: ['Meklējiet pēc adreses, pasūtītāja vai materiāla un sekojiet statusam.', 'Ищите по адресу, заказчику или материалу и следите за статусом.', 'Search by address, orderer or material and follow the status.'] },
+      { sel: '.shx-help', tab: 'new-task', title: ['Izvēlne', 'Меню', 'Menu'], text: ['Šeit ir pamācība, pievienošana sākuma ekrānam un iziešana.', 'Здесь инструкция, добавление на главный экран и выход.', 'Here you find the guide, add to home screen and sign out.'] },
+      { title: ['Viss gatavs!', 'Всё готово!', 'All set!'], text: ['Veiksmīgu darbu!', 'Удачной работы!', 'Have a good day at work!'] }
     ],
     kurjers: [
-      { title: 'Sveiki!', text: 'Īsa pamācība kurjeram. Aizņems pusminūti.' },
-      { sel: '#carrierContainer', tab: 'carrier', title: 'Jūsu piegādes', text: 'Šeit ir visi gaidošie pieteikumi.' },
-      { sel: '#carrierContainer .task, #carrierContainer', tab: 'carrier', title: 'Atzīmēt piegādātu', text: 'Jūsu uzņēmums jau ir izvēlēts. Norādiet daudzumu, pievienojiet bildi un spiediet Piegādāts.' },
-      { sel: '.shx-help', tab: 'carrier', title: 'Izvēlne', text: 'Pamācība, pievienošana sākuma ekrānam un iziešana.' },
-      { title: 'Viss gatavs!', text: 'Veiksmīgu darbu!' }
+      { title: ['Sveiki!', 'Здравствуйте!', 'Hello!'], text: ['Īsa pamācība kurjeram. Aizņems pusminūti.', 'Короткая инструкция для курьера. Займёт полминуты.', 'A short guide for couriers. Takes half a minute.'] },
+      { sel: '#carrierContainer', tab: 'carrier', title: ['Jūsu piegādes', 'Ваши доставки', 'Your deliveries'], text: ['Šeit ir visi gaidošie pieteikumi.', 'Здесь все ожидающие заявки.', 'All pending requests are here.'] },
+      { sel: '#carrierContainer .task, #carrierContainer', tab: 'carrier', title: ['Atzīmēt piegādātu', 'Отметить доставку', 'Mark as delivered'], text: ['Jūsu uzņēmums jau ir izvēlēts. Norādiet daudzumu, pievienojiet bildi un spiediet Piegādāts.', 'Ваша компания уже выбрана. Укажите количество, добавьте фото и нажмите «Подтвердить доставку».', 'Your company is already selected. Enter the quantity, add a photo and tap Confirm delivery.'] },
+      { sel: '.shx-help', tab: 'carrier', title: ['Izvēlne', 'Меню', 'Menu'], text: ['Pamācība, pievienošana sākuma ekrānam un iziešana.', 'Инструкция, добавление на главный экран и выход.', 'Guide, add to home screen and sign out.'] },
+      { title: ['Viss gatavs!', 'Всё готово!', 'All set!'], text: ['Veiksmīgu darbu!', 'Удачной работы!', 'Have a good day at work!'] }
     ]
   }
 };
@@ -117,13 +117,13 @@ var shxOldPin = window.checkCarrierPin;
 window.checkCarrierPin = function () {
   var inp = document.getElementById('carrierPinInput'), pw = inp.value.trim(); if (!pw) return inp.focus();
   SHXR.who(pw).then(function (u) {
-    if (u.kind !== 'kurjers') throw new Error('Ievadiet sava uzņēmuma (SIA) paroli');
+    if (u.kind !== 'kurjers') throw new Error(L3('Ievadiet sava uzņēmuma (SIA) paroli', 'Введите пароль своей компании (SIA)', 'Enter your company (SIA) password'));
     try { localStorage.setItem('shx_kais_courier', u.name); sessionStorage.setItem('carrierOk', '1'); } catch (e) {}
     state.unlocked = true; renderCarrierList(); SHXR.maybeTourKind('kurjers');
   }).catch(function (err) {
     if (err.message === 'Nepareizs PIN') return shxOldPin();   // pagaidām der arī vecā kopējā parole
     var card = document.getElementById('lockCard'); if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
-    inp.value = ''; toast(/fetch|network/i.test(err.message) ? 'Nav interneta' : err.message, 'err');
+    inp.value = ''; toast(/fetch|network/i.test(err.message) ? L3('Nav interneta', 'Нет интернета', 'No internet') : err.message, 'err');
   });
 };
 (function () {
