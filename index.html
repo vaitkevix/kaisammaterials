@@ -1365,20 +1365,19 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (tel && live && !isGuest()) x.push(`<a class="chip-link" href="${telHref(tel)}">${IC.phone} Zvanīt</a>`);
     x.push(`<a class="chip-link" href="${mapsUrl(t.address)}" target="_blank" rel="noopener">${IC.pin} Google Maps</a>`);
     if (live && PANE.from === 'carrier') pickupFor(t).forEach(pk => x.push(`<a class="chip-link" href="${esc(pk.map)}" target="_blank" rel="noopener" title="${esc(pk.addr)}">${IC.bag} Paņemt ${esc(pk.acc)}</a>`));
-    if (siaMode() && live && !t.accepted) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, true)">${IC.check} Pieņemu</button>`);
     if (siaMode() && live) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, false)">Nevaru šajā datumā</button>`);
     if (!isGuest()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="shareTask(this.dataset.id)">${IC.share} Dalīties</button>`);
     if (canDelete(t)) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="deleteTaskAsk(this.dataset.id)">${IC.trash} Dzēst</button>`);
     if (isCancelled(t) && isAdmUI()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="cancelTask(this.dataset.id, true)">Atjaunot</button>`);
     const wz = `<a class="u-btn line" href="${wazeUrl(t.address)}" target="_blank" rel="noopener">${IC.mapIc.replace('width="16" height="16"', '')}<span>Kartē · Waze</span></a>`;
     let foot;
-    if (PANE.from === 'carrier' && canMark(t)) foot = `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Apstiprināt piegādi</span></button>`
+    if (PANE.from === 'carrier' && canMark(t)) foot = `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Izpildīt</span></button>`
         + (canProblem(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>Problēma — ziņot vadītājam</span></button>` : '') + (live ? wz : '');
     else {
       const ed = canEdit(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="editTask(this.dataset.id)">${IC.edit}<span>Labot</span></button>` : '';
       const cc = canCancel(t) && !isCancelled(t) ? `<button type="button" class="u-btn red" data-id="${id}" onclick="cancelTask(this.dataset.id)">${IC.x}<span>Atcelt</span></button>` : '';
       foot = (live ? wz : '') + (ed || cc ? `<div class="u-btns">${ed}${cc}</div>` : '')
-        + (canMark(t) ? `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Apstiprināt piegādi</span></button>` : '');
+        + (canMark(t) ? `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Izpildīt</span></button>` : '');
     }
     return `<div class="u-wrap">
       <button type="button" class="u-back" onclick="paneClose()">${CHEV_L}<span>${esc(backLabel())}</span></button>
@@ -1425,14 +1424,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       : `<input type="hidden" id="sia_${r}" value="${esc(c || courierName() || (meKais().name || ''))}">`;
     return `<div class="u-wrap">
       <button type="button" class="u-back" onclick="paneBack()">${CHEV_L}<span>${esc(PANE.from === 'carrier' ? backLabel() : 'Pieteikums')}</span></button>
-      <div><h1 class="u-h1">Apstiprināt piegādi</h1><p class="u-sub">${esc(t.address)} · ${esc(matOf(t))}</p></div>
+      <div><h1 class="u-h1">Izpildīt piegādi</h1><p class="u-sub">${esc(t.address)} · ${esc(matOf(t))}</p></div>
       <div class="field">${mdropzone('c' + r, { big: 1, title: isAdmUI() ? 'Bilde pēc piegādes' : 'Bilde pēc piegādes · obligāti' })}<div class="ai-note" id="aip_c${r}" hidden></div></div>
       ${siaF}
       <div class="field"><label class="label" for="qty_${r}">Piegādāti maisi <span class="opt">· 1 maiss = ${BAG_KG} kg</span></label>
         <div class="stepper"><button type="button" class="key" onclick="paneStep('qty_${r}', -1)" aria-label="Mazāk">–</button><div class="wrap"><input class="input" type="number" min="0" step="1" inputmode="numeric" id="qty_${r}" value="${esc(String(Math.round(ordered(t)) || ''))}"></div><button type="button" class="key" onclick="paneStep('qty_${r}', 1)" aria-label="Vairāk">+</button></div></div>
       <div class="field"><label class="label" for="cc_${r}">Kurjera komentārs</label><textarea class="textarea" id="cc_${r}" placeholder="Piemēram: nolikts pie durvīm"></textarea></div>
       <div class="u-foot">
-        <button type="button" class="u-btn green" id="compBtn_${r}" onclick="submitTaskCompletion(${r})">${IC.check}<span>Apstiprināt piegādi</span></button>
+        <button type="button" class="u-btn green" id="compBtn_${r}" onclick="submitTaskCompletion(${r})">${IC.check}<span>Izpildīt</span></button>
         ${canProblem(t) ? `<button type="button" class="u-btn line" data-id="${esc(t.id)}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>Problēma — ziņot vadītājam</span></button>` : ''}
       </div>
     </div>`;
@@ -1802,12 +1801,12 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
           toast('Piegāde atzīmēta');
           loadTasks();
         } else {
-          setBusy(btn, false, 'Apstiprināt piegādi');
+          setBusy(btn, false, 'Izpildīt');
           toast(T_ERR(res), 'err');
         }
       })
       .withFailureHandler(err => {
-        setBusy(btn, false, 'Apstiprināt piegādi');
+        setBusy(btn, false, 'Izpildīt');
         toast(T_ERRM(err), 'err');
       })
       .completeTask({
@@ -2516,13 +2515,13 @@ var shxOldPin = window.checkCarrierPin;
 window.checkCarrierPin = function () {
   var inp = document.getElementById('carrierPinInput'), pw = inp.value.trim(); if (!pw) return inp.focus();
   SHXR.who(pw).then(function (u) {
-    if (u.kind !== 'kurjers') throw new Error(L3('Ievadiet sava uzņēmuma (SIA) paroli', 'Введите пароль своей компании (SIA)', 'Enter your company (SIA) password'));
+    if (u.kind !== 'kurjers') throw new Error('Ievadiet sava uzņēmuma (SIA) paroli');
     try { localStorage.setItem('shx_kais_courier', u.name); sessionStorage.setItem('carrierOk', '1'); } catch (e) {}
     state.unlocked = true; renderCarrierList(); SHXR.maybeTourKind('kurjers');
   }).catch(function (err) {
     if (err.message === 'Nepareizs PIN') return shxOldPin();   // pagaidām der arī vecā kopējā parole
     var card = document.getElementById('lockCard'); if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
-    inp.value = ''; toast(/fetch|network/i.test(err.message) ? L3('Nav interneta', 'Нет интернета', 'No internet') : err.message, 'err');
+    inp.value = ''; toast(/fetch|network/i.test(err.message) ? 'Nav interneta' : err.message, 'err');
   });
 };
 (function () {
