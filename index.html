@@ -205,7 +205,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 /* Pogas */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:12px;border:1px solid var(--u-line);background:var(--u-surf);color:var(--u-ink);font:800 16px/1.15 var(--u-font);cursor:pointer;text-decoration:none;text-align:center}
 .btn-primary{background:var(--u-brand);border-color:transparent;color:#fff}
-.btn-dark{background:var(--u-dark);border-color:transparent;color:var(--u-on-dark)}
 .btn-ghost{background:var(--u-surf)}
 .btn-danger{background:var(--u-bad-bg);border-color:transparent;color:var(--u-bad)}
 .btn-block{display:flex;width:100%;min-height:60px;font-size:18px}
@@ -223,15 +222,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 
 /* Kartītes */
 .card{background:var(--u-surf);border:1px solid var(--u-line);border-radius:16px;min-width:0}
-.panel,.section-card,.sia-card,.month-card,.pk-card,.day-card,.lock{padding:16px}
-.section-card h4,.sia-card h4,.month-card h4,.pk-card h4,.day-card h4{margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 15px/1.3 var(--u-font)}
+.section-card,.sia-card,.pk-card,.day-card,.lock{padding:16px}
+.section-card h4,.sia-card h4,.pk-card h4,.day-card h4{margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 15px/1.3 var(--u-font)}
 .section-card h4 svg,.sia-card h4 svg,.pk-card h4 svg,.day-card h4 svg{color:var(--u-ink-3)}
 .hint{margin:0 0 10px;font:500 14px/1.4 var(--u-font);color:var(--u-ink-3)}
 .note{padding:12px 14px;border-radius:12px;background:var(--u-field);font:600 15px/1.4 var(--u-font);overflow-wrap:anywhere}
 .note b{font-weight:800}
 .note.bad{background:var(--u-bad-bg);color:var(--u-bad)}
-.pill,.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font:800 12px/16px var(--u-font);background:var(--u-mut-bg);color:var(--u-mut);white-space:nowrap}
-.pill.done{background:var(--u-ok-bg);color:var(--u-ok)}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font:800 12px/16px var(--u-font);background:var(--u-mut-bg);color:var(--u-mut);white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag.urgent,.tag.w2{background:var(--u-warn-bg);color:var(--u-warn)}
 .tag.w3{background:var(--u-bad-bg);color:var(--u-bad)}
@@ -261,11 +259,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .klist .u-row{padding:14px 0;align-items:center}
 .klist .u-row .u-t b{overflow-wrap:anywhere}
 .klist .u-row small{overflow-wrap:anywhere}
-.u-row .bs{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;max-width:44%}
 .u-badge.bad{background:var(--u-bad-bg);color:var(--u-bad)}
 .u-num svg{width:18px;height:18px}
-.is-hilite{animation:hilite 1.6s ease-out}
-@keyframes hilite{0%,40%{background:var(--u-ok-bg)}}
 @media(min-width:900px){.klist{padding:0 20px}}
 
 /* Kurjers */
@@ -280,10 +275,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .mp-b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mp .chip-link{min-height:36px;padding:0 10px;font-size:13px}
 .mp .tags{margin-top:4px}
-.route-card{padding:16px;display:flex;flex-direction:column;gap:10px}
-.route-card .rt{font:800 15px/1.3 var(--u-font)}
-.route-card .rn{font:800 20px/1.25 var(--u-font);overflow-wrap:anywhere}
-.route-card small{font:600 14px/1.3 var(--u-font);color:var(--u-ink-3)}
 .doc-card{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;cursor:pointer;color:inherit;font:inherit}
 .doc-card .ic{width:46px;height:46px;flex:none;border-radius:12px;background:var(--u-bad-bg);color:var(--u-bad);display:grid;place-items:center;font:800 12px/1 var(--u-font)}
 .doc-card .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -388,10 +379,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .hist ol{margin:6px 0 0;padding-left:20px}
 .hist li{padding:4px 0;font:600 14px/1.35 var(--u-font)}
 .hist li small{display:block;font-weight:500;color:var(--u-ink-3)}
-.regcard{padding:0 16px}
-.regcard>summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:60px;cursor:pointer;font:800 16px/1.3 var(--u-font)}
-.regcard>summary::-webkit-details-marker{display:none}
-.regcard>summary small{font:600 13px/1.3 var(--u-font);color:var(--u-ink-3)}
 #regForm .field{margin-bottom:12px}
 .reg-acts{display:flex;gap:8px;margin-top:10px}
 .reg-acts .chip-link{min-height:44px}
@@ -599,23 +586,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 <div class="toasts" id="toasts"></div>
 
 <script>
-  // ---------- Valodas LV / RU / EN (sh-i18n.js, valoda kopīga ar portālu; LV paliek noklusētā) ----------
-  const LG = () => (window.SHI ? SHI.get() : 'lv');
-  const L3 = (lv, ru, en) => { const l = LG(); return l === 'ru' ? ru : l === 'en' ? en : lv; };
-  const LOC = () => ({ ru: 'ru-RU', en: 'en-GB' })[LG()] || 'lv-LV';
-  const PW = (n, lv, ru, en) => { const l = LG(), a = n % 10, b = n % 100;
-    if (l === 'ru') return a === 1 && b !== 11 ? ru[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ru[1] : ru[2];
-    if (l === 'en') return n === 1 ? en[0] : en[1];
-    return a === 1 && b !== 11 ? lv[0] : lv[1]; };
-  const PLN = (n, lv, ru, en) => n + ' ' + PW(n, lv, ru, en);
-  const PK = v => Array.isArray(v) ? L3(v[0], v[1], v[2]) : v;
-  // Materiāli serverī paliek latviski — tulko tikai rādīšanai
-  const MAT_T = { 'Sāls': ['Соль', 'Salt'], 'Smiltis': ['Песок', 'Sand'], 'Sāls/smilts mix': ['Соль/песок', 'Salt/sand mix'], 'Cits': ['Другое', 'Other'] };
-  function matName(m){ const x = MAT_T[m]; return x && LG() !== 'lv' ? x[LG() === 'ru' ? 0 : 1] : m; }
-  const M_RU = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
-  const M_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  const M_RU_S = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
-  const M_EN_S = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  // ---------- Teksti (sh-i18n.js, tikai latviski) ----------
+  const PW = (n, lv) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? lv[0] : lv[1]; };
   if (window.SHI) SHI.add({
     lv: { 'k.sub': 'Sāls · smilts · mix — kurjera pieteikumi', 'k.theme': 'Gaišais / tumšais režīms', 'k.refresh': 'Atjaunot', 'k.tabNew': 'Jauns', 'k.tabList': 'Pieteikumi', 'k.tabCar': 'Kurjers', 'k.tabStat': 'Statistika',
       'k.loadingTasks': 'Lādē pieteikumus…', 'k.sack': 'SĀLS·SMILTS', 'k.newH': 'Jauns pieteikums', 'k.newP': 'Norādiet, kur, kādu materiālu un cik maisu piegādāt.', 'k.aiMsg': 'Pieteikt no ziņas (AI)',
@@ -628,28 +600,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       'k.pdfT': 'Atskaite par izvēlēto periodu — drukā izvēlieties «Saglabāt kā PDF»', 'k.pdf': 'Atskaite PDF', 'k.byAddr': 'Pa adresēm', 'k.byAddrHint': 'Sakārtots pēc piegādātā daudzuma. Vairāk piegādāts — augstāk.',
       'k.searchAddr': 'Meklēt adresi…', 'k.openPdf': 'Atvērt PDF', 'k.dlPdf': 'Lejupielādēt PDF', 'k.dl': 'Lejupielādēt',
       'k.apps': 'Lietotnes', 'k.sub2': 'Sāls · smiltis', 'k.moreNew': 'Bilde vai komentārs', 'k.searchPh2': 'Adrese vai pasūtītājs', 'k.year': 'Gads', 'k.month': 'Mēnesis', 'k.moreT': 'Vairāk', 'k.statMore': 'Sīkāka statistika' },
-    ru: { 'k.sub': 'Соль · песок · смесь — заявки курьеру', 'k.theme': 'Светлая / тёмная тема', 'k.refresh': 'Обновить', 'k.tabNew': 'Новая', 'k.tabList': 'Заявки', 'k.tabCar': 'Курьер', 'k.tabStat': 'Статистика',
-      'k.loadingTasks': 'Загрузка заявок…', 'k.sack': 'СОЛЬ·ПЕСОК', 'k.newH': 'Новая заявка', 'k.newP': 'Укажите, куда, какой материал и сколько мешков доставить.', 'k.aiMsg': 'Заявка из сообщения (AI)',
-      'k.addr': 'Адрес', 'k.loadingAddr': 'Загрузка адресов…', 'k.clear': 'Очистить', 'k.requester': 'Заказчик', 'k.loading': 'Загрузка…', 'k.material': 'Материал', 'k.bagCount': 'Количество мешков', 'k.less': 'Меньше', 'k.more': 'Больше',
-      'k.urgent': 'Срочно', 'k.urgentHint': 'Курьер увидит заявку вверху списка', 'k.dueBy': 'Доставить до', 'k.dueOpt': '· необязательно, иначе в течение 3 дней', 'k.photos': 'Фото', 'k.optUpTo5': '· необязательно, до 5',
-      'k.comment': 'Комментарий', 'k.opt': '· необязательно', 'k.commentPh': 'Напр., высыпать у лестницы, въезд со двора, позвонить перед приездом…', 'k.submit': 'Отправить заявку',
-      'k.regH': 'Сезонные заявки', 'k.regHint': '· зимой каждые N дней или после вызова на снег', 'k.listH': 'Все заявки', 'k.listP': 'Новые заявки вверху.', 'k.searchPh': 'Поиск: адрес, заказчик, материал, ID…',
-      'k.fAll': 'Все', 'k.fPend': 'Ждут', 'k.fDone': 'Доставлены', 'k.fCanc': 'Отменены', 'k.mine': 'Мои', 'k.mineT': 'Только мои заявки', 'k.xlT': 'Скачать видимые заявки в Excel',
-      'k.carH': 'Ожидают доставки', 'k.carP': 'Откройте заявку и отметьте доставку.', 'k.statP': 'Доставленный объём по месяцам, материалам и адресам (по дате заявки).',
-      'k.pdfT': 'Отчёт за выбранный период — при печати выберите «Сохранить как PDF»', 'k.pdf': 'Отчёт PDF', 'k.byAddr': 'По адресам', 'k.byAddrHint': 'По доставленному количеству. Больше доставлено — выше.',
-      'k.searchAddr': 'Искать адрес…', 'k.openPdf': 'Открыть PDF', 'k.dlPdf': 'Скачать PDF', 'k.dl': 'Скачать',
-      'k.apps': 'Приложения', 'k.sub2': 'Соль · песок', 'k.moreNew': 'Фото или комментарий', 'k.searchPh2': 'Адрес или заказчик', 'k.year': 'Год', 'k.month': 'Месяц', 'k.moreT': 'Ещё', 'k.statMore': 'Подробная статистика' },
-    en: { 'k.sub': 'Salt · sand · mix — courier requests', 'k.theme': 'Light / dark mode', 'k.refresh': 'Refresh', 'k.tabNew': 'New', 'k.tabList': 'Requests', 'k.tabCar': 'Courier', 'k.tabStat': 'Statistics',
-      'k.loadingTasks': 'Loading requests…', 'k.sack': 'SALT·SAND', 'k.newH': 'New request', 'k.newP': 'Say where, which material and how many bags to deliver.', 'k.aiMsg': 'Request from a message (AI)',
-      'k.addr': 'Address', 'k.loadingAddr': 'Loading addresses…', 'k.clear': 'Clear', 'k.requester': 'Ordered by', 'k.loading': 'Loading…', 'k.material': 'Material', 'k.bagCount': 'Number of bags', 'k.less': 'Less', 'k.more': 'More',
-      'k.urgent': 'Urgent', 'k.urgentHint': 'The courier will see it at the top of the list', 'k.dueBy': 'Deliver by', 'k.dueOpt': '· optional, otherwise within 3 days', 'k.photos': 'Photos', 'k.optUpTo5': '· optional, up to 5',
-      'k.comment': 'Comment', 'k.opt': '· optional', 'k.commentPh': 'E.g. leave by the stairs, entry from the yard, call before arriving…', 'k.submit': 'Send request',
-      'k.regH': 'Seasonal requests', 'k.regHint': '· in winter every N days or after a snow call', 'k.listH': 'All requests', 'k.listP': 'Newest requests at the top.', 'k.searchPh': 'Search address, orderer, material, ID…',
-      'k.fAll': 'All', 'k.fPend': 'Waiting', 'k.fDone': 'Delivered', 'k.fCanc': 'Cancelled', 'k.mine': 'Mine', 'k.mineT': 'Only my requests', 'k.xlT': 'Download the visible requests as an Excel file',
-      'k.carH': 'Pending deliveries', 'k.carP': 'Open a request and mark the delivery.', 'k.statP': 'Delivered amount by month, material and address (by request date).',
-      'k.pdfT': 'Report for the selected period — in the print dialog choose "Save as PDF"', 'k.pdf': 'PDF report', 'k.byAddr': 'By address', 'k.byAddrHint': 'Sorted by amount delivered. Most delivered at the top.',
-      'k.searchAddr': 'Search address…', 'k.openPdf': 'Open PDF', 'k.dlPdf': 'Download PDF', 'k.dl': 'Download',
-      'k.apps': 'Apps', 'k.sub2': 'Salt · sand', 'k.moreNew': 'Photo or comment', 'k.searchPh2': 'Address or orderer', 'k.year': 'Year', 'k.month': 'Month', 'k.moreT': 'More', 'k.statMore': 'Detailed statistics' }
   });
   function applyTitles(){ if (window.SHI) document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = SHI.t(el.dataset.i18nTitle); }); }
   applyTitles();
@@ -663,10 +613,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   const QTY_QUICK = [5, 10, 20, 40];
   // Kur kurjers saņem materiālu (key: salt / sand)
   const PICKUP = {
-    salt: { name: 'Sāls', acc: ['sāli', 'соль', 'salt'], who: ['SIA “AKTIVATORS” · noliktava', 'SIA “AKTIVATORS” · склад', 'SIA “AKTIVATORS” · warehouse'], addr: 'Čuibes iela 1, Rīga', map: 'https://goo.gl/maps/q3xipri23BPC8fMfA',
-            hours: ['Darba dienās 09:00–16:00', 'По рабочим дням 09:00–16:00', 'Weekdays 09:00–16:00'] },
-    sand: { name: 'Smiltis', acc: ['smiltis', 'песок', 'sand'], addr: 'Ieriķu iela 43A, Rīga', map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Ieriķu iela 43A, Rīga'),
-            hours: ['09:30–16:30 · tehnika līdz 14:30', '09:30–16:30 · техника до 14:30', '09:30–16:30 · vehicles until 14:30'] }
+    salt: { name: 'Sāls', acc: 'sāli', who: 'SIA “AKTIVATORS” · noliktava', addr: 'Čuibes iela 1, Rīga', map: 'https://goo.gl/maps/q3xipri23BPC8fMfA',
+            hours: 'Darba dienās 09:00–16:00' },
+    sand: { name: 'Smiltis', acc: 'smiltis', addr: 'Ieriķu iela 43A, Rīga', map: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Ieriķu iela 43A, Rīga'),
+            hours: '09:30–16:30 · tehnika līdz 14:30' }
   };
   // Materiālu saraksts (pirmais ir noklusētais)
   const MATERIALS = ["Sāls", "Smiltis", "Sāls/smilts mix"];
@@ -710,53 +660,38 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   }
+  const p2 = n => String(n).padStart(2, '0');
   function isDone(t){ return t.status === 'Izpildīts' || t.status === 'Piegādāts'; }
   function isCancelled(t){ return t.status === 'Atcelts'; }
-  function statusText(t){ return isDone(t) ? L3('Piegādāts', 'Доставлено', 'Delivered') : isCancelled(t) ? L3('Atcelts', 'Отменено', 'Cancelled') : L3('Gaida piegādi', 'Ждёт доставки', 'Awaiting delivery'); }
   // Statusa vērtība (serverī latviski) → rādīšanai
-  const ST_T = { 'Gaida piegādi': ['Ждёт доставки', 'Awaiting delivery'], 'Piegādāts': ['Доставлено', 'Delivered'], 'Izpildīts': ['Выполнено', 'Done'], 'Atcelts': ['Отменено', 'Cancelled'] };
-  function stName(s){ const x = ST_T[s]; return x && LG() !== 'lv' ? x[LG() === 'ru' ? 0 : 1] : s; }
   // Pārvaldnieka skatīšanās režīms (portāla viesis bez sesijas): tikai skatīties
   function isGuest(){ try { return localStorage.getItem('sh_guest') === '1' && !localStorage.getItem('sh_t'); } catch(e){ return false; } }
   function meKais(){ if (isGuest()) return {}; try { return JSON.parse(localStorage.getItem('shx_kais_user') || 'null') || {}; } catch(e){ return {}; } }
   const PROB_REASONS = ['Nav kur nolikt', 'Slēgts / nav piekļuves', 'Nav materiāla', 'Cits'];   // vērtības serverim — latviski
-  const PROB_T = { 'Nav kur nolikt': ['Некуда поставить', 'Nowhere to leave it'], 'Slēgts / nav piekļuves': ['Закрыто / нет доступа', 'Locked / no access'], 'Nav materiāla': ['Нет материала', 'No material'], 'Cits': ['Другое', 'Other'] };
-  function probHtml(t){
-    return (t.problem ? `<div class="note" style="border-left:3px solid var(--red,#dc2626)"><b>${L3('Problēma', 'Проблема', 'Problem')}:</b> ${esc(t.problem)}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank">${L3('bilde', 'фото', 'photo')}</a>` : ''}</div>` : '')
-      + (t.cancelled && isCancelled(t) ? `<div class="note"><b>${L3('Atcelts', 'Отменено', 'Cancelled')}:</b> ${esc(t.cancelled)}</div>` : '');
-  }
-  function probForm(t){
-    const r = t.rowIndex;
-    return `<details class="complete prob-d"><summary>${IC.x} ${L3('Nevar piegādāt', 'Не могу доставить', 'Cannot deliver')} ${IC.chev}</summary><div class="body">
-      <div class="field"><span class="label">${L3('Iemesls', 'Причина', 'Reason')}</span><div class="reasons" style="display:grid;gap:6px">${PROB_REASONS.map((x, i) => `<label><input type="radio" name="pr_${r}" value="${esc(x)}" ${i ? '' : 'checked'}> ${esc(PK([x].concat(PROB_T[x] || [x, x])))}</label>`).join('')}</div></div>
-      <div class="field"><label class="label" for="pc_${r}">${L3('Komentārs', 'Комментарий', 'Comment')} <span class="opt">${L3('· nav obligāti', '· необязательно', '· optional')}</span></label><textarea class="textarea" id="pc_${r}" placeholder="${L3('Piem., vārti slēgti, atbraukšu rīt', 'Напр., ворота закрыты, приеду завтра', 'E.g. gate locked, will come tomorrow')}"></textarea></div>
-      <div class="field"><span class="label">${L3('Bilde', 'Фото', 'Photo')} <span class="opt">${L3('· nav obligāti', '· необязательно', '· optional')}</span></span>${dropzone('p' + r)}</div>
-      <button class="btn btn-primary btn-block" id="probBtn_${r}" data-id="${esc(t.id)}" onclick="sendProblem(this.dataset.id, ${r})">${L3('Ziņot vadītājam', 'Сообщить руководителю', 'Tell the manager')}</button></div></details>`;
-  }
   function sendProblem(id, r){
     const sel = document.querySelector('input[name="pr_' + r + '"]:checked'), btn = document.getElementById('probBtn_' + r);
-    if (!sel) return toast(L3('Izvēlieties, kas notika', 'Выберите, что случилось', 'Choose what happened'), 'err');
+    if (!sel) return toast('Izvēlieties, kas notika', 'err');
     if (processing > 0) return toast(T_BUSYPH(), 'err');
     setBusy(btn, true, T_SAVING());
-    google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ delete photos['p' + r]; if (PANE.kind) paneClose(); toast(L3('Vadītājam paziņots', 'Руководитель уведомлён', 'Manager notified')); useTasks(res); } else { setBusy(btn, false, L3('Ziņot vadītājam', 'Сообщить руководителю', 'Tell the manager')); toast(T_ERR(res), 'err'); } })
-      .withFailureHandler(err => { setBusy(btn, false, L3('Ziņot vadītājam', 'Сообщить руководителю', 'Tell the manager')); toast(T_ERRM(err), 'err'); })
+    google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ delete photos['p' + r]; if (PANE.kind) paneClose(); toast('Vadītājam paziņots'); useTasks(res); } else { setBusy(btn, false, 'Ziņot vadītājam'); toast(T_ERR(res), 'err'); } })
+      .withFailureHandler(err => { setBusy(btn, false, 'Ziņot vadītājam'); toast(T_ERRM(err), 'err'); })
       .reportProblem({ id, reason: sel ? sel.value : '', comment: (document.getElementById('pc_' + r) || {}).value || '', photo: photos['p' + r] || '' });
   }
   function canCancel(t){ const u = meKais(); return !isDone(t) && (u.role === 'admin' || (u.role === 'pieteicejs' && u.name === t.requester)); }
   function cancelTask(id, undo){
-    const why = undo ? '' : (window.prompt(L3('Kāpēc atcelt pieteikumu?', 'Почему отменить заявку?', 'Why cancel the request?'), '') || '').trim(); if (!undo && !why) return;
-    google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ toast(undo ? L3('Atjaunots', 'Восстановлено', 'Restored') : L3('Atcelts', 'Отменено', 'Cancelled')); loadTasks(); } else toast(T_ERR(res), 'err'); })
+    const why = undo ? '' : (window.prompt('Kāpēc atcelt pieteikumu?', '') || '').trim(); if (!undo && !why) return;
+    google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ toast(undo ? 'Atjaunots' : 'Atcelts'); loadTasks(); } else toast(T_ERR(res), 'err'); })
       .withFailureHandler(err => toast(T_ERRM(err), 'err')).cancelTask({ id, reason: why, undo: !!undo });
   }
   function num(v){ return parseFloat(String(v).replace(',', '.')) || 0; }
-  function fmt(n, d){ return n.toLocaleString(LOC(), {maximumFractionDigits: d || 0}); }
-  // Maisu vārds ar pareizu galotni: 1 maiss, 21 maiss, 5 maisi (RU: мешок / мешка / мешков)
-  function bagWord(n){ n = Math.round(n); return PW(n, ['maiss', 'maisi'], ['мешок', 'мешка', 'мешков'], ['bag', 'bags']); }
+  function fmt(n, d){ return n.toLocaleString('lv-LV', {maximumFractionDigits: d || 0}); }
+  // Maisu vārds ar pareizu galotni: 1 maiss, 21 maiss, 5 maisi
+  function bagWord(n){ n = Math.round(n); return PW(n, ['maiss', 'maisi']); }
   // Biežie paziņojumi
-  const T_SAVING = () => L3('Saglabā…', 'Сохранение…', 'Saving…');
-  const T_BUSYPH = () => L3('Bilde vēl tiek apstrādāta, uzgaidiet', 'Фото ещё обрабатывается, подождите', 'The photo is still being processed, please wait');
-  const T_ERR = res => L3('Kļūda: ', 'Ошибка: ', 'Error: ') + ((res && res.message) || L3('nezināma kļūda', 'неизвестная ошибка', 'unknown error'));
-  const T_ERRM = err => L3('Kļūda: ', 'Ошибка: ', 'Error: ') + err.message;
+  const T_SAVING = () => 'Saglabā…';
+  const T_BUSYPH = () => 'Bilde vēl tiek apstrādāta, uzgaidiet';
+  const T_ERR = res => 'Kļūda: ' + ((res && res.message) || 'nezināma kļūda');
+  const T_ERRM = err => 'Kļūda: ' + err.message;
   function bags(n){ return fmt(n) + ' ' + bagWord(n); }
   function kg(n){ return fmt(n * BAG_KG) + ' kg'; }
   function q(n){ return bags(n) + ' · ' + kg(n); }
@@ -795,11 +730,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     try { t = localStorage.getItem('sh_theme'); } catch(e){}   // kopīga ar SH portālu; bez atslēgas — gaišā
     document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
   })();
-  function toggleTheme(){
-    const t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('sh_theme', t); } catch(e){}
-  }
 
   // ---------- Bildes ----------
   function dropzone(key, o){
@@ -809,11 +739,11 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         <input type="file" accept="image/*" id="file_${key}" onchange="onPhoto(event,'${key}')">
         <label for="file_${key}" class="drop-empty">
           <span class="ic">${o.big ? IC.camLg.replace('width="22" height="22"', 'width="28" height="28"') : IC.camLg}</span>
-          <span><b>${o.title || L3('Pievienot bildi', 'Добавить фото', 'Add photo')}</b><small>${L3('Uzņemiet vai izvēlieties no galerijas', 'Сфотографируйте или выберите из галереи', 'Take a photo or choose from the gallery')}</small></span>
+          <span><b>${o.title || 'Pievienot bildi'}</b><small>Uzņemiet vai izvēlieties no galerijas</small></span>
         </label>
         <div class="drop-preview">
-          <img alt="${L3('Priekšskatījums', 'Предпросмотр', 'Preview')}">
-          <button type="button" class="rm" onclick="clearPhoto('${key}')" aria-label="${L3('Noņemt', 'Убрать', 'Remove')}">${IC.x}</button>
+          <img alt="Priekšskatījums">
+          <button type="button" class="rm" onclick="clearPhoto('${key}')" aria-label="Noņemt">${IC.x}</button>
         </div>
       </div>`;
   }
@@ -828,7 +758,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       photos[key] = b64;
       dz.querySelector('img').src = b64;
       dz.classList.add('has');
-    }).catch(() => toast(L3('Neizdevās apstrādāt bildi', 'Не удалось обработать фото', 'Could not process the photo'), 'err'))
+    }).catch(() => toast('Neizdevās apstrādāt bildi', 'err'))
       .finally(() => { dz.classList.remove('busy'); processing--; });
   }
 
@@ -891,7 +821,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     }
     function ready(){
       items = state.addresses.map(a => ({ a, n: norm(a) }));
-      inp.placeholder = items.length ? L3('Sāciet rakstīt adresi…', 'Начните вводить адрес…', 'Start typing the address…') : L3('Adrešu saraksts ir tukšs', 'Список адресов пуст', 'The address list is empty');
+      inp.placeholder = items.length ? 'Sāciet rakstīt adresi…' : 'Adrešu saraksts ir tukšs';
     }
     function match(q){
       const words = norm(q).split(' ').filter(Boolean);
@@ -918,11 +848,11 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       act = shown.length ? 0 : -1;
       // 2026-12-04: vienreizēja adrese (nav Mājas lietas objektos) — tikai šim pieteikumam (kā Izvešanā)
       const raw = q.trim().replace(/\s+/g, ' '), newOpt = raw.length >= 4 && items.length && !items.some(it => it.n === norm(raw))
-        ? `<button type="button" class="ac-opt new" data-new="1" role="option"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><b>${L3('Jauna adrese', 'Новый адрес', 'New address')}:</b> ${esc(raw)} <small>${L3('· tikai šim pieteikumam', '· только для этой заявки', '· only for this request')}</small></span></button>` : '';
+        ? `<button type="button" class="ac-opt new" data-new="1" role="option"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span><b>Jauna adrese:</b> ${esc(raw)} <small>· tikai šim pieteikumam</small></span></button>` : '';
       list.innerHTML = newOpt + (shown.length
         ? shown.map((a, i) => `<button type="button" class="ac-opt${i === act ? ' act' : ''}" data-i="${i}" role="option">${pinSvg}<span>${highlight(a, q)}</span></button>`).join('')
-          + (res.length > MAX ? `<div class="ac-more">${L3('Vēl', 'Ещё', 'Another')} ${res.length - MAX} — ${L3('rakstiet precīzāk', 'уточните запрос', 'type more precisely')}</div>` : '')
-        : newOpt ? '' : `<div class="ac-empty">${items.length ? L3('Nekas netika atrasts. Pārbaudiet rakstību.', 'Ничего не найдено. Проверьте написание.', 'Nothing found. Check the spelling.') : L3('Adrešu saraksts vēl nav ielādēts.', 'Список адресов ещё не загружен.', 'The address list has not loaded yet.')}</div>`);
+          + (res.length > MAX ? `<div class="ac-more">Vēl ${res.length - MAX} — rakstiet precīzāk</div>` : '')
+        : newOpt ? '' : `<div class="ac-empty">${items.length ? 'Nekas netika atrasts. Pārbaudiet rakstību.' : 'Adrešu saraksts vēl nav ielādēts.'}</div>`);
       open();
     }
     function onKey(e){
@@ -989,35 +919,20 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     moveTabInd();
     google.script.run
       .withSuccessHandler(d => window.setupDropdowns(d))
-      .withFailureHandler(err => toast(L3('Neizdevās ielādēt sarakstus: ', 'Не удалось загрузить списки: ', 'Could not load the lists: ') + err.message, 'err'))
+      .withFailureHandler(err => toast('Neizdevās ielādēt sarakstus: ' + err.message, 'err'))
       .getInitialData();
     loadTasks();
-    if (window.SHI) SHI.on(relang);
   };
   function renderQtyTexts(){
-    document.getElementById('unitLbl').textContent = L3(UNIT, 'мешк.', 'bags');
-    document.getElementById('bagInfo').textContent = L3('1 maiss', '1 мешок', '1 bag') + ' = ' + BAG_KG + ' kg';
+    document.getElementById('unitLbl').textContent = UNIT;
+    document.getElementById('bagInfo').textContent = '1 maiss' + ' = ' + BAG_KG + ' kg';
     document.getElementById('quickQty').innerHTML = QTY_QUICK.map(n => `<button type="button" data-n="${n}" onclick="setQty(${n})">${n} ${bagWord(n)}</button>`).join('');
     updateKgHint();
-  }
-  /** Valoda nomainīta portālā — pārzīmē redzamo bez pārlādes (ievadītie dati paliek) */
-  function relang(){
-    applyTitles();
-    renderQtyTexts(); renderMatPick();
-    const dz = document.getElementById('dz-new'); if (dz){ dz.innerHTML = mdropzone('new'); renderThumbs('new'); }
-    const rq = document.getElementById('requester'); if (rq && rq.options[0] && !rq.options[0].value && state.people.length) rq.options[0].textContent = L3('Izvēlieties pasūtītāju', 'Выберите заказчика', 'Choose who orders');
-    if (state.addresses.length) AddrSearch.ready();
-    nearRender();
-    if (state.loaded) renderAll();
-    if (PANE.kind) renderPane(true);
-    if (state.tab === 'analytics') renderStatsView();
-    if (state.regR && PANE.kind === 'reg') regDraw(state.regR);
-    moveTabInd();
   }
 
   function renderMatPick(){
     document.getElementById('matPick').innerHTML = MATERIALS.map(m =>
-      `<button type="button" class="${m === state.material ? 'on' : ''}" data-m="${esc(m)}" onclick="pickMat(this.dataset.m)">${matDot(m)}<span>${esc(matName(m))}</span></button>`
+      `<button type="button" class="${m === state.material ? 'on' : ''}" data-m="${esc(m)}" onclick="pickMat(this.dataset.m)">${matDot(m)}<span>${esc(m)}</span></button>`
     ).join('');
   }
   function pickMat(m){ state.material = m; renderMatPick(); }
@@ -1026,8 +941,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function moveTabInd(){
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.classList.contains('active') ? 'true' : 'false'));
     const el = document.getElementById('kSub'); if (!el) return;
-    el.textContent = state.tab === 'carrier' ? (siaMode() ? courierName() : L3('Kurjers (SIA)', 'Курьер (SIA)', 'Courier (SIA)'))
-      : state.tab === 'analytics' ? L3('Statistika', 'Статистика', 'Statistics') : L3('Sāls · smiltis', 'Соль · песок', 'Salt · sand');
+    el.textContent = state.tab === 'carrier' ? (siaMode() ? courierName() : 'Kurjers (SIA)')
+      : state.tab === 'analytics' ? 'Statistika' : 'Sāls · smiltis';
   }
 
   function switchTab(id){
@@ -1068,7 +983,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const opts = (list, ph) => `<option value="">${ph}</option>` + list.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
     document.getElementById('address').innerHTML = opts(state.addresses, '');
     AddrSearch.ready();
-    document.getElementById('requester').innerHTML = opts(state.people, L3('Izvēlieties pasūtītāju', 'Выберите заказчика', 'Choose who orders'));
+    document.getElementById('requester').innerHTML = opts(state.people, 'Izvēlieties pasūtītāju');
     state.ai = !!data.ai;
     document.querySelectorAll('.ai-only').forEach(e => { e.hidden = !state.ai; });
     restoreMe();
@@ -1099,27 +1014,27 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const qty = document.getElementById('qtyOrder').value;
     const material = state.material;
 
-    if (!address){ document.getElementById('addrInput').focus(); return toast(L3('Izvēlieties adresi no saraksta', 'Выберите адрес из списка', 'Choose an address from the list'), 'err'); }
-    if (!requester) return toast(L3('Izvēlieties pasūtītāju', 'Выберите заказчика', 'Choose who orders'), 'err');
-    if (!material) return toast(L3('Izvēlieties materiālu', 'Выберите материал', 'Choose a material'), 'err');
-    if (!qty || num(qty) <= 0) return toast(L3('Norādiet maisu skaitu', 'Укажите количество мешков', 'Enter the number of bags'), 'err');
+    if (!address){ document.getElementById('addrInput').focus(); return toast('Izvēlieties adresi no saraksta', 'err'); }
+    if (!requester) return toast('Izvēlieties pasūtītāju', 'err');
+    if (!material) return toast('Izvēlieties materiālu', 'err');
+    if (!qty || num(qty) <= 0) return toast('Norādiet maisu skaitu', 'err');
     if (processing > 0) return toast(T_BUSYPH(), 'err');
 
     // Brīdinājums: šai adresei jau ir nepiegādāts pieteikums (kā Izvešanā)
     const dup = state.tasks.find(t => !isDone(t) && !isCancelled(t) && anorm(t.address) === anorm(address));
     if (!dup) return sendTask(address, requester, material, qty);
-    ask({ title: L3('Šai adresei jau ir nepiegādāts pieteikums', 'На этот адрес уже есть недоставленная заявка', 'This address already has an undelivered request'),
-      html: `<b>${esc(dup.address)}</b><br>${esc(dup.date)} · ${esc(matName(matOf(dup)))} · ${esc(q(ordered(dup)))} · ${esc(dup.requester)}<br><br>${L3('Vai tiešām nosūtīt vēl vienu?', 'Точно отправить ещё одну?', 'Send another one anyway?')}`,
-      ok: L3('Sūtīt tāpat', 'Всё равно отправить', 'Send anyway'), cancel: L3('Nesūtīt', 'Не отправлять', 'Don’t send') }).then(yes => { if (yes) sendTask(address, requester, material, qty); });
+    ask({ title: 'Šai adresei jau ir nepiegādāts pieteikums',
+      html: `<b>${esc(dup.address)}</b><br>${esc(dup.date)} · ${esc(matOf(dup))} · ${esc(q(ordered(dup)))} · ${esc(dup.requester)}<br><br>Vai tiešām nosūtīt vēl vienu?`,
+      ok: 'Sūtīt tāpat', cancel: 'Nesūtīt' }).then(yes => { if (yes) sendTask(address, requester, material, qty); });
   }
   function sendTask(address, requester, material, qty){
     const btn = document.getElementById('submitBtn');
     setBusy(btn, true, T_SAVING());
     stampPhotos('new', address).then(list => google.script.run
       .withSuccessHandler(res => {
-        setBusy(btn, false, L3('Nosūtīt pieteikumu', 'Отправить заявку', 'Send request'));
+        setBusy(btn, false, 'Nosūtīt pieteikumu');
         if (res && res.status === 'success'){
-          toast(L3('Pieteikums izveidots', 'Заявка создана', 'Request created'));
+          toast('Pieteikums izveidots');
           rememberMe(requester, address);
           document.getElementById('taskForm').reset();
           AddrSearch.clear(); state.newAddr = '';
@@ -1131,7 +1046,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         }
       })
       .withFailureHandler(err => {
-        setBusy(btn, false, L3('Nosūtīt pieteikumu', 'Отправить заявку', 'Send request'));
+        setBusy(btn, false, 'Nosūtīt pieteikumu');
         toast(T_ERRM(err), 'err');
       })
       .saveTask({
@@ -1166,14 +1081,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
           renderAll();
         }
         if (window.__deepId) openDeep();
-        if (manual === true) toast(changed ? L3('Saraksts atjaunots', 'Список обновлён', 'List updated') : L3('Jaunu izmaiņu nav', 'Новых изменений нет', 'No new changes'));
+        if (manual === true) toast(changed ? 'Saraksts atjaunots' : 'Jaunu izmaiņu nav');
       })
       .withFailureHandler(err => {
         state.loading = false;
         rb.classList.remove('spin');
-        toast(L3('Ielādes kļūda: ', 'Ошибка загрузки: ', 'Loading error: ') + err.message, 'err');
+        toast('Ielādes kļūda: ' + err.message, 'err');
         if (!state.loaded){
-          const eh = `<div class="card empty"><div class="ic">${IC.alert}</div><b>${L3('Neizdevās ielādēt', 'Не удалось загрузить', 'Could not load')}</b>${esc(err.message || '')}<div style="margin-top:14px"><button type="button" class="u-btn line" onclick="renderSkeletons();loadTasks(true)">${L3('Mēģināt vēlreiz', 'Повторить', 'Try again')}</button></div></div>`;
+          const eh = `<div class="card empty"><div class="ic">${IC.alert}</div><b>Neizdevās ielādēt</b>${esc(err.message || '')}<div style="margin-top:14px"><button type="button" class="u-btn line" onclick="renderSkeletons();loadTasks(true)">Mēģināt vēlreiz</button></div></div>`;
           document.getElementById('tasksContainer').innerHTML = eh;
           if (state.unlocked || isAdmUI()) document.getElementById('carrierContainer').innerHTML = eh;
         }
@@ -1209,7 +1124,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const max = Math.max(...rows.map(r => r[1].qty), 0.0001);
     return rows.map(([n, o]) => `
       <div class="sia-row">
-        <span class="n" title="${esc(matName(n))}">${matDot(n, true)}${esc(matName(n))}</span>
+        <span class="n" title="${esc(n)}">${matDot(n, true)}${esc(n)}</span>
         <span class="bar"><span class="b-${matKey(n)}" data-w="${(o.qty / max * 100).toFixed(1)}"></span></span>
         <span class="m">${q(o.qty)}</span>
       </div>`).join('');
@@ -1225,7 +1140,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const box = document.getElementById('siaBox');
     const totals = {};
     state.tasks.filter(isDone).forEach(t => {
-      const k = t.sia || L3('Nav norādīts', 'Не указан', 'Not set');
+      const k = t.sia || 'Nav norādīts';
       totals[k] = (totals[k] || 0) + delivered(t);
     });
     const rows = Object.entries(totals).sort((a,b) => b[1] - a[1]);
@@ -1233,7 +1148,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const max = rows[0][1] || 1;
     box.innerHTML = `
       <div class="card sia-card">
-        <h4>${IC.truck} ${L3('Piegādāts pa kurjeriem', 'Доставлено по курьерам', 'Delivered by courier')}</h4>
+        <h4>${IC.truck} Piegādāts pa kurjeriem</h4>
         ${rows.map(([n, v]) => `
           <div class="sia-row">
             <span class="n" title="${esc(n)}">${esc(n)}</span>
@@ -1251,23 +1166,15 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     renderTaskList();
   }
 
-  function metaItem(icon, k, v){
-    return `<div class="meta-item"><span class="mi">${icon}</span><div><div class="k">${k}</div><div class="v">${esc(v || '—')}</div></div></div>`;
-  }
   function phoneOf(t){ return state.phones[String(t.requester || '').trim()] || ''; }
   function telHref(tel){ return 'tel:' + String(tel).replace(/[^\d+]/g, ''); }
-  function callLink(t){
-    const tel = phoneOf(t);
-    return tel ? `<a class="chip-link call" href="${telHref(tel)}">${IC.phone} ${L3('Zvanīt', 'Позвонить', 'Call')} · ${esc(tel)}</a>` : '';
-  }
-  function matItem(t){ return metaItem(matDot(matOf(t)), L3('Materiāls', 'Материал', 'Material'), matName(matOf(t))); }
 
   function emptyState(icon, title, text){
     return `<div class="card empty"><div class="ic">${icon}</div><b>${title}</b>${text}</div>`;
   }
 
   // ---------- Excel (agrāk Google tabula «Kaisāmmateriāls · Pieteikumi») ----------
-  function loadX(){ return window.ExcelJS ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload = res; s.onerror = () => rej(new Error(L3('Neizdevās ielādēt Excel bibliotēku', 'Не удалось загрузить библиотеку Excel', 'Could not load the Excel library'))); document.head.appendChild(s); }); }
+  function loadX(){ return window.ExcelJS ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js'; s.onload = res; s.onerror = () => rej(new Error('Neizdevās ielādēt Excel bibliotēku')); document.head.appendChild(s); }); }
   // Bilžu sīktēli Excel failam (pārlūkā samazina). © VAITKEVIX
   const TH_ = {}, urlsOf = s => String(s || '').split(/\s+/).filter(u => /^https?:/.test(u));
   function thumb(url, w){ const k = url + '|' + w;
@@ -1282,35 +1189,35 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       await loadX();
       const list = state.tab === 'analytics' && state.statList ? state.statList : visibleTasks();
       const wb = new ExcelJS.Workbook(); wb.creator = 'SH | Kaisāmmateriāls · © VAITKEVIX';
-      const ws = wb.addWorksheet(L3('Pieteikumi', 'Заявки', 'Requests'), { views: [{ state: 'frozen', ySplit: 1 }] });
-      ws.columns = [['ID', 17], [L3('Datums', 'Дата', 'Date'), 16], [L3('Adrese', 'Адрес', 'Address'), 34], [L3('Pasūtītājs', 'Заказчик', 'Ordered by'), 20], [L3('Materiāls', 'Материал', 'Material'), 16],
-        [L3('Pasūtīti maisi', 'Заказано мешков', 'Bags ordered'), 10], [L3('Pasūtīts (kg)', 'Заказано (kg)', 'Ordered (kg)'), 11], [L3('Komentārs', 'Комментарий', 'Comment'), 30], [L3('Statuss', 'Статус', 'Status'), 14],
-        [L3('Kurjers', 'Курьер', 'Courier'), 20], [L3('Piegādāti maisi', 'Доставлено мешков', 'Bags delivered'), 10], [L3('Piegādāts (kg)', 'Доставлено (kg)', 'Delivered (kg)'), 11], [L3('Kurjera komentārs', 'Комментарий курьера', 'Courier comment'), 30],
-        [L3('Piegādes laiks', 'Время доставки', 'Delivery time'), 16], [L3('Bilde (pieteikums)', 'Фото (заявка)', 'Photo (request)'), 18], [L3('Bilde (pēc piegādes)', 'Фото (после доставки)', 'Photo (after delivery)'), 18]].map(([header, width]) => ({ header, width }));
+      const ws = wb.addWorksheet('Pieteikumi', { views: [{ state: 'frozen', ySplit: 1 }] });
+      ws.columns = [['ID', 17], ['Datums', 16], ['Adrese', 34], ['Pasūtītājs', 20], ['Materiāls', 16],
+        ['Pasūtīti maisi', 10], ['Pasūtīts (kg)', 11], ['Komentārs', 30], ['Statuss', 14],
+        ['Kurjers', 20], ['Piegādāti maisi', 10], ['Piegādāts (kg)', 11], ['Kurjera komentārs', 30],
+        ['Piegādes laiks', 16], ['Bilde (pieteikums)', 18], ['Bilde (pēc piegādes)', 18]].map(([header, width]) => ({ header, width }));
       const n = (v) => { const x = parseFloat(String(v || '').replace(',', '.')); return isNaN(x) ? null : x; };
       const need = [...new Set(list.flatMap(t => [urlsOf(t.photoBefore)[0], urlsOf(t.photoAfter)[0]]).filter(Boolean))], TT = {};
-      if (need.length) toast(L3('Gatavo bildes Excel failam', 'Готовлю фото для Excel', 'Preparing photos for Excel') + ' (' + need.length + ')…');
+      if (need.length) toast('Gatavo bildes Excel failam' + ' (' + need.length + ')…');
       await pool(need, 8, async u => { TT[u] = await thumb(u, 320); });
       list.forEach(t => { const a = n(t.bagsEst), b = n(t.m3Hauled);
-        const r = ws.addRow([t.id, t.date, t.address, t.requester, matName(t.material), a, a == null ? null : a * BAG_KG, t.comment, stName(t.status), t.sia, b, b == null ? null : b * BAG_KG, t.carrierComment, t.deliveredAt,
-          urlsOf(t.photoBefore)[0] ? { text: L3('Bilde', 'Фото', 'Photo'), hyperlink: urlsOf(t.photoBefore)[0] } : '', urlsOf(t.photoAfter)[0] ? { text: L3('Bilde', 'Фото', 'Photo'), hyperlink: urlsOf(t.photoAfter)[0] } : '']);
+        const r = ws.addRow([t.id, t.date, t.address, t.requester, t.material, a, a == null ? null : a * BAG_KG, t.comment, t.status, t.sia, b, b == null ? null : b * BAG_KG, t.carrierComment, t.deliveredAt,
+          urlsOf(t.photoBefore)[0] ? { text: 'Bilde', hyperlink: urlsOf(t.photoBefore)[0] } : '', urlsOf(t.photoAfter)[0] ? { text: 'Bilde', hyperlink: urlsOf(t.photoAfter)[0] } : '']);
         [15, 16].forEach(c => { if (r.getCell(c).value) r.getCell(c).font = { color: { argb: 'FF1F5FBF' }, underline: true }; });
         let img = false; [[15, t.photoBefore], [16, t.photoAfter]].forEach(([c, v]) => { const u = urlsOf(v)[0], th = u && TT[u]; if (!th) return; img = true;
           const hh = 84, ww = Math.min(124, Math.round(th.w / th.h * hh));
-          ws.addImage(wb.addImage({ base64: th.data, extension: 'jpeg' }), { tl: { col: c - 1 + .08, row: r.number - 1 + .08 }, ext: { width: ww, height: hh }, editAs: 'oneCell', hyperlinks: { hyperlink: u, tooltip: L3('Atvērt bildi', 'Открыть фото', 'Open photo') } });
+          ws.addImage(wb.addImage({ base64: th.data, extension: 'jpeg' }), { tl: { col: c - 1 + .08, row: r.number - 1 + .08 }, ext: { width: ww, height: hh }, editAs: 'oneCell', hyperlinks: { hyperlink: u, tooltip: 'Atvērt bildi' } });
           r.getCell(c).value = null; });
         if (img) { r.height = 70; r.alignment = { vertical: 'top' }; } });
       const h = ws.getRow(1); h.font = { bold: true, color: { argb: 'FFFFFFFF' } }; h.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF17201C' } }; h.height = 22;
       const last = ws.rowCount + 2;
-      ws.getCell('E' + last).value = L3('Kopā', 'Итого', 'Total'); ws.getCell('E' + last).font = { bold: true };
+      ws.getCell('E' + last).value = 'Kopā'; ws.getCell('E' + last).font = { bold: true };
       ws.getCell('F' + last).value = { formula: 'SUM(F2:F' + (last - 2) + ')' }; ws.getCell('G' + last).value = { formula: 'SUM(G2:G' + (last - 2) + ')' };
       ws.getCell('K' + last).value = { formula: 'SUM(K2:K' + (last - 2) + ')' }; ws.getCell('L' + last).value = { formula: 'SUM(L2:L' + (last - 2) + ')' };
       ['F', 'G', 'K', 'L'].forEach(c => ws.getCell(c + last).font = { bold: true });
       ws.autoFilter = { from: 'A1', to: 'P1' };
-      const buf = await wb.xlsx.writeBuffer(), d = new Date(), ymd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      const buf = await wb.xlsx.writeBuffer(), d = new Date(), ymd = isoDay(d);
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
       a.download = 'Kaisammaterials-' + ymd + '.xlsx'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-    } catch (e) { toast(e.message || L3('Neizdevās izveidot Excel', 'Не удалось создать Excel', 'Could not create the Excel file'), 'error'); }
+    } catch (e) { toast(e.message || 'Neizdevās izveidot Excel', 'error'); }
     finally { btn.disabled = false; }
   }
   function listMatch(t){
@@ -1333,33 +1240,32 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 
   // ---------- Saraksts (Figma 9.2): kompaktas rindas, atver pieteikumu (9.3) ----------
   const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
-  const CHEV_R = '<svg class="u-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
-  function shortD(s){ const m = /^(\d{1,2})\.(\d{1,2})/.exec(String(s || '')); return m ? m[1].padStart(2, '0') + '.' + m[2].padStart(2, '0') + '.' : ''; }
+  function shortD(s){ const m = /^(\d{1,2})\.(\d{1,2})/.exec(String(s || '')); return m ? p2(m[1]) + '.' + p2(m[2]) + '.' : ''; }
   function hhmm(s){ const m = /(\d{1,2}:\d{2})/.exec(String(s || '')); return m ? m[1] : ''; }
   function probReason(t){
     const m = /^[\d.: ]+ · [^·]* · ([^—]*)/.exec(String(t.problem || '')), r = m ? m[1].trim() : '';
-    return r ? PK([r].concat(PROB_T[r] || [r, r])) : L3('problēma', 'проблема', 'problem');
+    return r ? r : 'problēma';
   }
   function badgeOf(t){
-    if (isDone(t)) return ['ok', L3('Piegādāts', 'Доставлено', 'Delivered')];
-    if (isCancelled(t)) return ['', L3('Atcelts', 'Отменено', 'Cancelled')];
-    if (t.problem) return ['bad', L3('Problēma', 'Проблема', 'Problem')];
-    if (isOverdue(t)) return ['warn', L3('Kavēts', 'Просрочено', 'Overdue')];
-    if (t.urgent) return ['warn', L3('Steidzami', 'Срочно', 'Urgent')];
-    if (t.accepted) return ['info', L3('Pieņemts', 'Принято', 'Accepted')];
-    return ['', L3('Gaida', 'Ждёт', 'Waiting')];
+    if (isDone(t)) return ['ok', 'Piegādāts'];
+    if (isCancelled(t)) return ['', 'Atcelts'];
+    if (t.problem) return ['bad', 'Problēma'];
+    if (isOverdue(t)) return ['warn', 'Kavēts'];
+    if (t.urgent) return ['warn', 'Steidzami'];
+    if (t.accepted) return ['info', 'Pieņemts'];
+    return ['', 'Gaida'];
   }
   function subOf(t, car){
-    const p = [matName(matOf(t))];
+    const p = [matOf(t)];
     if (t.bagsEst !== '' && t.bagsEst != null) p.push(bags(isDone(t) && t.m3Hauled ? delivered(t) : ordered(t)));
-    if (isDone(t)) p.push(car ? L3('piegādāts', 'доставлено', 'delivered') + ' ' + hhmm(t.deliveredAt) : L3('piegādāts', 'доставлено', 'delivered') + ' ' + shortD(t.deliveredAt));
-    else if (isCancelled(t)) p.push(L3('atcelts', 'отменено', 'cancelled'));
+    if (isDone(t)) p.push(car ? 'piegādāts' + ' ' + hhmm(t.deliveredAt) : 'piegādāts' + ' ' + shortD(t.deliveredAt));
+    else if (isCancelled(t)) p.push('atcelts');
     else if (t.problem) p.push(probReason(t).toLowerCase());
     else {
       const l = dueLeft(t);
-      if (car && t.urgent) p.push(L3('steidzami', 'срочно', 'urgent'));
-      if (l != null && l < 0) p.push(-l + L3(' d. kavēts', ' дн. просрочено', ' d overdue'));
-      else if (!car && dueText(t)) p.push(L3('līdz', 'до', 'by') + ' ' + dueText(t));
+      if (car && t.urgent) p.push('steidzami');
+      if (l != null && l < 0) p.push(-l + ' d. kavēts');
+      else if (!car && dueText(t)) p.push('līdz' + ' ' + dueText(t));
       if (car){ const k = taskKm(t); if (k != null && state.carrierSort !== 'new') p.push(fmt(k, 1) + ' km'); }
     }
     return p.filter(Boolean).join(' · ');
@@ -1380,13 +1286,13 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const list = visibleTasks();
     if (!list.length){
       box.innerHTML = state.tasks.length
-        ? emptyState(IC.inbox, state.filter === 'cancelled' ? L3('Nav atceltu pieteikumu', 'Отменённых заявок нет', 'No cancelled requests') : state.filter === 'pending' && !state.q ? L3('Nav gaidošu pieteikumu', 'Ожидающих заявок нет', 'No pending requests') : L3('Nekas netika atrasts', 'Ничего не найдено', 'Nothing found'), state.mine ? L3('Rādīti tikai jūsu pieteikumi — spiediet «Mani», lai redzētu visus.', 'Показаны только ваши заявки — нажмите «Мои», чтобы увидеть все.', 'Only your requests are shown — tap “Mine” to see all.') : L3('Pamēģiniet citu filtru vai meklēšanas vārdu.', 'Попробуйте другой фильтр или слово для поиска.', 'Try another filter or search word.'))
-        : emptyState(IC.flakeBig, L3('Vēl nav pieteikumu', 'Заявок ещё нет', 'No requests yet'), isGuest() ? L3('Šeit parādīsies kaisāmmateriāla pieteikumi.', 'Здесь появятся заявки на посыпочный материал.', 'Gritting material requests will appear here.') : L3('Izveidojiet pirmo pieteikumu cilnē “Jauns”.', 'Создайте первую заявку во вкладке «Новая».', 'Create the first request in the “New” tab.'));
+        ? emptyState(IC.inbox, state.filter === 'cancelled' ? 'Nav atceltu pieteikumu' : state.filter === 'pending' && !state.q ? 'Nav gaidošu pieteikumu' : 'Nekas netika atrasts', state.mine ? 'Rādīti tikai jūsu pieteikumi — spiediet «Mani», lai redzētu visus.' : 'Pamēģiniet citu filtru vai meklēšanas vārdu.')
+        : emptyState(IC.flakeBig, 'Vēl nav pieteikumu', isGuest() ? 'Šeit parādīsies kaisāmmateriāla pieteikumi.' : 'Izveidojiet pirmo pieteikumu cilnē “Jauns”.');
       return;
     }
     const shown = list.slice(0, state.limit), rest = list.length - shown.length;
     box.innerHTML = `<div class="u-card klist">${shown.map(t => rowHtml(t)).join('')}</div>`
-      + (rest > 0 ? `<button class="more-btn" style="margin-top:12px" onclick="showMore()">${L3('Rādīt vēl', 'Показать ещё', 'Show more')} (${rest})</button>` : '');
+      + (rest > 0 ? `<button class="more-btn" style="margin-top:12px" onclick="showMore()">Rādīt vēl (${rest})</button>` : '');
   }
 
   // ---------- Atvērts pieteikums (9.3), piegādes apstiprināšana (9.5), problēma (9.6) — pilnekrāna lapa ----------
@@ -1422,61 +1328,61 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (PANE.kind === 'done'){ renderThumbs('c' + t.rowIndex); }
     if (PANE.kind === 'prob'){ const k = 'p' + t.rowIndex, dz = document.getElementById('dz_' + k); if (dz && photos[k]){ dz.querySelector('img').src = photos[k]; dz.classList.add('has'); } }
   }
-  function backLabel(){ return PANE.from === 'carrier' ? L3('Piegādes', 'Доставки', 'Deliveries') : L3('Pieteikumi', 'Заявки', 'Requests'); }
+  function backLabel(){ return PANE.from === 'carrier' ? 'Piegādes' : 'Pieteikumi'; }
   function wazeUrl(a){ return 'https://waze.com/ul?q=' + encodeURIComponent(a) + '&navigate=yes'; }
   function histLines(t){
     let lines = String(t.history || '').split('\n').filter(Boolean);
-    if (!lines.length || !/Izveidots/.test(lines[0])) lines.unshift(t.date + ' · ' + L3('Izveidots', 'Создано', 'Created') + (t.requester ? ' (' + t.requester + ')' : ''));
+    if (!lines.length || !/Izveidots/.test(lines[0])) lines.unshift(t.date + ' · ' + 'Izveidots' + (t.requester ? ' (' + t.requester + ')' : ''));
     const has = re => lines.some(l => re.test(l));
-    if (t.problem && !has(/Nevar piegādāt|Problēma/)) lines.push(String(t.problem).replace(/^([\d.: ]+) · /, '$1 · ' + L3('Problēma', 'Проблема', 'Problem') + ': '));
-    if (isDone(t) && !has(/Piegādāts/)) lines.push((t.deliveredAt || '') + ' · ' + L3('Piegādāts', 'Доставлено', 'Delivered') + (t.m3Hauled ? ' · ' + bags(delivered(t)) : '') + (t.sia ? ' · ' + t.sia : ''));
-    if (isCancelled(t) && t.cancelled && !has(/Atcelts/)) lines.push(String(t.cancelled).replace(/^([\d.: ]+) · /, '$1 · ' + L3('Atcelts', 'Отменено', 'Cancelled') + ': '));
+    if (t.problem && !has(/Nevar piegādāt|Problēma/)) lines.push(String(t.problem).replace(/^([\d.: ]+) · /, '$1 · ' + 'Problēma' + ': '));
+    if (isDone(t) && !has(/Piegādāts/)) lines.push((t.deliveredAt || '') + ' · ' + 'Piegādāts' + (t.m3Hauled ? ' · ' + bags(delivered(t)) : '') + (t.sia ? ' · ' + t.sia : ''));
+    if (isCancelled(t) && t.cancelled && !has(/Atcelts/)) lines.push(String(t.cancelled).replace(/^([\d.: ]+) · /, '$1 · ' + 'Atcelts' + ': '));
     return lines.map(l => { const m = /^([\d.: ]*?) · ([\s\S]*)$/.exec(l); return m ? { d: shortD(m[1]), x: m[2] } : { d: '', x: l }; });
   }
   function detailHtml(t){
     const id = esc(t.id), kv = (k, v) => v ? `<div class="u-kv"><span>${k}</span><b>${esc(v)}</b></div>` : '';
-    const st = isDone(t) ? L3('Piegādāts', 'Доставлено', 'Delivered') : isCancelled(t) ? L3('Atcelts', 'Отменено', 'Cancelled') : t.accepted ? L3('Pieņemts', 'Принято', 'Accepted') + ' · ' + String(t.accepted).split(' · ')[0] : L3('Gaida piegādi', 'Ждёт доставки', 'Awaiting delivery');
-    const due = isDone(t) || isCancelled(t) ? dueText(t) : (() => { const l = dueLeft(t); return dueText(t) + (l != null && l < 0 ? ' · ' + L3('kavēts ', 'просрочено ', 'overdue ') + (-l) + ' ' + dWord(-l) : l === 0 ? ' · ' + L3('šodien', 'сегодня', 'today') : ''); })();
+    const st = isDone(t) ? 'Piegādāts' : isCancelled(t) ? 'Atcelts' : t.accepted ? 'Pieņemts' + ' · ' + String(t.accepted).split(' · ')[0] : 'Gaida piegādi';
+    const due = isDone(t) || isCancelled(t) ? dueText(t) : (() => { const l = dueLeft(t); return dueText(t) + (l != null && l < 0 ? ' · ' + 'kavēts ' + (-l) + ' ' + dWord(-l) : l === 0 ? ' · ' + 'šodien' : ''); })();
     const dec = t.declined ? /^(.*?) · (\d\d\.\d\d\.\d{4} \d\d:\d\d) · ([\s\S]*)$/.exec(t.declined) : null;
-    const notes = (t.urgent && !isDone(t) && !isCancelled(t) ? `<div class="u-note warn">${IC.bolt.replace('width="12" height="12"', 'width="20" height="20"')}<span>${L3('Steidzami', 'Срочно', 'Urgent')}</span></div>` : '')
-      + (t.problem ? `<div class="u-note bad">${IC.alert}<span><b>${L3('Problēma', 'Проблема', 'Problem')}:</b> ${esc(String(t.problem).replace(/^[\d.: ]+ · /, ''))}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank" rel="noopener">${L3('bilde', 'фото', 'photo')}</a>` : ''}</span></div>` : '')
-      + (t.declined ? `<div class="u-note warn">${IC.alert}<span><b>${L3('Nevar šajā datumā', 'Не может в эту дату', 'Cannot on this date')}${dec ? ' · ' + esc(dec[1]) : ''}:</b> ${esc(dec ? dec[3] : t.declined)}</span></div>` : '')
-      + (isCancelled(t) && t.cancelled ? `<div class="u-note">${IC.x}<span><b>${L3('Atcelts', 'Отменено', 'Cancelled')}:</b> ${esc(String(t.cancelled).replace(/^[\d.: ]+ · /, ''))}</span></div>` : '');
+    const notes = (t.urgent && !isDone(t) && !isCancelled(t) ? `<div class="u-note warn">${IC.bolt.replace('width="12" height="12"', 'width="20" height="20"')}<span>Steidzami</span></div>` : '')
+      + (t.problem ? `<div class="u-note bad">${IC.alert}<span><b>Problēma:</b> ${esc(String(t.problem).replace(/^[\d.: ]+ · /, ''))}${t.problemPhoto ? ` · <a href="${esc(t.problemPhoto)}" target="_blank" rel="noopener">bilde</a>` : ''}</span></div>` : '')
+      + (t.declined ? `<div class="u-note warn">${IC.alert}<span><b>Nevar šajā datumā${dec ? ' · ' + esc(dec[1]) : ''}:</b> ${esc(dec ? dec[3] : t.declined)}</span></div>` : '')
+      + (isCancelled(t) && t.cancelled ? `<div class="u-note">${IC.x}<span><b>Atcelts:</b> ${esc(String(t.cancelled).replace(/^[\d.: ]+ · /, ''))}</span></div>` : '');
     const card = `<div class="u-card">
-        ${kv(L3('Pasūtītājs', 'Заказчик', 'Ordered by'), t.requester)}
-        ${kv(L3('Pieteikts', 'Заявлено', 'Requested'), String(t.date || '').replace(/\.\d{4}/, '.'))}
-        ${kv(L3('Piegādāt līdz', 'Доставить до', 'Deliver by'), due)}
-        ${kv(L3('Statuss', 'Статус', 'Status'), st)}
-        ${isDone(t) ? kv(L3('Kurjers', 'Курьер', 'Courier'), t.sia) + kv(L3('Piegādāts', 'Доставлено', 'Delivered'), q(delivered(t)) + (t.deliveredAt ? ' · ' + String(t.deliveredAt).replace(/\.\d{4}/, '.') : '')) : ''}
-        ${kv(L3('Komentārs', 'Комментарий', 'Comment'), t.comment)}
-        ${kv(L3('Kurjera komentārs', 'Комментарий курьера', 'Courier comment'), t.carrierComment)}
+        ${kv('Pasūtītājs', t.requester)}
+        ${kv('Pieteikts', String(t.date || '').replace(/\.\d{4}/, '.'))}
+        ${kv('Piegādāt līdz', due)}
+        ${kv('Statuss', st)}
+        ${isDone(t) ? kv('Kurjers', t.sia) + kv('Piegādāts', q(delivered(t)) + (t.deliveredAt ? ' · ' + String(t.deliveredAt).replace(/\.\d{4}/, '.') : '')) : ''}
+        ${kv('Komentārs', t.comment)}
+        ${kv('Kurjera komentārs', t.carrierComment)}
       </div>`;
     const ph = photosHtml(t, 'before', false, canBefore(t)) + photosHtml(t, 'after', false, canAfter(t));
     const H = histLines(t), HS = state.histAll ? H : H.slice(-5);
-    const hist = `<div class="u-card"><p class="u-cap">${L3('Vēsture', 'История', 'History')}</p><ul class="vlist">${HS.map(h => `<li><time>${esc(h.d)}</time><span>${esc(h.x)}</span></li>`).join('')}</ul>${H.length > HS.length ? `<button type="button" class="vmore" onclick="state.histAll=true;renderPane()">${L3('Rādīt visu', 'Показать всё', 'Show all')} (${H.length})</button>` : ''}</div>`;
+    const hist = `<div class="u-card"><p class="u-cap">Vēsture</p><ul class="vlist">${HS.map(h => `<li><time>${esc(h.d)}</time><span>${esc(h.x)}</span></li>`).join('')}</ul>${H.length > HS.length ? `<button type="button" class="vmore" onclick="state.histAll=true;renderPane()">Rādīt visu (${H.length})</button>` : ''}</div>`;
     const tel = phoneOf(t), live = !isDone(t) && !isCancelled(t);
     const x = [];
-    if (tel && live && !isGuest()) x.push(`<a class="chip-link" href="${telHref(tel)}">${IC.phone} ${L3('Zvanīt', 'Позвонить', 'Call')}</a>`);
+    if (tel && live && !isGuest()) x.push(`<a class="chip-link" href="${telHref(tel)}">${IC.phone} Zvanīt</a>`);
     x.push(`<a class="chip-link" href="${mapsUrl(t.address)}" target="_blank" rel="noopener">${IC.pin} Google Maps</a>`);
-    if (live && PANE.from === 'carrier') pickupFor(t).forEach(pk => x.push(`<a class="chip-link" href="${esc(pk.map)}" target="_blank" rel="noopener" title="${esc(pk.addr)}">${IC.bag} ${L3('Paņemt', 'Забрать', 'Pick up')} ${esc(PK(pk.acc))}</a>`));
-    if (siaMode() && live && !t.accepted) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, true)">${IC.check} ${L3('Pieņemu', 'Принимаю', 'I accept')}</button>`);
-    if (siaMode() && live) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, false)">${L3('Nevaru šajā datumā', 'Не могу в эту дату', 'Can’t on this date')}</button>`);
-    if (!isGuest()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="shareTask(this.dataset.id)">${IC.share} ${L3('Dalīties', 'Поделиться', 'Share')}</button>`);
-    if (canDelete(t)) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="deleteTaskAsk(this.dataset.id)">${IC.trash} ${L3('Dzēst', 'Удалить', 'Delete')}</button>`);
-    if (isCancelled(t) && isAdmUI()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="cancelTask(this.dataset.id, true)">${L3('Atjaunot', 'Восстановить', 'Restore')}</button>`);
-    const wz = `<a class="u-btn line" href="${wazeUrl(t.address)}" target="_blank" rel="noopener">${IC.mapIc.replace('width="16" height="16"', '')}<span>${L3('Kartē · Waze', 'На карте · Waze', 'Map · Waze')}</span></a>`;
+    if (live && PANE.from === 'carrier') pickupFor(t).forEach(pk => x.push(`<a class="chip-link" href="${esc(pk.map)}" target="_blank" rel="noopener" title="${esc(pk.addr)}">${IC.bag} Paņemt ${esc(pk.acc)}</a>`));
+    if (siaMode() && live && !t.accepted) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, true)">${IC.check} Pieņemu</button>`);
+    if (siaMode() && live) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="carrierAnswer(this.dataset.id, false)">Nevaru šajā datumā</button>`);
+    if (!isGuest()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="shareTask(this.dataset.id)">${IC.share} Dalīties</button>`);
+    if (canDelete(t)) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="deleteTaskAsk(this.dataset.id)">${IC.trash} Dzēst</button>`);
+    if (isCancelled(t) && isAdmUI()) x.push(`<button type="button" class="chip-link" data-id="${id}" onclick="cancelTask(this.dataset.id, true)">Atjaunot</button>`);
+    const wz = `<a class="u-btn line" href="${wazeUrl(t.address)}" target="_blank" rel="noopener">${IC.mapIc.replace('width="16" height="16"', '')}<span>Kartē · Waze</span></a>`;
     let foot;
-    if (PANE.from === 'carrier' && canMark(t)) foot = `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>${L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery')}</span></button>`
-        + (canProblem(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>${L3('Problēma — ziņot vadītājam', 'Проблема — сообщить руководителю', 'Problem — tell the manager')}</span></button>` : '') + (live ? wz : '');
+    if (PANE.from === 'carrier' && canMark(t)) foot = `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Apstiprināt piegādi</span></button>`
+        + (canProblem(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>Problēma — ziņot vadītājam</span></button>` : '') + (live ? wz : '');
     else {
-      const ed = canEdit(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="editTask(this.dataset.id)">${IC.edit}<span>${L3('Labot', 'Изменить', 'Edit')}</span></button>` : '';
-      const cc = canCancel(t) && !isCancelled(t) ? `<button type="button" class="u-btn red" data-id="${id}" onclick="cancelTask(this.dataset.id)">${IC.x}<span>${L3('Atcelt', 'Отменить', 'Cancel')}</span></button>` : '';
+      const ed = canEdit(t) ? `<button type="button" class="u-btn line" data-id="${id}" onclick="editTask(this.dataset.id)">${IC.edit}<span>Labot</span></button>` : '';
+      const cc = canCancel(t) && !isCancelled(t) ? `<button type="button" class="u-btn red" data-id="${id}" onclick="cancelTask(this.dataset.id)">${IC.x}<span>Atcelt</span></button>` : '';
       foot = (live ? wz : '') + (ed || cc ? `<div class="u-btns">${ed}${cc}</div>` : '')
-        + (canMark(t) ? `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>${L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery')}</span></button>` : '');
+        + (canMark(t) ? `<button type="button" class="u-btn green" data-id="${id}" onclick="paneOpen('done', this.dataset.id)">${IC.check}<span>Apstiprināt piegādi</span></button>` : '');
     }
     return `<div class="u-wrap">
       <button type="button" class="u-back" onclick="paneClose()">${CHEV_L}<span>${esc(backLabel())}</span></button>
-      <div><h1 class="u-h1">${esc(t.address)}</h1><p class="u-sub">${esc(matName(matOf(t)))} · ${esc(bags(ordered(t)))} · ID ${esc(String(t.id).replace(/^KM-/, ''))}</p></div>
+      <div><h1 class="u-h1">${esc(t.address)}</h1><p class="u-sub">${esc(matOf(t))} · ${esc(bags(ordered(t)))} · ID ${esc(String(t.id).replace(/^KM-/, ''))}</p></div>
       ${notes}${card}
       ${ph ? `<div class="pgwrap" style="display:flex;flex-direction:column;gap:12px">${ph}</div>` : ''}
       ${hist}
@@ -1488,18 +1394,18 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function kMenu(){
     const it = [], add = (ic, t, fn) => it.push(`<button type="button" class="u-row" onclick="dlgClose(false);${fn}"><span style="color:var(--u-ink-2);display:grid;place-items:center;width:24px">${ic}</span><span class="u-t"><b style="font-size:16px">${t}</b></span></button>`);
     const RF = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>';
-    add(RF, L3('Atjaunot sarakstu', 'Обновить список', 'Refresh the list'), 'loadTasks(true)');
-    if (!isGuest() && (meKais().name || courierName())) add(IC.user, state.mine ? L3('Rādīt visus pieteikumus', 'Показать все заявки', 'Show all requests') : L3('Tikai mani pieteikumi', 'Только мои заявки', 'Only my requests'), "toggleMine();switchTab('task-list')");
-    if (state.ai && !isGuest() && !siaMode()) add(IC.chat, L3('Pieteikt no ziņas (AI)', 'Заявка из сообщения (AI)', 'Request from a message (AI)'), "switchTab('new-task');aiFromMsg()");
-    if (!isGuest() && !siaMode()) add(IC.clock18, L3('Sezonas pieteikumi', 'Сезонные заявки', 'Seasonal requests'), "regOpen()");
-    if (document.querySelector('.tab[data-tab="analytics"]').style.display !== 'none') add(IC.trend, L3('Sīkāka statistika', 'Подробная статистика', 'Detailed statistics'), "switchTab('analytics');statsMore(true)");
+    add(RF, 'Atjaunot sarakstu', 'loadTasks(true)');
+    if (!isGuest() && (meKais().name || courierName())) add(IC.user, state.mine ? 'Rādīt visus pieteikumus' : 'Tikai mani pieteikumi', "toggleMine();switchTab('task-list')");
+    if (state.ai && !isGuest() && !siaMode()) add(IC.chat, 'Pieteikt no ziņas (AI)', "switchTab('new-task');aiFromMsg()");
+    if (!isGuest() && !siaMode()) add(IC.clock18, 'Sezonas pieteikumi', "regOpen()");
+    if (document.querySelector('.tab[data-tab="analytics"]').style.display !== 'none') add(IC.trend, 'Sīkāka statistika', "switchTab('analytics');statsMore(true)");
     if (state.unlocked && !isGuest()){
-      DOCS.forEach((d, i) => add('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>', esc(PK(d.title)), 'openDoc(' + i + ')'));
-      const td = todayLists(); if (td.done.length || td.probs.length) add(IC.share, L3('Dienas kopsavilkums', 'Сводка за день', 'Day summary'), 'shareDay()');
+      DOCS.forEach((d, i) => add('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>', esc(d.title), 'openDoc(' + i + ')'));
+      const td = todayLists(); if (td.done.length || td.probs.length) add(IC.share, 'Dienas kopsavilkums', 'shareDay()');
     }
-    if (window.SHX && SHX.openSheet) add('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>', L3('Pamācība, sākuma ekrāns, iziet', 'Инструкция, главный экран, выход', 'Guide, home screen, sign out'), 'SHX.openSheet()');
-    dlgOpen(`<h3>${L3('Vairāk', 'Ещё', 'More')}</h3><div class="u-card" style="margin:8px 0 4px">${it.join('')}</div>
-      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${L3('Aizvērt', 'Закрыть', 'Close')}</button></div><p class="u-copy" style="padding:10px 0 0">© VAITKEVIX</p>`);
+    if (window.SHX && SHX.openSheet) add('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>', 'Pamācība, sākuma ekrāns, iziet', 'SHX.openSheet()');
+    dlgOpen(`<h3>Vairāk</h3><div class="u-card" style="margin:8px 0 4px">${it.join('')}</div>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Aizvērt</button></div><p class="u-copy" style="padding:10px 0 0">© VAITKEVIX</p>`);
   }
   function statsMore(on){
     document.getElementById('statMain').hidden = !!on; document.getElementById('statMore').hidden = !on; window.scrollTo(0, 0);
@@ -1507,27 +1413,27 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function regOpen(){
     PANE.kind = 'reg'; PANE.id = ''; const p = document.getElementById('pane');
     p.classList.remove('white');
-    p.innerHTML = `<div class="u-wrap"><button type="button" class="u-back" onclick="paneClose()">${CHEV_L}<span>${L3('Atpakaļ', 'Назад', 'Back')}</span></button>
-      <div><h1 class="u-h1">${L3('Sezonas pieteikumi', 'Сезонные заявки', 'Seasonal requests')}</h1><p class="u-sub">${L3('Ziemā ik N dienas vai pēc sniega izsaukuma', 'Зимой каждые N дней или после вызова на снег', 'In winter every N days or after a snow call')}</p></div>
-      <div id="regBody" style="display:flex;flex-direction:column;gap:14px"><div class="u-card pad">${L3('Lādē…', 'Загрузка…', 'Loading…')}</div></div></div>`;
+    p.innerHTML = `<div class="u-wrap"><button type="button" class="u-back" onclick="paneClose()">${CHEV_L}<span>Atpakaļ</span></button>
+      <div><h1 class="u-h1">Sezonas pieteikumi</h1><p class="u-sub">Ziemā ik N dienas vai pēc sniega izsaukuma</p></div>
+      <div id="regBody" style="display:flex;flex-direction:column;gap:14px"><div class="u-card pad">Lādē…</div></div></div>`;
     p.hidden = false; p.scrollTop = 0; document.body.style.overflow = 'hidden'; regLoad();
   }
   function paneStep(id, d){ const el = document.getElementById(id); if (!el) return; el.value = Math.max(0, (parseInt(el.value, 10) || 0) + d); }
   function doneHtml(t){
     const r = t.rowIndex, c = siaMode() ? courierName() : '', adm = isAdmUI() && !c;
-    const siaF = adm ? `<div class="field"><label class="label" for="sia_${r}">${L3('Kurjera uzņēmums', 'Компания курьера', 'Courier company')}</label><select class="select" id="sia_${r}"><option value="">${L3('Izvēlieties uzņēmumu', 'Выберите компанию', 'Choose a company')}</option>${state.sia.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></div>`
+    const siaF = adm ? `<div class="field"><label class="label" for="sia_${r}">Kurjera uzņēmums</label><select class="select" id="sia_${r}"><option value="">Izvēlieties uzņēmumu</option>${state.sia.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</select></div>`
       : `<input type="hidden" id="sia_${r}" value="${esc(c || courierName() || (meKais().name || ''))}">`;
     return `<div class="u-wrap">
-      <button type="button" class="u-back" onclick="paneBack()">${CHEV_L}<span>${esc(PANE.from === 'carrier' ? backLabel() : L3('Pieteikums', 'Заявка', 'Request'))}</span></button>
-      <div><h1 class="u-h1">${L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery')}</h1><p class="u-sub">${esc(t.address)} · ${esc(matName(matOf(t)))}</p></div>
-      <div class="field">${mdropzone('c' + r, { big: 1, title: isAdmUI() ? L3('Bilde pēc piegādes', 'Фото после доставки', 'Photo after delivery') : L3('Bilde pēc piegādes · obligāti', 'Фото после доставки · обязательно', 'Photo after delivery · required') })}<div class="ai-note" id="aip_c${r}" hidden></div></div>
+      <button type="button" class="u-back" onclick="paneBack()">${CHEV_L}<span>${esc(PANE.from === 'carrier' ? backLabel() : 'Pieteikums')}</span></button>
+      <div><h1 class="u-h1">Apstiprināt piegādi</h1><p class="u-sub">${esc(t.address)} · ${esc(matOf(t))}</p></div>
+      <div class="field">${mdropzone('c' + r, { big: 1, title: isAdmUI() ? 'Bilde pēc piegādes' : 'Bilde pēc piegādes · obligāti' })}<div class="ai-note" id="aip_c${r}" hidden></div></div>
       ${siaF}
-      <div class="field"><label class="label" for="qty_${r}">${L3('Piegādāti maisi', 'Доставлено мешков', 'Bags delivered')} <span class="opt">· ${L3('1 maiss', '1 мешок', '1 bag')} = ${BAG_KG} kg</span></label>
-        <div class="stepper"><button type="button" class="key" onclick="paneStep('qty_${r}', -1)" aria-label="${L3('Mazāk', 'Меньше', 'Less')}">–</button><div class="wrap"><input class="input" type="number" min="0" step="1" inputmode="numeric" id="qty_${r}" value="${esc(String(Math.round(ordered(t)) || ''))}"></div><button type="button" class="key" onclick="paneStep('qty_${r}', 1)" aria-label="${L3('Vairāk', 'Больше', 'More')}">+</button></div></div>
-      <div class="field"><label class="label" for="cc_${r}">${L3('Kurjera komentārs', 'Комментарий курьера', 'Courier comment')}</label><textarea class="textarea" id="cc_${r}" placeholder="${L3('Piemēram: nolikts pie durvīm', 'Например: оставлено у двери', 'For example: left at the door')}"></textarea></div>
+      <div class="field"><label class="label" for="qty_${r}">Piegādāti maisi <span class="opt">· 1 maiss = ${BAG_KG} kg</span></label>
+        <div class="stepper"><button type="button" class="key" onclick="paneStep('qty_${r}', -1)" aria-label="Mazāk">–</button><div class="wrap"><input class="input" type="number" min="0" step="1" inputmode="numeric" id="qty_${r}" value="${esc(String(Math.round(ordered(t)) || ''))}"></div><button type="button" class="key" onclick="paneStep('qty_${r}', 1)" aria-label="Vairāk">+</button></div></div>
+      <div class="field"><label class="label" for="cc_${r}">Kurjera komentārs</label><textarea class="textarea" id="cc_${r}" placeholder="Piemēram: nolikts pie durvīm"></textarea></div>
       <div class="u-foot">
-        <button type="button" class="u-btn green" id="compBtn_${r}" onclick="submitTaskCompletion(${r})">${IC.check}<span>${L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery')}</span></button>
-        ${canProblem(t) ? `<button type="button" class="u-btn line" data-id="${esc(t.id)}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>${L3('Problēma — ziņot vadītājam', 'Проблема — сообщить руководителю', 'Problem — tell the manager')}</span></button>` : ''}
+        <button type="button" class="u-btn green" id="compBtn_${r}" onclick="submitTaskCompletion(${r})">${IC.check}<span>Apstiprināt piegādi</span></button>
+        ${canProblem(t) ? `<button type="button" class="u-btn line" data-id="${esc(t.id)}" onclick="paneOpen('prob', this.dataset.id)">${IC.alert}<span>Problēma — ziņot vadītājam</span></button>` : ''}
       </div>
     </div>`;
   }
@@ -1535,13 +1441,13 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function probPaneHtml(t){
     const r = t.rowIndex;
     return `<div class="u-wrap">
-      <button type="button" class="u-back" onclick="paneBack()">${CHEV_L}<span>${esc(PANE.from === 'carrier' ? backLabel() : L3('Pieteikums', 'Заявка', 'Request'))}</span></button>
-      <div><h1 class="u-h1">${L3('Ziņot vadītājam', 'Сообщить руководителю', 'Tell the manager')}</h1><p class="u-sub">${esc(t.address)} · ${esc(matName(matOf(t)))}</p></div>
-      <div class="field"><span class="label" id="prl_${r}">${L3('Kas notika?', 'Что случилось?', 'What happened?')}</span>
-        <div class="reasons" role="radiogroup" aria-labelledby="prl_${r}">${PROB_ORDER.filter(x => PROB_REASONS.includes(x)).map(x => `<label><input type="radio" name="pr_${r}" value="${esc(x)}"><span>${esc(PK([x].concat(PROB_T[x] || [x, x])))}</span></label>`).join('')}</div></div>
-      <div class="field">${dropzone('p' + r, { big: 1, small: 1, title: L3('Bilde (nav obligāti)', 'Фото (необязательно)', 'Photo (optional)') })}</div>
-      <div class="field"><label class="label" for="pc_${r}">${L3('Komentārs', 'Комментарий', 'Comment')}</label><textarea class="textarea" id="pc_${r}" placeholder="${L3('Piem., vārti slēgti, neviens neatbild', 'Напр., ворота закрыты, никто не отвечает', 'E.g. gate locked, nobody answers')}"></textarea></div>
-      <div class="u-foot"><button type="button" class="u-btn dark" id="probBtn_${r}" data-id="${esc(t.id)}" onclick="sendProblem(this.dataset.id, ${r})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg><span>${L3('Nosūtīt vadītājam', 'Отправить руководителю', 'Send to the manager')}</span></button></div>
+      <button type="button" class="u-back" onclick="paneBack()">${CHEV_L}<span>${esc(PANE.from === 'carrier' ? backLabel() : 'Pieteikums')}</span></button>
+      <div><h1 class="u-h1">Ziņot vadītājam</h1><p class="u-sub">${esc(t.address)} · ${esc(matOf(t))}</p></div>
+      <div class="field"><span class="label" id="prl_${r}">Kas notika?</span>
+        <div class="reasons" role="radiogroup" aria-labelledby="prl_${r}">${PROB_ORDER.filter(x => PROB_REASONS.includes(x)).map(x => `<label><input type="radio" name="pr_${r}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}</div></div>
+      <div class="field">${dropzone('p' + r, { big: 1, small: 1, title: 'Bilde (nav obligāti)' })}</div>
+      <div class="field"><label class="label" for="pc_${r}">Komentārs</label><textarea class="textarea" id="pc_${r}" placeholder="Piem., vārti slēgti, neviens neatbild"></textarea></div>
+      <div class="u-foot"><button type="button" class="u-btn dark" id="probBtn_${r}" data-id="${esc(t.id)}" onclick="sendProblem(this.dataset.id, ${r})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg><span>Nosūtīt vadītājam</span></button></div>
     </div>`;
   }
 
@@ -1549,8 +1455,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   const MONTHS = ['janvāris','februāris','marts','aprīlis','maijs','jūnijs','jūlijs','augusts','septembris','oktobris','novembris','decembris'];
   const MSHORT = ['Jan','Feb','Mar','Apr','Mai','Jūn','Jūl','Aug','Sep','Okt','Nov','Dec'];
   const cap = s => s[0].toUpperCase() + s.slice(1);
-  const mFull = i => L3(MONTHS[i], M_RU[i], M_EN[i]);        // mazais burts (EN — lielais)
-  const mShort = i => L3(MSHORT[i], cap(M_RU_S[i]), M_EN_S[i]);
+  const mFull = i => MONTHS[i];        // mazais burts (EN — lielais)
+  const mShort = i => MSHORT[i];
 
   function parseDate(s){
     const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(String(s || '').trim());
@@ -1571,13 +1477,13 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const top = document.getElementById('statsTop'), more = document.getElementById('statsMoreCards');
     const present = MATERIALS.filter(m => state.tasks.some(t => matOf(t) === m)).concat([...new Set(state.tasks.map(matOf))].filter(m => !MATERIALS.includes(m) && m !== '—'));
     if (state.statMat !== 'all' && !present.includes(state.statMat)) state.statMat = 'all';
-    const mlab = m => /mix/i.test(m) ? 'Mix' : matName(m);
-    document.getElementById('statMatSeg').innerHTML = [['all', L3('Visi', 'Все', 'All')]].concat(present.map(m => [m, mlab(m)])).map(([k, l]) => `<button type="button" class="${state.statMat === k ? 'on' : ''}" aria-pressed="${state.statMat === k}" data-m="${esc(k)}" onclick="state.statMat=this.dataset.m;renderStatsView()">${esc(l)}</button>`).join('');
+    const mlab = m => /mix/i.test(m) ? 'Mix' : m;
+    document.getElementById('statMatSeg').innerHTML = [['all', 'Visi']].concat(present.map(m => [m, mlab(m)])).map(([k, l]) => `<button type="button" class="${state.statMat === k ? 'on' : ''}" aria-pressed="${state.statMat === k}" data-m="${esc(k)}" onclick="state.statMat=this.dataset.m;renderStatsView()">${esc(l)}</button>`).join('');
     const rows = state.tasks.filter(t => state.statMat === 'all' || matOf(t) === state.statMat).map(t => ({ t, d: parseDate(t.date) })).filter(r => r.d);
 
     const years = [...new Set(rows.map(r => r.d.y))].sort((a,b) => b - a);
     if (!years.length){
-      top.innerHTML = emptyState(IC.flakeBig, L3('Vēl nav datu', 'Данных ещё нет', 'No data yet'), L3('Statistika parādīsies, kad būs pieteikumi.', 'Статистика появится, когда будут заявки.', 'Statistics will appear once there are requests.')); more.innerHTML = ''; state.statList = [];
+      top.innerHTML = emptyState(IC.flakeBig, 'Vēl nav datu', 'Statistika parādīsies, kad būs pieteikumi.'); more.innerHTML = ''; state.statList = [];
       document.getElementById('addrCard').style.display = 'none';
       return;
     }
@@ -1589,14 +1495,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const mon = Array.from({length:12}, emptyAgg);
     rows.forEach(r => { if (r.d.y === Y) addTo(mon[r.d.m], r.t); });
 
-    document.getElementById('statYear').innerHTML = years.map(y => `<option value="${y}" ${y === Y ? 'selected' : ''}>${L3(y + '. gads', y + ' год', String(y))}</option>`).join('');
-    document.getElementById('statMonth').innerHTML = `<option value="all">${L3('Visi mēneši', 'Все месяцы', 'All months')}</option>` +
+    document.getElementById('statYear').innerHTML = years.map(y => `<option value="${y}" ${y === Y ? 'selected' : ''}>${(y + '. gads')}</option>`).join('');
+    document.getElementById('statMonth').innerHTML = `<option value="all">Visi mēneši</option>` +
       mon.map((o, i) => o.n ? `<option value="${i}" ${String(i) === String(M) ? 'selected' : ''}>${cap(mFull(i))}</option>` : '').join('');
     if (M !== 'all' && !mon[+M].n){ state.statMonth = 'all'; return renderStatsView(); }
 
     const inPeriod = rows.filter(r => r.d.y === Y && (M === 'all' || r.d.m === +M));
     const P = emptyAgg(); inPeriod.forEach(r => addTo(P, r.t));
-    const periodName = M === 'all' ? L3(`${Y}. gadā`, `${Y} год`, String(Y)) : `${mFull(+M)} ${Y}`;
+    const periodName = M === 'all' ? `${Y}. gadā` : `${mFull(+M)} ${Y}`;
     const avg = P.done ? P.qty / P.done : 0;
 
     const maxQ = Math.max(...mon.map(o => o.qty), 0.0001);
@@ -1607,7 +1513,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const bars = mon.map((o, i) => {
       const h = o.qty > 0 ? Math.max(4, o.qty / maxQ * 100) : 0;
       const cls = [o.qty ? '' : 'zero', (i < wStart || i > wEnd) ? 'far' : '', (Y === cy && i === cm) ? 'now' : '', String(i) === String(M) ? 'sel' : ''].join(' ');
-      return `<button class="ycol ${cls}" title="${mFull(i)}: ${q(o.qty)}, ${L3(o.done + ' piegādāti', 'доставлено: ' + o.done, o.done + ' delivered')}" onclick="pickMonth(${i}, ${o.n})">
+      return `<button class="ycol ${cls}" title="${mFull(i)}: ${q(o.qty)}, ${(o.done + ' piegādāti')}" onclick="pickMonth(${i}, ${o.n})">
         <span class="val">${o.qty ? fmt(o.qty, 0) : '0'}</span>
         <span class="bar" style="height:${h}%"></span>
         <span class="lbl">${mShort(i)}</span>
@@ -1630,29 +1536,29 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const yi = years.indexOf(Y), yb = (k, dis, lbl, d) => `<button type="button" class="icon-btn" style="width:40px;height:40px" ${dis ? 'disabled' : ''} aria-label="${lbl}" onclick="state.statYear=${dis ? Y : years[yi + k]};state.statMonth='all';renderStatsView()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
     top.innerHTML = `
       <div class="u-kpis">
-        <div class="u-kpi"><small>${L3('Pasūtīti maisi', 'Заказано мешков', 'Bags ordered')}</small><b>${fmt(P.ord)}</b></div>
-        <div class="u-kpi"><small>${L3('Piegādāti maisi', 'Доставлено мешков', 'Bags delivered')}</small><b>${fmt(P.qty)}</b></div>
-        <div class="u-kpi"><small>${L3('Piegādāts', 'Доставлено', 'Delivered')}</small><b>${kg(P.qty)}</b></div>
-        <div class="u-kpi"><small>${L3('Nokavēti', 'Просрочено', 'Late')}</small><b${late ? ' class="warn"' : ''}>${late}</b></div>
+        <div class="u-kpi"><small>Pasūtīti maisi</small><b>${fmt(P.ord)}</b></div>
+        <div class="u-kpi"><small>Piegādāti maisi</small><b>${fmt(P.qty)}</b></div>
+        <div class="u-kpi"><small>Piegādāts</small><b>${kg(P.qty)}</b></div>
+        <div class="u-kpi"><small>Nokavēti</small><b${late ? ' class="warn"' : ''}>${late}</b></div>
       </div>
       <div class="card section-card">
-        <h4 style="justify-content:space-between;flex-wrap:nowrap"><span>${L3('Pa mēnešiem, maisi', 'По месяцам, мешки', 'By month, bags')} · ${M === 'all' ? Y : esc(cap(mFull(+M))) + ' ' + Y}</span>
-          <span style="display:flex;gap:6px">${yb(1, yi >= years.length - 1, L3('Iepriekšējais gads', 'Предыдущий год', 'Previous year'), 'M15 18l-6-6 6-6')}${yb(-1, yi <= 0, L3('Nākamais gads', 'Следующий год', 'Next year'), 'm9 6 6 6-6 6')}</span></h4>
+        <h4 style="justify-content:space-between;flex-wrap:nowrap"><span>Pa mēnešiem, maisi · ${M === 'all' ? Y : esc(cap(mFull(+M))) + ' ' + Y}</span>
+          <span style="display:flex;gap:6px">${yb(1, yi >= years.length - 1, 'Iepriekšējais gads', 'M15 18l-6-6 6-6')}${yb(-1, yi <= 0, 'Nākamais gads', 'm9 6 6 6-6 6')}</span></h4>
         <div class="ychart">${bars}</div>
-        ${M !== 'all' ? `<button type="button" class="link-btn" style="margin-top:6px" onclick="pickMonth('all')">${L3('Rādīt visu gadu', 'Показать весь год', 'Show the whole year')}</button>` : ''}
+        ${M !== 'all' ? `<button type="button" class="link-btn" style="margin-top:6px" onclick="pickMonth('all')">Rādīt visu gadu</button>` : ''}
       </div>
       <div class="u-btns">
-        <button type="button" class="u-btn line" id="xlBtn" onclick="exportXlsx()" title="${L3('Pieteikumi izvēlētajā periodā Excel failā', 'Заявки за выбранный период в Excel', 'Requests in the selected period as Excel')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Excel</span></button>
-        <button type="button" class="u-btn line" id="pdfBtn" onclick="exportPdf()" title="${esc(window.SHI ? SHI.t('k.pdfT') : '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span id="pdfLabel">${L3('Atskaite PDF', 'Отчёт PDF', 'PDF report')}</span></button>
+        <button type="button" class="u-btn line" id="xlBtn" onclick="exportXlsx()" title="Pieteikumi izvēlētajā periodā Excel failā"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span>Excel</span></button>
+        <button type="button" class="u-btn line" id="pdfBtn" onclick="exportPdf()" title="${esc(window.SHI ? SHI.t('k.pdfT') : '')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg><span id="pdfLabel">Atskaite PDF</span></button>
       </div>`;
     more.innerHTML = `
-      ${matRows.length ? `<div class="card sia-card" id="statMat"><h4>${IC.layers} ${L3('Pa materiāliem', 'По материалам', 'By material')} · ${esc(periodName)}</h4>${matBarsHtml(matRows)}</div>` : ''}
+      ${matRows.length ? `<div class="card sia-card" id="statMat"><h4>${IC.layers} Pa materiāliem · ${esc(periodName)}</h4>${matBarsHtml(matRows)}</div>` : ''}
       <div class="card section-card">
-        <h4>${IC.list18} ${L3('Mēnešu kopsavilkums', 'Сводка по месяцам', 'Monthly summary')} · ${Y}</h4>
+        <h4>${IC.list18} Mēnešu kopsavilkums · ${Y}</h4>
         <div class="tbl-wrap"><table class="tbl">
-          <thead><tr><th>${L3('Mēnesis', 'Месяц', 'Month')}</th><th>${L3('Pieteik.', 'Заявок', 'Requests')}</th><th>${L3('Piegād.', 'Доставл.', 'Delivered')}</th><th>${L3('Pasūt., maisi', 'Заказ., мешки', 'Ordered, bags')}</th><th>${L3('Piegād., maisi', 'Доставл., мешки', 'Delivered, bags')}</th><th>${L3('Piegād., kg', 'Доставл., kg', 'Delivered, kg')}</th></tr></thead>
+          <thead><tr><th>Mēnesis</th><th>Pieteik.</th><th>Piegād.</th><th>Pasūt., maisi</th><th>Piegād., maisi</th><th>Piegād., kg</th></tr></thead>
           <tbody>${tRows}</tbody>
-          <tfoot><tr><td>${L3('Kopā', 'Итого', 'Total')}</td><td>${tot.n}</td><td>${tot.done}</td><td>${fmt(tot.ord)}</td><td class="q">${fmt(tot.qty)}</td><td>${fmt(tot.qty * BAG_KG)}</td></tr></tfoot>
+          <tfoot><tr><td>Kopā</td><td>${tot.n}</td><td>${tot.done}</td><td>${fmt(tot.ord)}</td><td class="q">${fmt(tot.qty)}</td><td>${fmt(tot.qty * BAG_KG)}</td></tr></tfoot>
         </table></div>
       </div>
       ${cmpCard(rows, Y, M)}
@@ -1693,13 +1599,13 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const all = state.addrRows;
     const list = qs ? all.filter(a => a.name.toLowerCase().includes(qs)) : all;
     if (!list.length){
-      box.innerHTML = `<div class="empty" style="padding:24px">${all.length ? L3('Nav atbilstošu adrešu.', 'Подходящих адресов нет.', 'No matching addresses.') : L3('Šajā periodā nav pieteikumu.', 'За этот период заявок нет.', 'No requests in this period.')}</div>`;
+      box.innerHTML = `<div class="empty" style="padding:24px">${all.length ? 'Nav atbilstošu adrešu.' : 'Šajā periodā nav pieteikumu.'}</div>`;
       return;
     }
     const max = Math.max(...all.map(a => a.qty), 0.0001);
     box.innerHTML = list.map(a => {
       const mats = Object.entries(a.mat).sort((x,y) => y[1] - x[1]);
-      const seg = mats.map(([k, v]) => `<span class="b-${matKey(k)}" style="width:${(v / max * 100).toFixed(1)}%" title="${esc(matName(k))}: ${q(v)}"></span>`).join('');
+      const seg = mats.map(([k, v]) => `<span class="b-${matKey(k)}" style="width:${(v / max * 100).toFixed(1)}%" title="${esc(k)}: ${q(v)}"></span>`).join('');
       return `
       <div class="addr-row">
         <div class="top">
@@ -1709,10 +1615,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         </div>
         <div class="abar">${seg}</div>
         <div class="chips">
-          ${mats.map(([k, v]) => `<span class="mc">${matDot(k, true)}${esc(matName(k))}: <b>${bags(v)}</b></span>`).join('')}
-          <span>${L3('Pieteikumi', 'Заявок', 'Requests')}: <b>${a.n}</b></span>
-          <span>${L3('Piegādāti', 'Доставлено', 'Delivered')}: <b>${a.done}</b></span>
-          <span>${L3('Pēdējais', 'Последняя', 'Last')}: <b>${esc(a.last)}</b></span>
+          ${mats.map(([k, v]) => `<span class="mc">${matDot(k, true)}${esc(k)}: <b>${bags(v)}</b></span>`).join('')}
+          <span>Pieteikumi: <b>${a.n}</b></span>
+          <span>Piegādāti: <b>${a.done}</b></span>
+          <span>Pēdējais: <b>${esc(a.last)}</b></span>
         </div>
       </div>`;
     }).join('');
@@ -1727,7 +1633,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   }
   function pickupNotes(list){
     const ps = []; list.forEach(t => pickupFor(t).forEach(p => { if (!ps.includes(p)) ps.push(p); }));
-    return ps.map(p => `<a class="u-note pk-note" href="${esc(p.map)}" target="_blank" rel="noopener">${IC.pin}<span>${L3('Saņemšana', 'Получение', 'Pick-up')} · ${esc(matName(p.name))}: ${esc(p.addr.replace(/, Rīga$/, ''))}, ${esc(PK(p.hours)).replace(/^./, c => c.toLowerCase())}${p.who ? `<small>${esc(PK(p.who))}</small>` : ''}</span></a>`).join('');
+    return ps.map(p => `<a class="u-note pk-note" href="${esc(p.map)}" target="_blank" rel="noopener">${IC.pin}<span>Saņemšana · ${esc(p.name)}: ${esc(p.addr.replace(/, Rīga$/, ''))}, ${esc(p.hours).replace(/^./, c => c.toLowerCase())}${p.who ? `<small>${esc(p.who)}</small>` : ''}</span></a>`).join('');
   }
   function renderCarrierList(){
     const box = document.getElementById('carrierContainer'), foot = document.getElementById('carFoot');
@@ -1736,9 +1642,9 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       box.innerHTML = `
         <div class="card lock" id="lockCard">
           <div class="ic">${IC.lock}</div>
-          <h3>${L3('Pieeja kurjeriem', 'Вход для курьеров', 'Courier access')}</h3>
-          <p>${L3('Ieejiet SH portālā ar sava uzņēmuma (SIA) nosaukumu un paroli — tur atvērsies jūsu piegādes.', 'Войдите в портал SH с названием и паролем своей компании (SIA) — там откроются ваши доставки.', 'Sign in to the SH portal with your company (SIA) name and password — your deliveries will open there.')}</p>
-          <a class="u-btn green" href="/sh/" target="_top">${L3('Atvērt portālu', 'Открыть портал', 'Open the portal')}</a>
+          <h3>Pieeja kurjeriem</h3>
+          <p>Ieejiet SH portālā ar sava uzņēmuma (SIA) nosaukumu un paroli — tur atvērsies jūsu piegādes.</p>
+          <a class="u-btn green" href="/sh/" target="_top">Atvērt portālu</a>
         </div>`;
       return;
     }
@@ -1748,17 +1654,17 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const list = carrierSorted(pending);
     if (state.carrierSort === 'map') updateMap(list);
     const rows = list.map((t, i) => rowHtml(t, { num: i + 1, car: 1 })).join('') + doneToday.map(t => rowHtml(t, { num: 0, car: 1 })).join('');
-    const docs = DOCS.length ? `<p class="u-cap" style="padding:4px 0 0">${L3('Dokumenti', 'Документы', 'Documents')}</p>${docCardsHtml()}` : '';
+    const docs = DOCS.length ? `<p class="u-cap" style="padding:4px 0 0">Dokumenti</p>${docCardsHtml()}` : '';
     box.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px">${pickupNotes(list.length ? list : state.tasks.filter(t => !isDone(t) && !isCancelled(t)))}
-      ${rows ? `<div class="u-card klist">${rows}</div>` : emptyState(IC.flakeBig, L3('Viss piegādāts!', 'Всё доставлено!', 'All delivered!'), L3('Šobrīd nav neviena gaidoša pieteikuma.', 'Сейчас нет ни одной ожидающей заявки.', 'There are no pending requests right now.'))}
+      ${rows ? `<div class="u-card klist">${rows}</div>` : emptyState(IC.flakeBig, 'Viss piegādāts!', 'Šobrīd nav neviena gaidoša pieteikuma.')}
       </div>`;
     foot.hidden = !list.length;
     if (!list.length){ foot.innerHTML = ''; return; }
     if (state.carrierSort === 'route'){
       const t = list[0];
-      foot.innerHTML = `<a class="u-btn dark" href="${wazeUrl(t.address)}" target="_blank" rel="noopener">${IC.mapIc.replace('width="16" height="16"', '')}<span>${L3('Braukt', 'Ехать', 'Drive')}: ${esc(t.address)}</span></a>
-        <button type="button" class="u-btn line" onclick="setCarrierSort('new')">${L3('Beigt maršrutu', 'Закончить маршрут', 'End route')}${state.routeKm ? ' · ~' + Math.round(state.routeKm * 1.3) + ' km' : ''}</button>`;
-    } else foot.innerHTML = `<button type="button" class="u-btn dark" onclick="setCarrierSort('route')">${IC.mapIc.replace('width="16" height="16"', '')}<span>${L3('Sākt maršrutu', 'Начать маршрут', 'Start route')}</span></button>`;
+      foot.innerHTML = `<a class="u-btn dark" href="${wazeUrl(t.address)}" target="_blank" rel="noopener">${IC.mapIc.replace('width="16" height="16"', '')}<span>Braukt: ${esc(t.address)}</span></a>
+        <button type="button" class="u-btn line" onclick="setCarrierSort('new')">Beigt maršrutu${state.routeKm ? ' · ~' + Math.round(state.routeKm * 1.3) + ' km' : ''}</button>`;
+    } else foot.innerHTML = `<button type="button" class="u-btn dark" onclick="setCarrierSort('route')">${IC.mapIc.replace('width="16" height="16"', '')}<span>Sākt maršrutu</span></button>`;
   }
 
   // ---------- Dienas karte / secība: tuvākais kaimiņš no atrašanās vietas ----------
@@ -1771,7 +1677,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     return out.concat(miss);
   }
   /** Vecā poga «Dienas secība» — tagad kārtošanas josla (Tuvākās / Jaunākās / Maršruts / Karte) */
-  function routeStart(){ setCarrierSort(state.carrierSort === 'route' ? 'new' : 'route'); }
   function geoFetch(){
     const need = [...new Set(state.tasks.filter(t => !isDone(t) && !isCancelled(t)).map(t => t.address))].filter(a => !(a in GEO.c) && !GEO.asked[a]);
     if (!need.length || GEO.busy) return;
@@ -1783,38 +1688,29 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         .withFailureHandler(() => { GEO.busy = false; renderCarrierList(); }).geocodeAddresses(ch); };
     go();
   }
-  function routeBar(order){
-    if (true || state.carrierSort !== 'route' || !order.length) return '';
-    const i = Math.min(state.routeI || 0, order.length - 1), t = order[i];
-    return `<div class="card pk-card"><h4>${IC.truck} ${L3('Dienas secība', 'Порядок на день', 'Day route')} · ${L3(order.length + ' adreses', PLN(order.length, [], ['адрес', 'адреса', 'адресов'], []), PLN(order.length, [], [], ['address', 'addresses']))}${state.routeKm ? ' · ~' + Math.round(state.routeKm * 1.3) + ' km' : ''}${GEO.busy ? ' · ' + L3('meklē kartē…', 'ищу на карте…', 'finding on the map…') : ''}</h4>
-      <p style="margin:4px 0 10px">${L3('Nr.', '№', 'No.')} ${i + 1}: <b>${esc(t.address)}</b></p>
-      <div class="links"><a class="chip-link" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank">Waze</a>
-      <button type="button" class="chip-link" onclick="state.routeI=${(i + 1) % order.length};renderCarrierList()">${L3('Nākamais', 'Следующий', 'Next')} →</button>
-      <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="openCard(this.dataset.id)">${IC.check} ${L3('Atvērt', 'Открыть', 'Open')}</button></div></div>`;
-  }
 
   // ---------- Sezonas pieteikumi (Worker kais_reg) ----------
   const MN = ['jan', 'feb', 'mar', 'apr', 'mai', 'jūn', 'jūl', 'aug', 'sep', 'okt', 'nov', 'dec'];
   function regLoad(){ google.script.run.withSuccessHandler(regDraw).withFailureHandler(e => { const b = document.getElementById('regBody'); if (b) b.innerHTML = '<div class="u-note bad">' + esc(e.message) + '</div>'; }).regList(); }
   function regDraw(r){
     const b = document.getElementById('regBody'); if (!b) return;
-    if (!r || r.status !== 'success'){ b.innerHTML = '<div class="u-note bad">' + esc((r && r.message) || L3('Nav pieejams', 'Недоступно', 'Not available')) + '</div>'; return; }
+    if (!r || r.status !== 'success'){ b.innerHTML = '<div class="u-note bad">' + esc((r && r.message) || 'Nav pieejams') + '</div>'; return; }
     state.reg = r.list || []; state.regR = r;
-    const mn = i => L3(MN[i], M_RU_S[i], M_EN_S[i]);
+    const mn = i => MN[i];
     const mo = (v) => MN.map((m, i) => `<option value="${i + 1}" ${i + 1 === v ? 'selected' : ''}>${mn(i)}</option>`).join('');
     b.innerHTML = '<div class="u-card klist">' + (state.reg.length ? state.reg.map(x => `<div class="u-row reg-row" style="cursor:default">
-        <span class="u-t"><b>${esc(x.adrese)}</b><small>${x.ik ? L3('ik ', 'каждые ', 'every ') + x.ik + L3(' d. · nākamais ', ' дн. · следующая ', ' d · next ') + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? L3('pēc sniega izsaukuma', 'после вызова на снег', 'after a snow call') : ''} · ${mn(x.no_men - 1)}–${mn(x.lidz_men - 1)} · ${esc(matName(x.materials))}${x.maisi ? ' ' + esc(x.maisi) + L3(' m.', ' м.', ' b.') : ''}</small>
-        ${x.aktivs ? '' : '<span class="u-badge warn" style="margin-top:6px">' + L3('apturēts', 'приостановлено', 'paused') + '</span>'}
-        <span class="reg-acts"><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regEdit(this.dataset.id)">${L3('Labot', 'Изменить', 'Edit')}</button><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regToggle(this.dataset.id)">${x.aktivs ? L3('Apturēt', 'Приостановить', 'Pause') : L3('Ieslēgt', 'Включить', 'Turn on')}</button></span></span></div>`).join('') : '<p class="hint" style="margin:14px 0">' + L3('Vēl nav neviena.', 'Пока ни одной.', 'None yet.') + '</p>')
-      + `</div><div class="u-card pad" id="regForm"><p class="u-cap" style="padding-top:0">${L3('Jauns vai labot', 'Новая или изменить', 'New or edit')}</p><input type="hidden" id="rg_id">
-        <div class="field"><label class="label" for="rg_addr">${L3('Adrese', 'Адрес', 'Address')}</label><input class="input" id="rg_addr" list="rg_addrs" autocomplete="off"><datalist id="rg_addrs">${(state.addresses || []).map(a => '<option value="' + esc(a) + '">').join('')}</datalist></div>
-        <div class="grid-2"><div class="field"><label class="label" for="rg_ik">${L3('Ik dienas', 'Каждые … дней', 'Every … days')} <span class="opt">${L3('· 0 = tikai pēc sniega', '· 0 = только после снега', '· 0 = only after snow')}</span></label><input class="input" id="rg_ik" type="number" min="0" max="90" value="14"></div>
-          <div class="field"><label class="label" for="rg_next">${L3('Nākamais', 'Следующая', 'Next')}</label><input class="input" id="rg_next" type="date"></div></div>
-        <div class="grid-2"><div class="field"><label class="label" for="rg_no">${L3('Sezona no', 'Сезон с', 'Season from')}</label><select class="select" id="rg_no">${mo(11)}</select></div><div class="field"><label class="label" for="rg_li">${L3('līdz', 'по', 'to')}</label><select class="select" id="rg_li">${mo(3)}</select></div></div>
-        <div class="grid-2"><div class="field"><label class="label" for="rg_mat">${L3('Materiāls', 'Материал', 'Material')}</label><select class="select" id="rg_mat">${MATERIALS.map(m => '<option value="' + esc(m) + '">' + esc(matName(m)) + '</option>').join('')}</select></div>
-          <div class="field"><label class="label" for="rg_mai">${L3('Maisi', 'Мешки', 'Bags')}</label><input class="input" id="rg_mai" type="number" min="0" value="4"></div></div>
-        <label class="u-switch" style="border-top:0;margin:0 0 12px"><span class="u-t"><b>${L3('Pieteikt automātiski pēc apstiprināta sniega izsaukuma', 'Создавать заявку автоматически после подтверждённого вызова на снег', 'Create a request automatically after a confirmed snow call')}</b></span><input type="checkbox" id="rg_sn"></label>
-        <button type="button" class="u-btn green" id="rg_save" onclick="regSave()">${L3('Saglabāt', 'Сохранить', 'Save')}</button>`;
+        <span class="u-t"><b>${esc(x.adrese)}</b><small>${x.ik ? 'ik ' + x.ik + ' d. · nākamais ' + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? 'pēc sniega izsaukuma' : ''} · ${mn(x.no_men - 1)}–${mn(x.lidz_men - 1)} · ${esc(x.materials)}${x.maisi ? ' ' + esc(x.maisi) + ' m.' : ''}</small>
+        ${x.aktivs ? '' : '<span class="u-badge warn" style="margin-top:6px">' + 'apturēts' + '</span>'}
+        <span class="reg-acts"><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regEdit(this.dataset.id)">Labot</button><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regToggle(this.dataset.id)">${x.aktivs ? 'Apturēt' : 'Ieslēgt'}</button></span></span></div>`).join('') : '<p class="hint" style="margin:14px 0">' + 'Vēl nav neviena.' + '</p>')
+      + `</div><div class="u-card pad" id="regForm"><p class="u-cap" style="padding-top:0">Jauns vai labot</p><input type="hidden" id="rg_id">
+        <div class="field"><label class="label" for="rg_addr">Adrese</label><input class="input" id="rg_addr" list="rg_addrs" autocomplete="off"><datalist id="rg_addrs">${(state.addresses || []).map(a => '<option value="' + esc(a) + '">').join('')}</datalist></div>
+        <div class="grid-2"><div class="field"><label class="label" for="rg_ik">Ik dienas <span class="opt">· 0 = tikai pēc sniega</span></label><input class="input" id="rg_ik" type="number" min="0" max="90" value="14"></div>
+          <div class="field"><label class="label" for="rg_next">Nākamais</label><input class="input" id="rg_next" type="date"></div></div>
+        <div class="grid-2"><div class="field"><label class="label" for="rg_no">Sezona no</label><select class="select" id="rg_no">${mo(11)}</select></div><div class="field"><label class="label" for="rg_li">līdz</label><select class="select" id="rg_li">${mo(3)}</select></div></div>
+        <div class="grid-2"><div class="field"><label class="label" for="rg_mat">Materiāls</label><select class="select" id="rg_mat">${MATERIALS.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('')}</select></div>
+          <div class="field"><label class="label" for="rg_mai">Maisi</label><input class="input" id="rg_mai" type="number" min="0" value="4"></div></div>
+        <label class="u-switch" style="border-top:0;margin:0 0 12px"><span class="u-t"><b>Pieteikt automātiski pēc apstiprināta sniega izsaukuma</b></span><input type="checkbox" id="rg_sn"></label>
+        <button type="button" class="u-btn green" id="rg_save" onclick="regSave()">Saglabāt</button>`;
   }
   function regEdit(id){
     const x = (state.reg || []).find(r => r.id === id); if (!x) return; const S = (i, v) => { document.getElementById(i).value = v; };
@@ -1825,12 +1721,12 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const g = (i) => document.getElementById(i).value, old = (state.reg || []).find(r => r.id === g('rg_id'));
     const d = { id: g('rg_id'), adrese: g('rg_addr').trim(), ik: +g('rg_ik') || 0, nakamais: g('rg_next'), no_men: +g('rg_no'), lidz_men: +g('rg_li'), materials: g('rg_mat'), maisi: g('rg_mai'), sniegs: document.getElementById('rg_sn').checked, aktivs: old ? old.aktivs : 1 };
     const btn = document.getElementById('rg_save'); btn.disabled = true;
-    google.script.run.withSuccessHandler(r => { if (r && r.status === 'success'){ toast(L3('Saglabāts', 'Сохранено', 'Saved')); regDraw(r); } else { btn.disabled = false; toast(L3('Kļūda: ', 'Ошибка: ', 'Error: ') + ((r && r.message) || ''), 'err'); } })
+    google.script.run.withSuccessHandler(r => { if (r && r.status === 'success'){ toast('Saglabāts'); regDraw(r); } else { btn.disabled = false; toast('Kļūda: ' + ((r && r.message) || ''), 'err'); } })
       .withFailureHandler(e => { btn.disabled = false; toast(T_ERRM(e), 'err'); }).regSave(d);
   }
   function regToggle(id){
     const x = (state.reg || []).find(r => r.id === id); if (!x) return;
-    google.script.run.withSuccessHandler(r => { if (r && r.status === 'success') regDraw(r); else toast(L3('Kļūda: ', 'Ошибка: ', 'Error: ') + ((r && r.message) || ''), 'err'); }).withFailureHandler(e => toast(e.message, 'err')).regSave(Object.assign({}, x, { aktivs: x.aktivs ? 0 : 1 }));
+    google.script.run.withSuccessHandler(r => { if (r && r.status === 'success') regDraw(r); else toast('Kļūda: ' + ((r && r.message) || ''), 'err'); }).withFailureHandler(e => toast(e.message, 'err')).regSave(Object.assign({}, x, { aktivs: x.aktivs ? 0 : 1 }));
   }
 
   // ---------- Dokumenti kurjeram ----------
@@ -1843,10 +1739,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       <button class="card doc-card" onclick="openDoc(${i})">
         <span class="ic">PDF</span>
         <span class="t">
-          <b>${esc(PK(d.title))}</b>
-          <small>${esc(PK(d.sub))}</small>
-          <span class="tags">${d.tags.map(x => `<span>${esc(PK(x))}</span>`).join('')}${d.hours ? `<span>${esc(d.hours.map(h => PK(h[1])).join(' · ').replace('līdz', 'tehnika līdz').replace('до 14', 'техника до 14').replace('until 14', 'vehicles until 14'))}</span>` : ''}</span>
-          ${d.hours && d.showHours ? `<span class="hours">${d.hours.map(h => `<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(PK(h[0]))}: <b>${esc(PK(h[1]))}</b></span>`).join('')}</span>` : ''}
+          <b>${esc(d.title)}</b>
+          <small>${esc(d.sub)}</small>
+          <span class="tags">${d.tags.map(x => `<span>${esc(x)}</span>`).join('')}${d.hours ? `<span>${esc(d.hours.map(h => h[1]).join(' · ').replace('līdz', 'tehnika līdz'))}</span>` : ''}</span>
+          ${d.hours && d.showHours ? `<span class="hours">${d.hours.map(h => `<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(h[0])}: <b>${esc(h[1])}</b></span>`).join('')}</span>` : ''}
         </span>
         <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
       </button>`).join('');
@@ -1859,14 +1755,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 
   function openDoc(i){
     const d = DOCS[i];
-    const hrs = d.hours ? d.hours.map(h => PK(h[0]) + ' ' + PK(h[1])).join(' · ') : d.file;
-    document.getElementById('viewerTitle').innerHTML = esc(PK(d.title)) + `<small>${esc(hrs)}</small>`;
+    const hrs = d.hours ? d.hours.map(h => h[0] + ' ' + h[1]).join(' · ') : d.file;
+    document.getElementById('viewerTitle').innerHTML = esc(d.title) + `<small>${esc(hrs)}</small>`;
     const url = docBlobUrl(i);
     document.getElementById('viewerOpen').href = url;
     const dl = document.getElementById('viewerDl');
     dl.href = url; dl.setAttribute('download', d.file);
     document.getElementById('viewerBody').innerHTML = d.pages.map((src, k) =>
-      `<img src="${esc(src)}" alt="${esc(PK(d.title))} — ${L3((k + 1) + '. lapa', 'стр. ' + (k + 1), 'page ' + (k + 1))}" decoding="async"${k ? ' loading="lazy"' : ''}><div class="pg">${k + 1} / ${d.pages.length}</div>`).join('');
+      `<img src="${esc(src)}" alt="${esc(d.title)} — ${((k + 1) + '. lapa')}" decoding="async"${k ? ' loading="lazy"' : ''}><div class="pg">${k + 1} / ${d.pages.length}</div>`).join('');
     const v = document.getElementById('viewer');
     v.classList.add('open'); v.querySelector('.viewer-body').scrollTop = 0;
     document.body.style.overflow = 'hidden';
@@ -1879,28 +1775,21 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 
   /* SIA kurjers: «Pieņemu» / «Nevaru šajā datumā» (Worker carrierAnswer; vadītājs saņem paziņojumu, ja nevar) */
   function siaMode(){ try { return !!localStorage.getItem('shx_kais_courier') && !!localStorage.getItem('sh_t'); } catch(e){ return false; } }
-  function acceptHtml(t){
-    const dec = t.declined ? /^(.*?) · (\d\d\.\d\d\.\d{4} \d\d:\d\d) · ([\s\S]*)$/.exec(t.declined) : null;
-    const info = (t.accepted ? `<div class="note"><b>${L3('Pieņēma', 'Принял', 'Accepted by')}:</b> ${esc(t.accepted)}</div>` : '') + (t.declined ? `<div class="note"><b>${L3('Nevar šajā datumā', 'Не может в эту дату', 'Cannot on this date')}${dec ? ' · ' + esc(dec[1]) + ' · ' + esc(dec[2]) : ''}:</b> ${esc(dec ? dec[3] : t.declined)}</div>` : '');
-    if (!siaMode()) return info;
-    const id = esc(t.id);
-    return info + `<div class="links">${t.accepted ? '' : `<button type="button" class="btn btn-primary" data-id="${id}" onclick="carrierAnswer(this.dataset.id, true)">${L3('Pieņemu', 'Принимаю', 'I accept')}</button>`}<button type="button" class="btn" data-id="${id}" onclick="carrierAnswer(this.dataset.id, false)">${L3('Nevaru šajā datumā', 'Не могу в эту дату', 'Can’t on this date')}</button></div>`;
-  }
   function carrierAnswer(id, ok){
     let reason = '';
-    if (!ok){ reason = (window.prompt(L3('Kāpēc nevarat šajā datumā? (vadītājs saņems paziņojumu)', 'Почему не можете в эту дату? (руководитель получит уведомление)', 'Why can’t you on this date? (the manager will be notified)'), '') || '').trim(); if (!reason) return; }
+    if (!ok){ reason = (window.prompt('Kāpēc nevarat šajā datumā? (vadītājs saņems paziņojumu)', '') || '').trim(); if (!reason) return; }
     google.script.run
-      .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(ok ? L3('Pieņemts', 'Принято', 'Accepted') : L3('Vadītājam paziņots', 'Руководитель уведомлён', 'Manager notified')); useTasks(res); } else toast(T_ERR(res), 'err'); })
+      .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(ok ? 'Pieņemts' : 'Vadītājam paziņots'); useTasks(res); } else toast(T_ERR(res), 'err'); })
       .withFailureHandler(err => toast(T_ERRM(err), 'err'))
       .carrierAnswer({ id: id, ok: !!ok, reason: reason.slice(0, 200) });
   }
   function submitTaskCompletion(r){
     const sia = document.getElementById('sia_' + r).value;
     const qty = document.getElementById('qty_' + r).value;
-    if (!sia) return toast(L3('Izvēlieties kurjera uzņēmumu', 'Выберите компанию курьера', 'Choose the courier company'), 'err');
-    if (!qty) return toast(L3('Ievadiet piegādāto maisu skaitu', 'Введите количество доставленных мешков', 'Enter the number of bags delivered'), 'err');
+    if (!sia) return toast('Izvēlieties kurjera uzņēmumu', 'err');
+    if (!qty) return toast('Ievadiet piegādāto maisu skaitu', 'err');
     if (processing > 0) return toast(T_BUSYPH(), 'err');
-    if (!isAdmUI() && !(photos['c' + r] || []).length){ const dz = document.getElementById('dz_c' + r); if (dz){ dz.classList.remove('shake'); void dz.offsetWidth; dz.classList.add('shake'); } return toast(L3('Pievienojiet bildi pēc piegādes', 'Добавьте фото после доставки', 'Add a photo after delivery'), 'err'); }
+    if (!isAdmUI() && !(photos['c' + r] || []).length){ const dz = document.getElementById('dz_c' + r); if (dz){ dz.classList.remove('shake'); void dz.offsetWidth; dz.classList.add('shake'); } return toast('Pievienojiet bildi pēc piegādes', 'err'); }
 
     const btn = document.getElementById('compBtn_' + r), t = state.tasks.find(x => x.rowIndex === r) || {};
     setBusy(btn, true, T_SAVING());
@@ -1910,15 +1799,15 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         if (res && res.status === 'success'){
           delete photos['c' + r]; delete photoT['c' + r];
           if (PANE.kind) paneClose();
-          toast(L3('Piegāde atzīmēta', 'Доставка отмечена', 'Delivery marked'));
+          toast('Piegāde atzīmēta');
           loadTasks();
         } else {
-          setBusy(btn, false, L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery'));
+          setBusy(btn, false, 'Apstiprināt piegādi');
           toast(T_ERR(res), 'err');
         }
       })
       .withFailureHandler(err => {
-        setBusy(btn, false, L3('Apstiprināt piegādi', 'Подтвердить доставку', 'Confirm delivery'));
+        setBusy(btn, false, 'Apstiprināt piegādi');
         toast(T_ERRM(err), 'err');
       })
       .completeTask({
@@ -1950,10 +1839,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   const photoT = {};
   const anorm = v => String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
   const urlsOfAll = s => String(s || '').split(/\s+/).filter(Boolean);
-  function isoDay(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function isoDay(d){ return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
   function addDaysD(d, n){ const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function parseDT(s){ const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?/.exec(String(s || '').trim()); return m ? new Date(+m[3], +m[2] - 1, +m[1], +(m[4] || 12), +(m[5] || 0)) : null; }
-  function todayStr(){ const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear(); }
+  function todayStr(){ const d = new Date(); return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear(); }
   function courierName(){ if (isGuest()) return ''; try { return localStorage.getItem('shx_kais_courier') || (meKais().role === 'kurjers' ? meKais().name : '') || ''; } catch(e){ return ''; } }
   function findTask(id){ return state.tasks.find(t => t.id === id); }
 
@@ -1982,8 +1871,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function ask(o){
     return dlgOpen(`<h3>${esc(o.title)}</h3><p>${o.html || ''}</p>
       <div class="dlg-actions">
-        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${esc(o.cancel || L3('Atcelt', 'Отмена', 'Cancel'))}</button>
-        <button type="button" class="btn ${o.danger ? 'btn-danger' : 'btn-primary'}" onclick="dlgClose(true)">${esc(o.ok || L3('Labi', 'OK', 'OK'))}</button>
+        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${esc(o.cancel || 'Atcelt')}</button>
+        <button type="button" class="btn ${o.danger ? 'btn-danger' : 'btn-primary'}" onclick="dlgClose(true)">${esc(o.ok || 'Labi')}</button>
       </div>`);
   }
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('dlg').hidden) dlgClose(false); });
@@ -1996,25 +1885,25 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         <div class="mthumbs" id="th_${key}"></div>
         <label for="file_${key}" class="drop-empty">
           <span class="ic">${o.big ? IC.camLg.replace('width="22" height="22"', 'width="28" height="28"') : IC.camLg}</span>
-          <span><b id="dzt_${key}">${o.title || L3('Pievienot bildes', 'Добавить фото', 'Add photos')}</b><small>${L3(`Līdz ${MAX_PHOTOS} bildēm — uzņemiet vai izvēlieties no galerijas`, `До ${MAX_PHOTOS} фото — сфотографируйте или выберите из галереи`, `Up to ${MAX_PHOTOS} photos — take them or choose from the gallery`)}</small></span>
+          <span><b id="dzt_${key}">${o.title || 'Pievienot bildes'}</b><small>${`Līdz ${MAX_PHOTOS} bildēm — uzņemiet vai izvēlieties no galerijas`}</small></span>
         </label>
       </div>`;
   }
   function renderThumbs(key){
     const dz = document.getElementById('dz_' + key); if (!dz) return;
     const list = photos[key] || [];
-    document.getElementById('th_' + key).innerHTML = list.map((src, i) => `<div class="mthumb"><img src="${src}" alt="${L3('Bilde', 'Фото', 'Photo')} ${i + 1}">
-        <button type="button" class="rm" onclick="rmLocalPhoto('${key}',${i})" aria-label="${L3('Noņemt bildi', 'Убрать фото', 'Remove photo')} ${i + 1}">${IC.x}</button></div>`).join('');
+    document.getElementById('th_' + key).innerHTML = list.map((src, i) => `<div class="mthumb"><img src="${src}" alt="Bilde ${i + 1}">
+        <button type="button" class="rm" onclick="rmLocalPhoto('${key}',${i})" aria-label="Noņemt bildi ${i + 1}">${IC.x}</button></div>`).join('');
     dz.classList.toggle('some', list.length > 0);
     dz.classList.toggle('full', list.length >= MAX_PHOTOS);
-    document.getElementById('dzt_' + key).textContent = list.length ? L3('Pievienot vēl', 'Добавить ещё', 'Add more') + ' (' + list.length + '/' + MAX_PHOTOS + ')' : (dz.dataset.t || L3('Pievienot bildes', 'Добавить фото', 'Add photos'));
+    document.getElementById('dzt_' + key).textContent = list.length ? 'Pievienot vēl' + ' (' + list.length + '/' + MAX_PHOTOS + ')' : (dz.dataset.t || 'Pievienot bildes');
     dz.classList.toggle('big', !list.length && !!dz.dataset.t);
   }
   function onMPhoto(e, key){
     let files = Array.from(e.target.files || []); e.target.value = '';
     if (!files.length) return;
     const room = MAX_PHOTOS - (photos[key] || []).length;
-    if (files.length > room){ toast(L3('Var pievienot ne vairāk kā ' + MAX_PHOTOS + ' bildes', 'Можно добавить не больше ' + MAX_PHOTOS + ' фото', 'You can add up to ' + MAX_PHOTOS + ' photos'), 'err'); files = files.slice(0, room); }
+    if (files.length > room){ toast(('Var pievienot ne vairāk kā ' + MAX_PHOTOS + ' bildes'), 'err'); files = files.slice(0, room); }
     if (!files.length) return;
     const dz = document.getElementById('dz_' + key); dz.classList.add('busy'); processing++;
     const wasEmpty = !(photos[key] || []).length;
@@ -2022,7 +1911,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       (photos[key] || (photos[key] = [])).push(b64);
       (photoT[key] || (photoT[key] = [])).push(f.lastModified && f.lastModified < Date.now() + 60000 && f.lastModified > Date.now() - 30 * 864e5 ? f.lastModified : Date.now());
       renderThumbs(key);
-    }).catch(() => toast(L3('Neizdevās apstrādāt bildi', 'Не удалось обработать фото', 'Could not process the photo'), 'err')), Promise.resolve())
+    }).catch(() => toast('Neizdevās apstrādāt bildi', 'err')), Promise.resolve())
       .finally(() => { const d = document.getElementById('dz_' + key); if (d) d.classList.remove('busy'); processing--;
         if (state.ai && wasEmpty && (photos[key] || []).length) aiPhotoCheck(key); });
   }
@@ -2044,8 +1933,8 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement('canvas'); c.width = w; c.height = h;
         const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
         const fs = Math.max(14, Math.round(Math.min(w, h) * 0.034)), pad = Math.round(fs * 0.6), lh = Math.round(fs * 1.3);
-        const d = new Date(t), p = n => String(n).padStart(2, '0');
-        const l1 = p(d.getDate()) + '.' + p(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+        const d = new Date(t);
+        const l1 = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
         let l2 = String(addr || '').trim();
         g.font = '700 ' + fs + 'px -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
         const maxW = w - pad * 4;
@@ -2075,17 +1964,17 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const u = urlsOfAll(field === 'after' ? t.photoAfter : t.photoBefore).filter(x => /^https?:/.test(x));
     if (!u.length && !add) return '';
     const can = !noEdit && (field === 'after' ? canAfter(t) : canBefore(t));
-    const label = field === 'after' ? L3('Bilde pēc piegādes', 'Фото после доставки', 'Photo after delivery') : L3('Bilde pie pieteikuma', 'Фото к заявке', 'Photo with the request');
-    const many = field === 'after' ? L3('Bildes pēc piegādes', 'Фото после доставки', 'Photos after delivery') : L3('Bildes pie pieteikuma', 'Фото к заявке', 'Photos with the request');
+    const label = field === 'after' ? 'Bilde pēc piegādes' : 'Bilde pie pieteikuma';
+    const many = field === 'after' ? 'Bildes pēc piegādes' : 'Bildes pie pieteikuma';
     return `<div class="pgroup"><div class="pl">${IC.cam} ${u.length > 1 ? many + ' (' + u.length + ')' : label}</div><div class="pthumbs">` + u.map((x, i) => `<span class="ph">
         <a href="${esc(x)}" target="_blank" rel="noopener"><img loading="lazy" alt="${label} ${i + 1}" src="${esc(thumbSrc(x))}"></a>
-        ${can ? `<button type="button" class="rm" data-id="${esc(t.id)}" data-f="${field}" data-u="${esc(x)}" onclick="removePhotoAsk(this.dataset.id, this.dataset.f, this.dataset.u)" aria-label="${L3('Noņemt bildi', 'Убрать фото', 'Remove photo')}">${IC.x}</button>` : ''}</span>`).join('')
-      + (add ? `<button type="button" class="ph add" data-id="${esc(t.id)}" onclick="addPhotosPick(this.dataset.id, '${field}')" aria-label="${field === 'after' ? L3('Pievienot bildi pēc piegādes', 'Добавить фото после доставки', 'Add photo after delivery') : L3('Pievienot bildi', 'Добавить фото', 'Add photo')}">${IC.camLg}</button>` : '') + '</div></div>';
+        ${can ? `<button type="button" class="rm" data-id="${esc(t.id)}" data-f="${field}" data-u="${esc(x)}" onclick="removePhotoAsk(this.dataset.id, this.dataset.f, this.dataset.u)" aria-label="Noņemt bildi">${IC.x}</button>` : ''}</span>`).join('')
+      + (add ? `<button type="button" class="ph add" data-id="${esc(t.id)}" onclick="addPhotosPick(this.dataset.id, '${field}')" aria-label="${field === 'after' ? 'Pievienot bildi pēc piegādes' : 'Pievienot bildi'}">${IC.camLg}</button>` : '') + '</div></div>';
   }
   function removePhotoAsk(id, field, url){
-    ask({ title: L3('Noņemt bildi?', 'Убрать фото?', 'Remove the photo?'), html: L3('Bilde vairs nebūs redzama pieteikumā.', 'Фото больше не будет видно в заявке.', 'The photo will no longer show in the request.'), ok: L3('Noņemt', 'Убрать', 'Remove'), cancel: L3('Paturēt', 'Оставить', 'Keep'), danger: true }).then(yes => {
+    ask({ title: 'Noņemt bildi?', html: 'Bilde vairs nebūs redzama pieteikumā.', ok: 'Noņemt', cancel: 'Paturēt', danger: true }).then(yes => {
       if (!yes) return;
-      google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ toast(L3('Bilde noņemta', 'Фото убрано', 'Photo removed')); useTasks(res); } else toast(T_ERR(res), 'err'); })
+      google.script.run.withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Bilde noņemta'); useTasks(res); } else toast(T_ERR(res), 'err'); })
         .withFailureHandler(err => toast(T_ERRM(err), 'err')).removePhoto({ id, field, url });
     });
   }
@@ -2097,14 +1986,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function uploadPhotos(id, field, all){
     const t = findTask(id); if (!t) return;
     all = all.filter(f => /^image\//.test(f.type));
-    const files = all.slice(0, MAX_PHOTOS); if (!files.length) return toast(L3('Tās nav bildes', 'Это не фото', 'These are not photos'), 'err');
-    if (all.length > MAX_PHOTOS) toast(L3('Vienā reizē līdz ' + MAX_PHOTOS + ' bildēm — pievienoju pirmās ' + MAX_PHOTOS, 'За раз до ' + MAX_PHOTOS + ' фото — добавляю первые ' + MAX_PHOTOS, 'Up to ' + MAX_PHOTOS + ' photos at a time — adding the first ' + MAX_PHOTOS));
-    toast(L3('Augšupielādē ' + files.length + (files.length === 1 ? ' bildi…' : ' bildes…'), 'Загружаю фото: ' + files.length + '…', 'Uploading ' + PLN(files.length, [], [], ['photo', 'photos']) + '…'));
+    const files = all.slice(0, MAX_PHOTOS); if (!files.length) return toast('Tās nav bildes', 'err');
+    if (all.length > MAX_PHOTOS) toast(('Vienā reizē līdz ' + MAX_PHOTOS + ' bildēm — pievienoju pirmās ' + MAX_PHOTOS));
+    toast(('Augšupielādē ' + files.length + (files.length === 1 ? ' bildi…' : ' bildes…')));
     Promise.all(files.map(f => processFile(f).then(src => stampOne(src, f.lastModified || Date.now(), t.address).catch(() => src)).catch(() => '')))
       .then(list => {
-        list = list.filter(Boolean); if (!list.length) return toast(L3('Neizdevās nolasīt bildi', 'Не удалось прочитать фото', 'Could not read the photo'), 'err');
+        list = list.filter(Boolean); if (!list.length) return toast('Neizdevās nolasīt bildi', 'err');
         google.script.run
-          .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(L3('Bildes pievienotas', 'Фото добавлены', 'Photos added')); useTasks(res); } else toast(T_ERR(res), 'err'); })
+          .withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Bildes pievienotas'); useTasks(res); } else toast(T_ERR(res), 'err'); })
           .withFailureHandler(err => toast(T_ERRM(err), 'err'))
           .addPhotos({ id, field, photos: list });
       });
@@ -2123,7 +2012,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const recent = (me.recent || []).filter(a => state.addresses.includes(a));
     const box = document.getElementById('recentAddr');
     state.recent = recent; box.hidden = true;
-    box.innerHTML = recent.length ? `<span class="rl">${L3('Pēdējās', 'Последние', 'Recent')}:</span>` + recent.map(a => `<button type="button" class="rc" data-a="${esc(a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(a)}</button>`).join('') : '';
+    box.innerHTML = recent.length ? `<span class="rl">Pēdējās:</span>` + recent.map(a => `<button type="button" class="rc" data-a="${esc(a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(a)}</button>`).join('') : '';
   }
 
   // ---------- Atrašanās vieta, koordinātas (OpenStreetMap kešs Worker), tuvākās adreses ----------
@@ -2176,14 +2065,14 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const box = document.getElementById('nearAddr'); if (!box) return;
     if (document.getElementById('address').value){ box.hidden = true; return; }
     const st = NEAR.status; let html = '';
-    if (st === 'asking' || (st === 'ok' && NEAR.busy && !nearList().length)) html = `<span class="rl"><span class="spinner sm"></span> ${L3('Meklē tuvākās adreses…', 'Ищу ближайшие адреса…', 'Finding nearby addresses…')}</span>`;
+    if (st === 'asking' || (st === 'ok' && NEAR.busy && !nearList().length)) html = `<span class="rl"><span class="spinner sm"></span> Meklē tuvākās adreses…</span>`;
     else if (st === 'ok'){
       const L = nearList();
-      html = L.length ? `<span class="rl">${IC.pin} ${L3('Tuvumā', 'Рядом', 'Nearby')}:</span>` + L.map(x => `<button type="button" class="nc" data-a="${esc(x.a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(x.a)} <small>${x.d < 0.05 ? '&lt;50 m' : Math.round(x.d * 100) * 10 + ' m'}</small></button>`).join('')
-        : `<span class="rl">${IC.pin} ${L3('Tuvumā nav zināmu adrešu', 'Рядом нет известных адресов', 'No known addresses nearby')}</span> <button type="button" class="nb" onclick="nearInit(true)">${L3('Meklēt vēlreiz', 'Искать снова', 'Search again')}</button>`;
+      html = L.length ? `<span class="rl">${IC.pin} Tuvumā:</span>` + L.map(x => `<button type="button" class="nc" data-a="${esc(x.a)}" onclick="AddrSearch.set(this.dataset.a)">${esc(x.a)} <small>${x.d < 0.05 ? '&lt;50 m' : Math.round(x.d * 100) * 10 + ' m'}</small></button>`).join('')
+        : `<span class="rl">${IC.pin} Tuvumā nav zināmu adrešu</span> <button type="button" class="nb" onclick="nearInit(true)">Meklēt vēlreiz</button>`;
     }
-    else if (st === 'denied') html = `<span class="rl">${IC.pin} ${L3('Atrašanās vietai nav atļaujas', 'Нет доступа к местоположению', 'No location permission')}</span> <button type="button" class="nb" onclick="nearInit(true)">${L3('Mēģināt vēlreiz', 'Попробовать снова', 'Try again')}</button>`;
-    else if (st === 'none') html = `<button type="button" class="nb" onclick="nearInit(true)">${IC.pin} ${L3('Atrast tuvāko adresi', 'Найти ближайший адрес', 'Find the nearest address')}</button>`;
+    else if (st === 'denied') html = `<span class="rl">${IC.pin} Atrašanās vietai nav atļaujas</span> <button type="button" class="nb" onclick="nearInit(true)">Mēģināt vēlreiz</button>`;
+    else if (st === 'none') html = `<button type="button" class="nb" onclick="nearInit(true)">${IC.pin} Atrast tuvāko adresi</button>`;
     box.innerHTML = html; box.hidden = true;
   }
 
@@ -2194,7 +2083,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     renderCarrierList();
   }
   function taskKm(t){ const c = GEO.c[t.address]; return GEO.here && c ? kmD(GEO.here, c) * 1.3 : null; }
-  function kmTxt(t){ if (state.carrierSort === 'new') return ''; const k = taskKm(t); return k == null ? '' : ' · ~' + fmt(k, 1) + ' km'; }
   function carrierSorted(list){
     const pri = t => (t.urgent ? 2 : 0) + (isOverdue(t) ? 1 : 0);
     if (state.carrierSort === 'route') return routeOrder(list);
@@ -2209,13 +2097,13 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (!state.unlocked || !state.loaded || !state.tasks.some(t => !isDone(t) && !isCancelled(t))){ bar.innerHTML = ''; info.innerHTML = ''; showMap(false); return; }
     const mode = state.carrierSort; let msg = '';
     if (mode !== 'new'){
-      const again = L3('Mēģināt vēlreiz', 'Попробовать снова', 'Try again');
-      if (GEO.status === 'asking') msg = `<span class="spinner sm"></span> ${L3('Nosaka atrašanās vietu…', 'Определяю местоположение…', 'Finding your location…')}`;
-      else if (GEO.here) msg = `${IC.pin} ${L3('No tavas atrašanās vietas', 'От вашего местоположения', 'From your location')}${GEO.acc ? ' (±' + GEO.acc + ' m)' : ''}${GEO.busy ? ' · ' + L3('meklē adreses kartē…', 'ищу адреса на карте…', 'finding addresses on the map…') : ''} <button type="button" class="link-btn" onclick="askLocation(true)">${L3('Atjaunot', 'Обновить', 'Refresh')}</button>`;
-      else if (GEO.status === 'denied') msg = `${IC.alertSm} ${L3('Atrašanās vietai nav atļaujas — atļauj to pārlūka iestatījumos', 'Нет доступа к местоположению — разрешите его в настройках браузера', 'No location permission — allow it in the browser settings')} <button type="button" class="link-btn" onclick="askLocation(true)">${again}</button>`;
-      else msg = `${IC.alertSm} ${L3('Atrašanās vietu neizdevās noteikt', 'Не удалось определить местоположение', 'Could not find your location')} <button type="button" class="link-btn" onclick="askLocation(true)">${again}</button>`;
+      const again = 'Mēģināt vēlreiz';
+      if (GEO.status === 'asking') msg = `<span class="spinner sm"></span> Nosaka atrašanās vietu…`;
+      else if (GEO.here) msg = `${IC.pin} No tavas atrašanās vietas${GEO.acc ? ' (±' + GEO.acc + ' m)' : ''}${GEO.busy ? ' · ' + 'meklē adreses kartē…' : ''} <button type="button" class="link-btn" onclick="askLocation(true)">Atjaunot</button>`;
+      else if (GEO.status === 'denied') msg = `${IC.alertSm} Atrašanās vietai nav atļaujas — atļauj to pārlūka iestatījumos <button type="button" class="link-btn" onclick="askLocation(true)">${again}</button>`;
+      else msg = `${IC.alertSm} Atrašanās vietu neizdevās noteikt <button type="button" class="link-btn" onclick="askLocation(true)">${again}</button>`;
     }
-    bar.innerHTML = `<div class="seg sort-seg"><button type="button" class="${mode !== 'map' ? 'on' : ''}" aria-pressed="${mode !== 'map'}" onclick="setCarrierSort(state.carrierSort === 'map' ? 'new' : state.carrierSort)">${L3('Saraksts', 'Список', 'List')}</button><button type="button" class="${mode === 'map' ? 'on' : ''}" aria-pressed="${mode === 'map'}" onclick="setCarrierSort('map')">${L3('Karte', 'Карта', 'Map')}</button></div>`;
+    bar.innerHTML = `<div class="seg sort-seg"><button type="button" class="${mode !== 'map' ? 'on' : ''}" aria-pressed="${mode !== 'map'}" onclick="setCarrierSort(state.carrierSort === 'map' ? 'new' : state.carrierSort)">Saraksts</button><button type="button" class="${mode === 'map' ? 'on' : ''}" aria-pressed="${mode === 'map'}" onclick="setCarrierSort('map')">Karte</button></div>`;
     info.innerHTML = msg ? `<div class="sort-info">${msg}</div>` : '';
     showMap(mode === 'map');
   }
@@ -2234,7 +2122,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='; css.crossOrigin = ''; document.head.appendChild(css);
       const s = document.createElement('script'); s.src = base + 'leaflet.js';
       s.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='; s.crossOrigin = '';
-      s.onload = () => res(); s.onerror = () => { leafletP = null; rej(new Error(L3('nevarēja ielādēt karti', 'не удалось загрузить карту', 'could not load the map'))); };
+      s.onload = () => res(); s.onerror = () => { leafletP = null; rej(new Error('nevarēja ielādēt karti')); };
       document.head.appendChild(s);
     });
     return leafletP;
@@ -2256,56 +2144,44 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         const c = GEO.c[t.address]; if (!c){ missing++; return; }
         const hot = t.urgent || isOverdue(t), k = taskKm(t);
         L.circleMarker(c, { radius: 10, color: hot ? '#dc2626' : '#ffffff', weight: hot ? 4 : 2, fillColor: MAT_C[matKey(matOf(t))], fillOpacity: .95 })
-          .bindPopup(`<div class="mp"><b>${esc(t.address)}</b><small>${esc(matName(matOf(t)))} · ${esc(q(ordered(t)))}${k != null ? ' · ~' + fmt(k, 1) + ' km' : ''}</small>${tagsHtml(t)}
-            <div class="mp-b"><a class="chip-link map" href="${mapsUrl(t.address)}" target="_blank">${IC.pin} ${L3('Navigēt', 'Маршрут', 'Navigate')}</a>
+          .bindPopup(`<div class="mp"><b>${esc(t.address)}</b><small>${esc(matOf(t))} · ${esc(q(ordered(t)))}${k != null ? ' · ~' + fmt(k, 1) + ' km' : ''}</small>${tagsHtml(t)}
+            <div class="mp-b"><a class="chip-link map" href="${mapsUrl(t.address)}" target="_blank">${IC.pin} Navigēt</a>
             <a class="chip-link" href="https://waze.com/ul?q=${encodeURIComponent(t.address)}&navigate=yes" target="_blank">Waze</a>
-            <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="openCard(this.dataset.id)">${IC.check} ${L3('Atzīmēt', 'Отметить', 'Mark')}</button></div></div>`).addTo(LLAYER);
+            <button type="button" class="chip-link" data-id="${esc(t.id)}" onclick="openCard(this.dataset.id)">${IC.check} Atzīmēt</button></div></div>`).addTo(LLAYER);
         pts.push(c);
       });
-      if (GEO.here){ L.circleMarker(GEO.here, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip(L3('Tu esi šeit', 'Вы здесь', 'You are here')).addTo(LLAYER); pts.push(GEO.here); }
+      if (GEO.here){ L.circleMarker(GEO.here, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#2563eb', fillOpacity: 1 }).bindTooltip('Tu esi šeit').addTo(LLAYER); pts.push(GEO.here); }
       if (pts.length) LMAP.fitBounds(pts, { padding: [28, 28], maxZoom: 15 });
-      mapMsg(GEO.busy ? L3('Meklē adreses kartē…', 'Ищу адреса на карте…', 'Finding addresses on the map…') : missing ? L3(missing + ' ' + (missing === 1 ? 'adrese nav atrasta' : 'adreses nav atrastas') + ' kartē — tās ir sarakstā zemāk',
-        'Не найдено на карте: ' + PLN(missing, [], ['адрес', 'адреса', 'адресов'], []) + ' — они в списке ниже', PLN(missing, [], [], ['address', 'addresses']) + ' not found on the map — see the list below') : '');
-    }).catch(e => mapMsg(L3('Karti neizdevās ielādēt', 'Не удалось загрузить карту', 'Could not load the map') + ' (' + esc(e.message) + '). ' + L3('Saraksts zemāk strādā.', 'Список ниже работает.', 'The list below works.')));
+      mapMsg(GEO.busy ? 'Meklē adreses kartē…' : missing ? (missing + ' ' + (missing === 1 ? 'adrese nav atrasta' : 'adreses nav atrastas') + ' kartē — tās ir sarakstā zemāk') : '');
+    }).catch(e => mapMsg('Karti neizdevās ielādēt' + ' (' + esc(e.message) + '). ' + 'Saraksts zemāk strādā.'));
   }
 
   // ---------- Termiņi, birkas, laika josla, vēsture ----------
-  function dWord(n){ return PW(n, ['dienu', 'dienas'], ['день', 'дня', 'дней'], ['day', 'days']); }
+  function dWord(n){ return PW(n, ['dienu', 'dienas']); }
   function dueDateOf(t){ const p = parseDate(t.deadline); if (p) return new Date(p.y, p.m, p.d); const c = parseDate(t.date); return c ? new Date(c.y, c.m, c.d + DUE_DAYS) : null; }
   function dueLeft(t){ const d = dueDateOf(t); if (!d) return null; const today = new Date(); today.setHours(0, 0, 0, 0); return Math.round((d - today) / 864e5); }
-  function dueText(t){ const d = dueDateOf(t); return d ? String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' : ''; }
+  function dueText(t){ const d = dueDateOf(t); return d ? p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' : ''; }
   function isOverdue(t){ if (isDone(t) || isCancelled(t)) return false; const l = dueLeft(t); return l != null && l < 0; }
   function tagsHtml(t){
     if (isDone(t) || isCancelled(t)) return '';
     const out = [], left = dueLeft(t);
-    if (t.urgent) out.push(`<span class="tag urgent">${IC.bolt} ${L3('Steidzami', 'Срочно', 'Urgent')}</span>`);
+    if (t.urgent) out.push(`<span class="tag urgent">${IC.bolt} Steidzami</span>`);
     if (left != null){
-      if (left < 0) out.push(`<span class="tag w3">${IC.alertSm} ${L3('Kavēts', 'Просрочено на', 'Overdue')} ${-left} ${dWord(-left)}</span>`);
-      else if (left === 0) out.push(`<span class="tag w2">${IC.clockSm} ${L3('Termiņš šodien', 'Срок сегодня', 'Due today')}</span>`);
-      else if (left === 1) out.push(`<span class="tag w2">${IC.clockSm} ${L3('Termiņš rīt', 'Срок завтра', 'Due tomorrow')}</span>`);
-      else out.push(`<span class="tag">${IC.clockSm} ${L3('Līdz', 'До', 'By')} ${dueText(t)}</span>`);
+      if (left < 0) out.push(`<span class="tag w3">${IC.alertSm} Kavēts ${-left} ${dWord(-left)}</span>`);
+      else if (left === 0) out.push(`<span class="tag w2">${IC.clockSm} Termiņš šodien</span>`);
+      else if (left === 1) out.push(`<span class="tag w2">${IC.clockSm} Termiņš rīt</span>`);
+      else out.push(`<span class="tag">${IC.clockSm} Līdz ${dueText(t)}</span>`);
     }
-    if (t.problem) out.push(`<span class="tag w2">${IC.alertSm} ${L3('Problēma', 'Проблема', 'Problem')}</span>`);
-    if (t.accepted) out.push(`<span class="tag">${L3('Pieņemts', 'Принято', 'Accepted')} · ${esc(String(t.accepted).split(' · ')[0])}</span>`);
+    if (t.problem) out.push(`<span class="tag w2">${IC.alertSm} Problēma</span>`);
+    if (t.accepted) out.push(`<span class="tag">Pieņemts · ${esc(String(t.accepted).split(' · ')[0])}</span>`);
     return out.length ? `<div class="tags">${out.join('')}</div>` : '';
-  }
-  function historyHtml(t){
-    let lines = String(t.history || '').split('\n').filter(Boolean);
-    // Servera vēstures rindas paliek, kā ir (latviski); šeit pieliktās — lietotāja valodā
-    if (!lines.length || !/Izveidots/.test(lines[0])) lines.unshift(t.date + ' · ' + L3('Izveidots', 'Создано', 'Created') + (t.requester ? ' (' + t.requester + ')' : ''));
-    const has = re => lines.some(l => re.test(l));
-    if (t.problem && !has(/Nevar piegādāt|Problēma/)) lines.push(String(t.problem).replace(/^([\d.: ]+) · /, '$1 · ' + L3('Problēma', 'Проблема', 'Problem') + ': '));
-    if (isDone(t) && !has(/Piegādāts/)) lines.push((t.deliveredAt || '') + ' · ' + L3('Piegādāts', 'Доставлено', 'Delivered') + (t.m3Hauled ? ' · ' + bags(delivered(t)) : '') + (t.sia ? ' · ' + t.sia : ''));
-    if (isCancelled(t) && t.cancelled && !has(/Atcelts/)) lines.push(String(t.cancelled).replace(/^([\d.: ]+) · /, '$1 · ' + L3('Atcelts', 'Отменено', 'Cancelled') + ': '));
-    const items = lines.map(l => { const m = /^([\d.: ]*?) · ([\s\S]*)$/.exec(l); return m ? `<li>${esc(m[2])}<small>${esc(m[1].trim() || L3('laiks nav zināms', 'время неизвестно', 'time unknown'))}</small></li>` : `<li>${esc(l)}</li>`; }).join('');
-    return `<details class="hist"><summary>${IC.clockSm} ${L3('Vēsture', 'История', 'History')} (${lines.length})</summary><ol>${items}</ol></details>`;
   }
   function overdueCard(list){
     list = list.slice().sort((a, b) => dueLeft(a) - dueLeft(b));
-    const rows = list.slice(0, 10).map(t => `<div class="od-row"><div class="od-a"><b>${esc(t.address)}</b><small>${esc(t.requester)} · ${esc(matName(matOf(t)))} · ${L3('pieteikts', 'заявлено', 'requested')} ${esc(String(t.date).slice(0, 10))}</small></div>
+    const rows = list.slice(0, 10).map(t => `<div class="od-row"><div class="od-a"><b>${esc(t.address)}</b><small>${esc(t.requester)} · ${esc(matOf(t))} · pieteikts ${esc(String(t.date).slice(0, 10))}</small></div>
       <span class="tag w3">${IC.alertSm} ${-dueLeft(t)} ${dWord(-dueLeft(t))}</span></div>`).join('');
-    return `<div class="card section-card od-card"><div class="od-h">${IC.alertSm} ${L3('Nokavētie', 'Просроченные', 'Overdue')} <span class="od-n">${list.length}</span> <small>${L3('· nav piegādāti līdz termiņam', '· не доставлены в срок', '· not delivered by the deadline')}</small></div>${rows}
-      ${list.length > 10 ? `<p class="hint" style="margin:8px 0 0">${L3('un vēl', 'и ещё', 'and')} ${list.length - 10}${L3('…', '…', ' more…')}</p>` : ''}</div>`;
+    return `<div class="card section-card od-card"><div class="od-h">${IC.alertSm} Nokavētie <span class="od-n">${list.length}</span> <small>· nav piegādāti līdz termiņam</small></div>${rows}
+      ${list.length > 10 ? `<p class="hint" style="margin:8px 0 0">un vēl ${list.length - 10}…</p>` : ''}</div>`;
   }
 
   // ---------- Labot / dzēst ----------
@@ -2314,24 +2190,24 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const t = findTask(id); if (!t) return;
     editId = id;
     const adm = isAdmUI(), done = isDone(t);
-    const opts = (list, cur, nm) => (cur && !list.includes(cur) ? [cur].concat(list) : list).map(v => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(nm ? nm(v) : v)}</option>`).join('');
+    const opts = (list, cur) => (cur && !list.includes(cur) ? [cur].concat(list) : list).map(v => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(v)}</option>`).join('');
     const dl = dueDateOf(t), d0 = new Date();
-    dlgOpen(`<h3>${L3('Labot pieteikumu', 'Изменить заявку', 'Edit request')}</h3><p>${esc(t.id)} · ${esc(t.date)}</p>
-      <div class="field"><label class="label" for="ed_addr">${L3('Adrese', 'Адрес', 'Address')}</label><select class="select" id="ed_addr">${opts(state.addresses, t.address)}</select></div>
-      ${adm ? `<div class="field"><label class="label" for="ed_req">${L3('Pasūtītājs', 'Заказчик', 'Ordered by')}</label><select class="select" id="ed_req">${opts(state.people, t.requester)}</select></div>` : ''}
+    dlgOpen(`<h3>Labot pieteikumu</h3><p>${esc(t.id)} · ${esc(t.date)}</p>
+      <div class="field"><label class="label" for="ed_addr">Adrese</label><select class="select" id="ed_addr">${opts(state.addresses, t.address)}</select></div>
+      ${adm ? `<div class="field"><label class="label" for="ed_req">Pasūtītājs</label><select class="select" id="ed_req">${opts(state.people, t.requester)}</select></div>` : ''}
       <div class="dlg-row">
-        <div class="field"><label class="label" for="ed_mat">${L3('Materiāls', 'Материал', 'Material')}</label><select class="select" id="ed_mat">${opts(MATERIALS, t.material, matName)}</select></div>
-        <div class="field"><label class="label" for="ed_bags">${L3('Pasūtīti maisi', 'Заказано мешков', 'Bags ordered')}</label><input class="input" id="ed_bags" type="number" min="1" step="1" inputmode="numeric" value="${esc(String(t.bagsEst || ''))}"></div>
+        <div class="field"><label class="label" for="ed_mat">Materiāls</label><select class="select" id="ed_mat">${opts(MATERIALS, t.material)}</select></div>
+        <div class="field"><label class="label" for="ed_bags">Pasūtīti maisi</label><input class="input" id="ed_bags" type="number" min="1" step="1" inputmode="numeric" value="${esc(String(t.bagsEst || ''))}"></div>
       </div>
-      ${done ? '' : `<div class="field"><label class="switch-row" for="ed_urgent"><span class="st"><b>${L3('Steidzami', 'Срочно', 'Urgent')}</b></span><input type="checkbox" id="ed_urgent" ${t.urgent ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label></div>
-      <div class="field"><label class="label" for="ed_due">${L3('Piegādāt līdz', 'Доставить до', 'Deliver by')}</label><input class="input" id="ed_due" type="date" min="${isoDay(d0)}" max="${isoDay(addDaysD(d0, 14))}" value="${dl ? isoDay(dl) : ''}" data-v="${dl ? isoDay(dl) : ''}"></div>`}
-      <div class="field"><label class="label" for="ed_comment">${L3('Komentārs', 'Комментарий', 'Comment')}</label><textarea class="textarea" id="ed_comment"></textarea></div>
-      ${done ? `<div class="field"><label class="label" for="ed_qty">${L3('Piegādāti maisi', 'Доставлено мешков', 'Bags delivered')}</label><input class="input" id="ed_qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(String(t.m3Hauled || ''))}"></div>
-      <div class="field"><label class="label" for="ed_ckom">${L3('Kurjera komentārs', 'Комментарий курьера', 'Courier comment')}</label><textarea class="textarea" id="ed_ckom"></textarea></div>
-      <p class="hint" style="margin:0 0 8px;color:var(--ink-3);font-size:12.5px">${L3('Pieteikums jau piegādāts — labot var administrators.', 'Заявка уже доставлена — изменить может администратор.', 'The request is already delivered — an administrator can edit it.')}</p>` : ''}
+      ${done ? '' : `<div class="field"><label class="switch-row" for="ed_urgent"><span class="st"><b>Steidzami</b></span><input type="checkbox" id="ed_urgent" ${t.urgent ? 'checked' : ''}><span class="sw" aria-hidden="true"></span></label></div>
+      <div class="field"><label class="label" for="ed_due">Piegādāt līdz</label><input class="input" id="ed_due" type="date" min="${isoDay(d0)}" max="${isoDay(addDaysD(d0, 14))}" value="${dl ? isoDay(dl) : ''}" data-v="${dl ? isoDay(dl) : ''}"></div>`}
+      <div class="field"><label class="label" for="ed_comment">Komentārs</label><textarea class="textarea" id="ed_comment"></textarea></div>
+      ${done ? `<div class="field"><label class="label" for="ed_qty">Piegādāti maisi</label><input class="input" id="ed_qty" type="number" min="0" step="1" inputmode="numeric" value="${esc(String(t.m3Hauled || ''))}"></div>
+      <div class="field"><label class="label" for="ed_ckom">Kurjera komentārs</label><textarea class="textarea" id="ed_ckom"></textarea></div>
+      <p class="hint" style="margin:0 0 8px;color:var(--ink-3);font-size:12.5px">Pieteikums jau piegādāts — labot var administrators.</p>` : ''}
       <div class="dlg-actions">
-        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${L3('Aizvērt', 'Закрыть', 'Close')}</button>
-        <button type="button" class="btn btn-primary" id="ed_save" onclick="saveEdit()">${L3('Saglabāt', 'Сохранить', 'Save')}</button>
+        <button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Aizvērt</button>
+        <button type="button" class="btn btn-primary" id="ed_save" onclick="saveEdit()">Saglabāt</button>
       </div>`);
     document.getElementById('ed_comment').value = t.comment || '';
     if (done) document.getElementById('ed_ckom').value = t.carrierComment || '';
@@ -2342,22 +2218,22 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (document.getElementById('ed_req')) data.requester = v('ed_req');
     if (document.getElementById('ed_urgent')){ data.urgent = document.getElementById('ed_urgent').checked; const due = document.getElementById('ed_due'); if (due.value && due.value !== due.dataset.v) data.deadline = due.value; }
     if (document.getElementById('ed_qty')){ data.m3Hauled = v('ed_qty'); data.carrierComment = v('ed_ckom'); }
-    if (!data.address) return toast(L3('Izvēlieties adresi', 'Выберите адрес', 'Choose an address'), 'err');
-    if (!(num(data.bagsEst) > 0)) return toast(L3('Norādiet maisu skaitu', 'Укажите количество мешков', 'Enter the number of bags'), 'err');
+    if (!data.address) return toast('Izvēlieties adresi', 'err');
+    if (!(num(data.bagsEst) > 0)) return toast('Norādiet maisu skaitu', 'err');
     const btn = document.getElementById('ed_save'); setBusy(btn, true, T_SAVING());
-    const SV = () => L3('Saglabāt', 'Сохранить', 'Save');
+    const SV = () => 'Saglabāt';
     google.script.run
-      .withSuccessHandler(res => { if (res && res.status === 'success'){ dlgClose(true); toast(L3('Pieteikums izlabots', 'Заявка изменена', 'Request updated')); useTasks(res); } else { setBusy(btn, false, SV()); toast(T_ERR(res), 'err'); } })
+      .withSuccessHandler(res => { if (res && res.status === 'success'){ dlgClose(true); toast('Pieteikums izlabots'); useTasks(res); } else { setBusy(btn, false, SV()); toast(T_ERR(res), 'err'); } })
       .withFailureHandler(err => { setBusy(btn, false, SV()); toast(T_ERRM(err), 'err'); })
       .updateTask(data);
   }
   function deleteTaskAsk(id){
     const t = findTask(id); if (!t) return;
-    ask({ title: L3('Dzēst pieteikumu?', 'Удалить заявку?', 'Delete the request?'), html: `<b>${esc(t.address)}</b><br>${esc(t.date)} · ${esc(matName(matOf(t)))} · ${esc(q(ordered(t)))}${isDone(t) ? ' · ' + L3('piegādāts', 'доставлено', 'delivered') : ''}<br><br>${L3('Pieteikums pazudīs no sarakstiem, statistikas un atskaitēm.', 'Заявка исчезнет из списков, статистики и отчётов.', 'The request will disappear from lists, statistics and reports.')}`,
-      ok: L3('Dzēst', 'Удалить', 'Delete'), cancel: L3('Paturēt', 'Оставить', 'Keep'), danger: true }).then(yes => {
+    ask({ title: 'Dzēst pieteikumu?', html: `<b>${esc(t.address)}</b><br>${esc(t.date)} · ${esc(matOf(t))} · ${esc(q(ordered(t)))}${isDone(t) ? ' · ' + 'piegādāts' : ''}<br><br>Pieteikums pazudīs no sarakstiem, statistikas un atskaitēm.`,
+      ok: 'Dzēst', cancel: 'Paturēt', danger: true }).then(yes => {
       if (!yes) return;
       google.script.run
-        .withSuccessHandler(res => { if (res && res.status === 'success'){ toast(L3('Pieteikums dzēsts', 'Заявка удалена', 'Request deleted')); useTasks(res); } else toast(T_ERR(res), 'err'); })
+        .withSuccessHandler(res => { if (res && res.status === 'success'){ toast('Pieteikums dzēsts'); useTasks(res); } else toast(T_ERR(res), 'err'); })
         .withFailureHandler(err => toast(T_ERRM(err), 'err'))
         .deleteTask(id);
     });
@@ -2366,29 +2242,29 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   // ---------- Dalīties, saite uz pieteikumu, dienas kopsavilkums ----------
   function taskLink(id){ return 'https://vaitkevix.cloud/sh/#kais/id=' + encodeURIComponent(id); }
   function taskSummary(t){
-    const st = isDone(t) ? ' · ' + L3('piegādāts', 'доставлено', 'delivered') + (t.m3Hauled ? ' (' + bags(delivered(t)) + ')' : '') : isCancelled(t) ? ' · ' + L3('atcelts', 'отменено', 'cancelled') : ' · ' + L3('līdz', 'до', 'by') + ' ' + dueText(t);
-    return t.address + ' · ' + matName(matOf(t)) + ' · ' + q(ordered(t)) + st + (t.urgent && !isDone(t) && !isCancelled(t) ? ' · ' + L3('STEIDZAMI', 'СРОЧНО', 'URGENT') : '');
+    const st = isDone(t) ? ' · ' + 'piegādāts' + (t.m3Hauled ? ' (' + bags(delivered(t)) + ')' : '') : isCancelled(t) ? ' · ' + 'atcelts' : ' · ' + 'līdz' + ' ' + dueText(t);
+    return t.address + ' · ' + matOf(t) + ' · ' + q(ordered(t)) + st + (t.urgent && !isDone(t) && !isCancelled(t) ? ' · ' + 'STEIDZAMI' : '');
   }
-  function shareTask(id){ const t = findTask(id); if (t) shareText(L3('Dalīties ar pieteikumu', 'Поделиться заявкой', 'Share the request'), taskSummary(t) + '\n' + taskLink(t.id)); }
+  function shareTask(id){ const t = findTask(id); if (t) shareText('Dalīties ar pieteikumu', taskSummary(t) + '\n' + taskLink(t.id)); }
   function shareText(title, text){
     window.__shareText = text;
     dlgOpen(`<h3>${esc(title)}</h3>
       <textarea class="textarea share-text" id="shareTxt" readonly onclick="this.setSelectionRange(0, this.value.length)">${esc(text)}</textarea>
       <div class="share-opts">
         <a class="u-btn green" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
-        ${navigator.share ? `<button type="button" class="u-btn line" onclick="shareNative()">${L3('Dalīties citur…', 'Поделиться иначе…', 'Share elsewhere…')}</button>` : ''}
-        <button type="button" class="u-btn line" onclick="copyShare()">${L3('Kopēt tekstu', 'Копировать текст', 'Copy text')}</button>
+        ${navigator.share ? `<button type="button" class="u-btn line" onclick="shareNative()">Dalīties citur…</button>` : ''}
+        <button type="button" class="u-btn line" onclick="copyShare()">Kopēt tekstu</button>
       </div>
-      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${L3('Aizvērt', 'Закрыть', 'Close')}</button></div>`);
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Aizvērt</button></div>`);
   }
   function shareNative(){
-    const fail = () => toast(L3('Šeit dalīties neizdevās — izmantojiet WhatsApp vai Kopēt tekstu', 'Здесь поделиться не удалось — используйте WhatsApp или «Копировать текст»', 'Sharing failed here — use WhatsApp or Copy text'), 'err');
+    const fail = () => toast('Šeit dalīties neizdevās — izmantojiet WhatsApp vai Kopēt tekstu', 'err');
     try { const p = navigator.share({ text: window.__shareText || '' }); if (p && p.catch) p.catch(err => { if (!err || err.name !== 'AbortError') fail(); }); } catch(e){ fail(); }
   }
   function copyShare(){
     const ta = document.getElementById('shareTxt'), text = window.__shareText || ''; let ok = false;
     if (ta){ ta.removeAttribute('readonly'); ta.focus(); ta.setSelectionRange(0, ta.value.length); try { ok = document.execCommand('copy'); } catch(e){} ta.setAttribute('readonly', ''); }
-    const OK = () => toast(L3('Teksts nokopēts', 'Текст скопирован', 'Text copied')), HOLD = () => toast(L3('Turiet pirkstu uz teksta un izvēlieties Kopēt', 'Удерживайте палец на тексте и выберите «Копировать»', 'Press and hold the text and choose Copy'), 'err');
+    const OK = () => toast('Teksts nokopēts'), HOLD = () => toast('Turiet pirkstu uz teksta un izvēlieties Kopēt', 'err');
     if (ok) return OK();
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(OK, HOLD);
     else HOLD();
@@ -2405,7 +2281,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const id = window.__deepId; if (!id || !state.loaded) return;
     window.__deepId = '';
     const t = findTask(id);
-    if (!t) return toast(L3('Pieteikums ' + id + ' netika atrasts', 'Заявка ' + id + ' не найдена', 'Request ' + id + ' not found'), 'err');
+    if (!t) return toast(('Pieteikums ' + id + ' netika atrasts'), 'err');
     state.filter = isCancelled(t) ? 'cancelled' : isDone(t) ? 'done' : 'pending';
     document.querySelectorAll('#filterSeg button').forEach(b => b.classList.toggle('on', b.dataset.f === state.filter));
     if (!isGuest() && state.tab !== 'carrier') switchTab('task-list');
@@ -2417,66 +2293,29 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     return { today, done: state.tasks.filter(t => isDone(t) && String(t.deliveredAt || '').indexOf(today) === 0),
       probs: state.tasks.filter(t => !isDone(t) && !isCancelled(t) && String(t.problem || '').indexOf(today) === 0) };
   }
-  function dayCardHtml(){
-    const { done, probs } = todayLists();
-    if (!done.length && !probs.length) return '';
-    const n = done.reduce((s, t) => s + delivered(t), 0);
-    return `<div class="day-card"><h4>${IC.check} ${L3('Šodien piegādāts', 'Сегодня доставлено', 'Delivered today')}</h4>
-      <div class="day-nums"><div><b>${done.length}</b><small>${L3('adreses', 'адреса', 'addresses')}</small></div><div><b>${fmt(n)}</b><small>${L3('maisi', 'мешки', 'bags')} · ${kg(n)}</small></div><div><b>${probs.length}</b><small>${L3('problēmas', 'проблемы', 'problems')}</small></div></div>
-      <details><summary style="cursor:pointer;font-weight:800;font-size:13px">${L3('Saraksts', 'Список', 'List')} (${done.length + probs.length})</summary><ul>
-        ${done.map(t => `<li>${esc(t.address)} · ${esc(matName(matOf(t)))} · ${esc(bags(delivered(t)))}</li>`).join('')}
-        ${probs.map(t => `<li>${L3('Nevarēja', 'Не смогли', 'Could not')}: ${esc(t.address)} · ${esc(String(t.problem).replace(/^[\d.: ]+ · [^·]* · /, ''))}</li>`).join('')}</ul></details>
-      <button type="button" class="btn btn-primary btn-block" style="margin-top:10px;min-height:48px" onclick="shareDay()">${IC.share} ${L3('Nosūtīt kopsavilkumu', 'Отправить сводку', 'Send summary')}</button></div>`;
-  }
   function shareDay(){
     const { today, done, probs } = todayLists(), n = done.reduce((s, t) => s + delivered(t), 0);
-    const lines = [L3('Kaisāmmateriāls', 'Посыпочный материал', 'Gritting material') + ' ' + today + ': ' + L3(done.length + ' adreses', PLN(done.length, [], ['адрес', 'адреса', 'адресов'], []), PLN(done.length, [], [], ['address', 'addresses'])) + ', ' + bags(n) + ' (' + kg(n) + ')'
-      + (probs.length ? ', ' + L3(probs.length + ' nevarēja piegādāt', 'не смогли доставить: ' + probs.length, probs.length + ' could not be delivered') : '')];
-    done.forEach(t => lines.push('+ ' + t.address + ' — ' + matName(matOf(t)) + ', ' + bags(delivered(t))));
+    const lines = ['Kaisāmmateriāls' + ' ' + today + ': ' + (done.length + ' adreses') + ', ' + bags(n) + ' (' + kg(n) + ')'
+      + (probs.length ? ', ' + (probs.length + ' nevarēja piegādāt') : '')];
+    done.forEach(t => lines.push('+ ' + t.address + ' — ' + matOf(t) + ', ' + bags(delivered(t))));
     probs.forEach(t => lines.push('– ' + t.address + ' — ' + String(t.problem).replace(/^[\d.: ]+ · [^·]* · /, '')));
-    shareText(L3('Dienas kopsavilkums', 'Сводка за день', 'Day summary'), lines.join('\n'));
+    shareText('Dienas kopsavilkums', lines.join('\n'));
   }
 
   // ---------- Atskaite PDF (Worker HTML → pārlūka druka «Saglabāt kā PDF») ----------
   function exportPdf(){
-    if (!state.loaded) return toast(L3('Dati vēl lādējas, uzgaidiet', 'Данные ещё загружаются, подождите', 'Data is still loading, please wait'), 'err');
+    if (!state.loaded) return toast('Dati vēl lādējas, uzgaidiet', 'err');
     const Y = state.statYear || new Date().getFullYear(), M = state.statMonth;
     const btn = document.getElementById('pdfBtn'), lbl = document.getElementById('pdfLabel');
-    btn.disabled = true; lbl.textContent = L3('Gatavo PDF…', 'Готовлю PDF…', 'Preparing PDF…');
-    const done = () => { btn.disabled = false; lbl.textContent = L3('Atskaite PDF', 'Отчёт PDF', 'PDF report'); };
+    btn.disabled = true; lbl.textContent = 'Gatavo PDF…';
+    const done = () => { btn.disabled = false; lbl.textContent = 'Atskaite PDF'; };
     google.script.run
       .withSuccessHandler(res => { done();
         if (!res || res.status !== 'success') return toast(T_ERR(res), 'err');
-        printHtml(pdfLang(res.html));
-        toast(res.count ? L3('Atskaite atvērta — drukā izvēlieties «Saglabāt kā PDF»', 'Отчёт открыт — при печати выберите «Сохранить как PDF»', 'Report opened — in the print dialog choose "Save as PDF"') : L3('Šajā periodā nav piegādātu pieteikumu', 'За этот период доставленных заявок нет', 'No delivered requests in this period')); })
+        printHtml(res.html);
+        toast(res.count ? 'Atskaite atvērta — drukā izvēlieties «Saglabāt kā PDF»' : 'Šajā periodā nav piegādātu pieteikumu'); })
       .withFailureHandler(err => { done(); toast(T_ERRM(err), 'err'); })
       .reportPdf(Y, M === 'all' ? -1 : +M);
-  }
-  /** Worker atskaite ir latviski — RU/EN pārtulko tikai atskaites virsrakstus (adreses, vārdi paliek) */
-  function pdfLang(html){
-    const l = LG(); if (l === 'lv' || !html) return html;
-    const r = l === 'ru' ? 0 : 1, T = (lv, ru, en) => [lv, r ? en : ru];
-    const P = [
-      T('Kaisāmmateriāla atskaite · sāls, smiltis, mix', 'Отчёт: посыпочный материал · соль, песок, смесь', 'Gritting material report · salt, sand, mix'),
-      T('Kaisāmmateriāla atskaite', 'Отчёт: посыпочный материал', 'Gritting material report'),
-      T('>Kaisāmmateriāls · ', '>Посыпочный материал · ', '>Gritting material · '),
-      T('Piegādātie pieteikumi, pēc pieteikuma datuma · 1 maiss = ', 'Доставленные заявки, по дате заявки · 1 мешок = ', 'Delivered requests, by request date · 1 bag = '),
-      T('Šajā periodā nav piegādātu pieteikumu', 'За этот период доставленных заявок нет', 'No delivered requests in this period'),
-      T('Piegādātie pieteikumi ar bildēm', 'Доставленные заявки с фото', 'Delivered requests with photos'),
-      T(' · sagatavots ', ' · подготовлено ', ' · prepared '),
-      T('>Pavisam kopā<', '>Всего<', '>Grand total<'), T('>Kopā<', '>Итого<', '>Total<'),
-      T('>Pa materiāliem<', '>По материалам<', '>By material<'), T('>Pa mēnešiem<', '>По месяцам<', '>By month<'), T('>Pa adresēm ', '>По адресам ', '>By address '),
-      T('>Piegādāts<', '>Доставлено<', '>Delivered<'), T('>Svars<', '>Вес<', '>Weight<'), T('>Piegādes<', '>Доставки<', '>Deliveries<'), T('>Adreses<', '>Адреса<', '>Addresses<'),
-      T('>Vidēji piegādā<', '>Средняя доставка<', '>Avg delivery<'), T('>Adrese<', '>Адрес<', '>Address<'), T('>Reizes<', '>Раз<', '>Times<'), T('>Pieteikts<', '>Заявлено<', '>Requested<'),
-      T('>Materiāls<', '>Материал<', '>Material<'), T('>Maisi<', '>Мешки<', '>Bags<'), T('>Kurjers<', '>Курьер<', '>Courier<'), T('>Bildes<', '>Фото<', '>Photos<'), T('>nav<', '>нет<', '>none<'),
-      T('>Sāls/smilts mix<', '>' + MAT_T['Sāls/smilts mix'][0] + '<', '>Salt/sand mix<'), T('>Sāls<', '>Соль<', '>Salt<'), T('>Smiltis<', '>Песок<', '>Sand<'), T('>Cits<', '>Другое<', '>Other<'),
-      T(' maisi · ', ' мешк. · ', ' bags · '), T(' maisi<', ' мешк.<', ' bags<'), T('>maisi · ', '>мешк. · ', '>bags · '), T(' adreses · ', ' адр. · ', ' addresses · '), T(' adrese · ', ' адрес · ', ' address · '), T(' pieteikumi<', ' заявок<', ' requests<')
-    ];
-    let s = html;
-    P.forEach(([a, b]) => { s = s.split(a).join(b); });
-    s = s.replace(/(\d)\. gads/g, r ? '$1' : '$1 год').replace(/(\d) d\.</g, r ? '$1 d<' : '$1 дн.<').replace(/<html>/, '<html lang="' + l + '">');
-    MONTHS.forEach((m, i) => { s = s.replace(new RegExp('([>\\s])' + cap(m) + '(?=[\\s<])', 'g'), '$1' + (r ? M_EN[i] : cap(M_RU[i]))); });
-    return s;
   }
   function printHtml(html){
     const old = document.getElementById('printFrame'); if (old) old.remove();
@@ -2493,79 +2332,79 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (M === 'all'){
       const lim = Y === cy ? cm * 100 + cd : 1231;
       cur = r => r.d.y === Y && r.d.m * 100 + r.d.d <= lim; prev = r => r.d.y === Y - 1 && r.d.m * 100 + r.d.d <= lim;
-      label = String(Y); prevLabel = (Y - 1) + (Y === cy ? L3(' (tajā pašā periodā)', ' (за тот же период)', ' (same period)') : '');
+      label = String(Y); prevLabel = (Y - 1) + (Y === cy ? ' (tajā pašā periodā)' : '');
     } else {
       const m = +M, py = m ? Y : Y - 1, pm = m ? m - 1 : 11, lim = Y === cy && m === cm ? cd : 31;
       cur = r => r.d.y === Y && r.d.m === m && r.d.d <= lim; prev = r => r.d.y === py && r.d.m === pm && r.d.d <= lim;
-      label = cap(mFull(m)); prevLabel = cap(mFull(pm)) + (py !== Y ? ' ' + py : '') + (lim < 31 ? L3(' (līdz ' + lim + '.)', ' (до ' + lim + '-го)', ' (to day ' + lim + ')') : '');
+      label = cap(mFull(m)); prevLabel = cap(mFull(pm)) + (py !== Y ? ' ' + py : '') + (lim < 31 ? (' (līdz ' + lim + '.)') : '');
     }
     const agg = f => { const o = emptyAgg(); rows.filter(f).forEach(r => addTo(o, r.t)); return o; };
     const A = agg(cur), B = agg(prev);
     if (!B.n) return '';
     const dl = (a, b) => { if (!b) return '<span class="d">—</span>'; const p = Math.round((a - b) / b * 100); return `<span class="d ${p > 0 ? 'up' : p < 0 ? 'down' : ''}">${p > 0 ? '+' : ''}${p}%</span>`; };
-    const was = L3('bija', 'было', 'was');
-    return `<div class="card section-card"><h4>${IC.trend} ${L3('Salīdzinājums', 'Сравнение', 'Comparison')}</h4>
-      <p class="hint">${esc(label)} ${L3('pret', 'против', 'vs')} ${esc(prevLabel)}</p>
+    const was = 'bija';
+    return `<div class="card section-card"><h4>${IC.trend} Salīdzinājums</h4>
+      <p class="hint">${esc(label)} pret ${esc(prevLabel)}</p>
       <div class="cmp-grid">
-        <div><b>${A.n}</b><small>${L3('pieteikumi', 'заявки', 'requests')} · ${was} ${B.n}</small>${dl(A.n, B.n)}</div>
-        <div><b>${A.done}</b><small>${L3('piegādes', 'доставки', 'deliveries')} · ${was} ${B.done}</small>${dl(A.done, B.done)}</div>
-        <div><b>${fmt(A.qty)}</b><small>${L3('maisi', 'мешки', 'bags')} · ${was} ${fmt(B.qty)}</small>${dl(A.qty, B.qty)}</div>
+        <div><b>${A.n}</b><small>pieteikumi · ${was} ${B.n}</small>${dl(A.n, B.n)}</div>
+        <div><b>${A.done}</b><small>piegādes · ${was} ${B.done}</small>${dl(A.done, B.done)}</div>
+        <div><b>${fmt(A.qty)}</b><small>maisi · ${was} ${fmt(B.qty)}</small>${dl(A.qty, B.qty)}</div>
       </div></div>`;
   }
   function speedCard(inPeriod){
     const L = inPeriod.map(r => r.t).filter(t => isDone(t) && t.deliveredAt).map(t => { const a = parseDT(t.date), b = parseDT(t.deliveredAt); return a && b && b >= a ? { h: (b - a) / 36e5, t } : null; }).filter(Boolean);
     if (!L.length) return '';
-    const hrs = L.map(x => x.h).sort((a, b) => a - b), fmtH = h => h < 24 ? Math.max(1, Math.round(h)) + ' h' : fmt(Math.round(h / 2.4) / 10, 1) + L3(' d.', ' дн.', ' d');
+    const hrs = L.map(x => x.h).sort((a, b) => a - b), fmtH = h => h < 24 ? Math.max(1, Math.round(h)) + ' h' : fmt(Math.round(h / 2.4) / 10, 1) + ' d.';
     const avgH = hrs.reduce((s, h) => s + h, 0) / hrs.length, med = hrs[Math.floor(hrs.length / 2)], inTime = Math.round(hrs.filter(h => h <= DUE_DAYS * 24).length / hrs.length * 100);
     const S = {}; L.forEach(x => { const k = x.t.sia || '—'; (S[k] = S[k] || []).push(x.h); });
     const av = a => a.reduce((s, h) => s + h, 0) / a.length;
     const sRows = Object.entries(S).sort((a, b) => av(a[1]) - av(b[1])).map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}</td><td class="q">${fmtH(av(a))}</td></tr>`).join('');
-    return `<div class="card section-card"><h4>${IC.clock18} ${L3('Piegādes ātrums', 'Скорость доставки', 'Delivery speed')}</h4>
-      <p class="hint">${L3('Laiks no pieteikuma līdz piegādei', 'Время от заявки до доставки', 'Time from request to delivery')} · ${L3(hrs.length + ' ' + (hrs.length === 1 ? 'piegāde' : 'piegādes'), PLN(hrs.length, [], ['доставка', 'доставки', 'доставок'], []), PLN(hrs.length, [], [], ['delivery', 'deliveries']))}</p>
-      <div class="speed-grid"><div><b>${fmtH(avgH)}</b><small>${L3('vidēji', 'в среднем', 'average')}</small></div><div><b>${fmtH(med)}</b><small>${L3('mediāna', 'медиана', 'median')}</small></div><div><b>${inTime}%</b><small>${L3(DUE_DAYS + ' dienās', 'за ' + DUE_DAYS + ' дня', 'within ' + DUE_DAYS + ' days')}</small></div></div>
-      ${Object.keys(S).length ? `<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>${L3('Kurjers', 'Курьер', 'Courier')}</th><th>${L3('Piegād.', 'Доставл.', 'Deliv.')}</th><th>${L3('Vidēji', 'В среднем', 'Average')}</th></tr></thead><tbody>${sRows}</tbody></table></div>` : ''}</div>`;
+    return `<div class="card section-card"><h4>${IC.clock18} Piegādes ātrums</h4>
+      <p class="hint">Laiks no pieteikuma līdz piegādei · ${(hrs.length + ' ' + (hrs.length === 1 ? 'piegāde' : 'piegādes'))}</p>
+      <div class="speed-grid"><div><b>${fmtH(avgH)}</b><small>vidēji</small></div><div><b>${fmtH(med)}</b><small>mediāna</small></div><div><b>${inTime}%</b><small>${(DUE_DAYS + ' dienās')}</small></div></div>
+      ${Object.keys(S).length ? `<div class="tbl-wrap" style="margin-top:12px"><table class="tbl"><thead><tr><th>Kurjers</th><th>Piegād.</th><th>Vidēji</th></tr></thead><tbody>${sRows}</tbody></table></div>` : ''}</div>`;
   }
   function forecastCard(rows){
     const now = new Date(), nm = (now.getMonth() + 1) % 12, ny = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
     const agg = (y, m) => { const o = { n: 0, q: 0 }; rows.forEach(r => { if (r.d.y === y && r.d.m === m){ o.n++; if (isDone(r.t)) o.q += delivered(r.t); } }); return o; };
     const last = agg(ny - 1, nm); let est, basis;
-    if (last.n){ est = last; basis = L3(`pēc ${MONTHS[nm]} ${ny - 1}`, `по данным: ${M_RU[nm]} ${ny - 1}`, `from ${M_EN[nm]} ${ny - 1}`); }
+    if (last.n){ est = last; basis = `pēc ${MONTHS[nm]} ${ny - 1}`; }
     else {
       const have = [1, 2, 3].map(i => { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); return agg(d.getFullYear(), d.getMonth()); }).filter(o => o.n);
       if (!have.length) return '';
       est = { n: have.reduce((s, o) => s + o.n, 0) / have.length, q: have.reduce((s, o) => s + o.q, 0) / have.length };
-      basis = L3(`vidēji pēdējos ${have.length} mēnešos`, `в среднем за последние ${PLN(have.length, [], ['месяц', 'месяца', 'месяцев'], [])}`, `as the average of the last ${PLN(have.length, [], [], ['month', 'months'])}`);
+      basis = `vidēji pēdējos ${have.length} mēnešos`;
     }
-    return `<div class="card section-card"><h4>${IC.clock18} ${L3('Prognoze', 'Прогноз', 'Forecast')} · ${cap(mFull(nm))} ${ny}</h4>
-      <div class="fc-nums"><div><b>~${fmt(Math.round(est.n))}</b><small>${L3('pieteikumi', 'заявки', 'requests')}</small></div><div><b>~${fmt(est.q)}</b><small>${L3('maisi', 'мешки', 'bags')} · ~${kg(est.q)}</small></div></div>
-      <p class="hint" style="margin:6px 0 0">${L3(`Aprēķināts ${basis}. Tas ir aptuvens novērtējums plānošanai (sāls un smilšu krājumiem).`, `Рассчитано ${basis}. Это примерная оценка для планирования (запасов соли и песка).`, `Calculated ${basis}. It is a rough estimate for planning (salt and sand stock).`)}</p></div>`;
+    return `<div class="card section-card"><h4>${IC.clock18} Prognoze · ${cap(mFull(nm))} ${ny}</h4>
+      <div class="fc-nums"><div><b>~${fmt(Math.round(est.n))}</b><small>pieteikumi</small></div><div><b>~${fmt(est.q)}</b><small>maisi · ~${kg(est.q)}</small></div></div>
+      <p class="hint" style="margin:6px 0 0">${`Aprēķināts ${basis}. Tas ir aptuvens novērtējums plānošanai (sāls un smilšu krājumiem).`}</p></div>`;
   }
 
   // ---------- AI ----------
   function aiRun(fn, args, ok, fail){
-    const AE = L3('AI kļūda', 'Ошибка AI', 'AI error');
+    const AE = 'AI kļūda';
     try { google.script.run.withSuccessHandler(res => { if (res && res.status === 'success') ok(res); else fail((res && res.message) || AE); })
-      .withFailureHandler(e => fail(e.message || AE))[fn].apply(null, args); } catch(e){ fail(L3('AI nav pieejams', 'AI недоступен', 'AI is not available')); }
+      .withFailureHandler(e => fail(e.message || AE))[fn].apply(null, args); } catch(e){ fail('AI nav pieejams'); }
   }
   function aiNoteClear(key){ const n = document.getElementById('aip_' + key); if (n){ n.hidden = true; n.innerHTML = ''; } }
   function aiPhotoCheck(key){
     const note = document.getElementById('aip_' + key), src = (photos[key] || [])[0];
     if (!note || !src) return;
-    note.className = 'ai-note'; note.hidden = false; note.innerHTML = '<span class="spinner sm"></span> ' + L3('AI pārbauda bildi…', 'AI проверяет фото…', 'AI is checking the photo…');
+    note.className = 'ai-note'; note.hidden = false; note.innerHTML = '<span class="spinner sm"></span> ' + 'AI pārbauda bildi…';
     shrinkData(src, 640).then(small => aiRun('aiCheckPhoto', [small], res => {
       if (!(photos[key] || []).length) return aiNoteClear(key);
       const d = res.data || {};
-      if (d.ok){ note.className = 'ai-note ok'; note.textContent = L3('Bilde der', 'Фото подходит', 'Photo is fine') + (d.bags ? L3(' · bildē ~', ' · на фото ~', ' · in the photo ~') + bags(d.bags) : ''); setTimeout(() => { note.hidden = true; }, 3500); return; }
-      note.className = 'ai-note warn'; note.innerHTML = `${IC.alertSm} ${esc(d.note || L3('Bilde nav skaidra', 'Фото нечёткое', 'The photo is not clear'))} — ${L3('ieteicams uzņemt vēlreiz.', 'лучше сфотографировать ещё раз.', 'better take it again.')}`;
+      if (d.ok){ note.className = 'ai-note ok'; note.textContent = 'Bilde der' + (d.bags ? ' · bildē ~' + bags(d.bags) : ''); setTimeout(() => { note.hidden = true; }, 3500); return; }
+      note.className = 'ai-note warn'; note.innerHTML = `${IC.alertSm} ${esc(d.note || 'Bilde nav skaidra')} — ieteicams uzņemt vēlreiz.`;
     }, () => aiNoteClear(key)));
   }
   function aiFromMsg(){
-    dlgOpen(`<h3>${L3('Pieteikt no ziņas (AI)', 'Заявка из сообщения (AI)', 'Request from a message (AI)')}</h3><p>${L3('Ielīmējiet ziņu — AI aizpildīs adresi, pasūtītāju, materiālu, maisu skaitu un komentāru. Pēc tam pārbaudiet.', 'Вставьте сообщение — AI заполнит адрес, заказчика, материал, количество мешков и комментарий. Потом проверьте.', 'Paste a message — AI will fill in the address, orderer, material, number of bags and comment. Then check it.')}</p>
-      <textarea id="aiMsg" class="textarea" style="min-height:130px" placeholder="${L3('Piem., Dzelzavas 104 vajag 6 maisus sāls, nolikt pie vārtiem, steidzami', 'Напр., Дзелзавас 104 нужно 6 мешков соли, оставить у ворот, срочно', 'E.g. Dzelzavas 104 needs 6 bags of salt, leave by the gate, urgent')}"></textarea>
-      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${L3('Atcelt', 'Отмена', 'Cancel')}</button>
-      <button type="button" class="btn btn-primary" onclick="dlgClose(document.getElementById('aiMsg').value)">${L3('Aizpildīt', 'Заполнить', 'Fill in')}</button></div>`).then(txt => {
+    dlgOpen(`<h3>Pieteikt no ziņas (AI)</h3><p>Ielīmējiet ziņu — AI aizpildīs adresi, pasūtītāju, materiālu, maisu skaitu un komentāru. Pēc tam pārbaudiet.</p>
+      <textarea id="aiMsg" class="textarea" style="min-height:130px" placeholder="Piem., Dzelzavas 104 vajag 6 maisus sāls, nolikt pie vārtiem, steidzami"></textarea>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">Atcelt</button>
+      <button type="button" class="btn btn-primary" onclick="dlgClose(document.getElementById('aiMsg').value)">Aizpildīt</button></div>`).then(txt => {
       if (!txt || !String(txt).trim()) return;
-      const btn = document.getElementById('aiMsgBtn'); btn.disabled = true; const lbl = btn.innerHTML; btn.innerHTML = '<span class="spinner sm"></span> ' + L3('AI lasa ziņu…', 'AI читает сообщение…', 'AI is reading the message…');
+      const btn = document.getElementById('aiMsgBtn'); btn.disabled = true; const lbl = btn.innerHTML; btn.innerHTML = '<span class="spinner sm"></span> ' + 'AI lasa ziņu…';
       const done = () => { btn.disabled = false; btn.innerHTML = lbl; };
       aiRun('aiParseMessage', [String(txt)], res => {
         done();
@@ -2576,7 +2415,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         if (d.bags) setQty(+d.bags);
         document.getElementById('urgent').checked = !!d.urgent;
         if (d.comment) document.getElementById('comment').value = d.comment;
-        toast(d.address ? L3('Aizpildīts — pārbaudiet un nosūtiet', 'Заполнено — проверьте и отправьте', 'Filled in — check and send') : L3('Adresi sarakstā neatradu — izvēlieties to', 'Адрес в списке не найден — выберите его', 'Address not found in the list — choose it'), d.address ? 'ok' : 'err');
+        toast(d.address ? 'Aizpildīts — pārbaudiet un nosūtiet' : 'Adresi sarakstā neatradu — izvēlieties to', d.address ? 'ok' : 'err');
       }, msg => { done(); toast(msg, 'err'); });
     });
     setTimeout(() => { const t = document.getElementById('aiMsg'); if (t) t.focus(); }, 60);
@@ -2584,20 +2423,20 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function aiStatsCard(periodName){
     if (!state.ai) return '';
     const a = state.aiA, sum = state.aiSum[state.statYear + '-' + state.statMonth];
-    return `<div class="card section-card"><h4>${IC.chat} ${L3('Jautāt AI', 'Спросить AI', 'Ask AI')}</h4>
-      <div class="ai-ask"><input id="aiQ" class="input" placeholder="${L3('Piem., cik sāls piegādāts Hipokrāta ielā janvārī?', 'Напр., сколько соли доставлено на ул. Хипократа в январе?', 'E.g. how much salt was delivered to Hipokrāta iela in January?')}" value="${esc(a ? a.q : '')}" onkeydown="if(event.key==='Enter')aiAskRun()">
-        <button type="button" class="btn btn-primary" id="aiQBtn" onclick="aiAskRun()">${L3('Jautāt', 'Спросить', 'Ask')}</button></div>
+    return `<div class="card section-card"><h4>${IC.chat} Jautāt AI</h4>
+      <div class="ai-ask"><input id="aiQ" class="input" placeholder="Piem., cik sāls piegādāts Hipokrāta ielā janvārī?" value="${esc(a ? a.q : '')}" onkeydown="if(event.key==='Enter')aiAskRun()">
+        <button type="button" class="btn btn-primary" id="aiQBtn" onclick="aiAskRun()">Jautāt</button></div>
       ${a && a.text ? `<div class="ai-answer">${esc(a.text)}</div>` : ''}
-      <button type="button" class="btn btn-ghost btn-block" id="aiSumBtn" style="margin-top:10px;min-height:48px" onclick="aiSumRun()">${L3('Kopsavilkums', 'Сводка', 'Summary')} · ${esc(periodName)}</button>
+      <button type="button" class="btn btn-ghost btn-block" id="aiSumBtn" style="margin-top:10px;min-height:48px" onclick="aiSumRun()">Kopsavilkums · ${esc(periodName)}</button>
       ${sum ? `<div class="ai-answer">${esc(sum)}</div>` : ''}</div>`;
   }
   function aiAskRun(){
     const q = (document.getElementById('aiQ').value || '').trim(); if (!q) return;
-    const btn = document.getElementById('aiQBtn'); setBusy(btn, true, L3('Domā…', 'Думаю…', 'Thinking…'));
-    aiRun('aiAsk', [q], res => { state.aiA = { q, text: res.text }; renderStatsView(); }, msg => { setBusy(btn, false, L3('Jautāt', 'Спросить', 'Ask')); toast(msg, 'err'); });
+    const btn = document.getElementById('aiQBtn'); setBusy(btn, true, 'Domā…');
+    aiRun('aiAsk', [q], res => { state.aiA = { q, text: res.text }; renderStatsView(); }, msg => { setBusy(btn, false, 'Jautāt'); toast(msg, 'err'); });
   }
   function aiSumRun(){
-    const btn = document.getElementById('aiSumBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner sm"></span> ' + L3('AI raksta kopsavilkumu…', 'AI пишет сводку…', 'AI is writing the summary…');
+    const btn = document.getElementById('aiSumBtn'); btn.disabled = true; btn.innerHTML = '<span class="spinner sm"></span> ' + 'AI raksta kopsavilkumu…';
     const sk = state.statYear + '-' + state.statMonth;
     aiRun('aiMonthSummary', [state.statYear, state.statMonth === 'all' ? -1 : +state.statMonth], res => { state.aiSum[sk] = res.text; renderStatsView(); }, msg => { toast(msg, 'err'); renderStatsView(); });
   }
@@ -2609,11 +2448,10 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   // Rāda kurjera sadaļā. Faili ir mapē docs/ (ielādējas tikai, kad dokumentu atver).
   // Lai nomainītu dokumentu: ieliec jauno PDF un lapu PNG mapē docs/ un nomaini ceļus šeit.
   const DOCS = [{
-    // Teksts var būt [lv, ru, en] — rāda lietotāja valodā (pats PDF paliek latviski)
-    title: ['Kaisāmās smilts saņemšanas pieteikums', 'Заявка на получение песка для посыпки', 'Request to collect gritting sand'],
-    sub: ['Rīgas pašvaldība · SIA “Selectum Home” · parakstīts 11.11.2026.', 'Рижское самоуправление · SIA “Selectum Home” · подписано 11.11.2026', 'Riga municipality · SIA “Selectum Home” · signed 11.11.2026'],
-    tags: [['Saņemšana: Ieriķu iela 43A', 'Получение: Ieriķu iela 43A', 'Pick-up: Ieriķu iela 43A'], ['2 maisi · 50 kg', '2 мешка · 50 kg', '2 bags · 50 kg']],
-    hours: [[['Darba laiks', 'Время работы', 'Opening hours'], '09:30–16:30'], [['Ar tehniku', 'С техникой', 'With vehicles'], ['līdz 14:30', 'до 14:30', 'until 14:30']]],
+    title: 'Kaisāmās smilts saņemšanas pieteikums',
+    sub: 'Rīgas pašvaldība · SIA “Selectum Home” · parakstīts 11.11.2026.',
+    tags: ['Saņemšana: Ieriķu iela 43A', '2 maisi · 50 kg'],
+    hours: [['Darba laiks', '09:30–16:30'], ['Ar tehniku', 'līdz 14:30']],
     file: 'smilts_pieteikums_2026.pdf',
     pdf: 'docs/smilts_pieteikums_2026.pdf',
     pages: ['docs/smilts_pieteikums_2026-1.png', 'docs/smilts_pieteikums_2026-2.png']
