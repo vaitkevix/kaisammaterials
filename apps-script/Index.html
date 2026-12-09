@@ -24,7 +24,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 svg{flex:none}
 [hidden]{display:none!important}
-#flakes{display:none}
 :focus-visible{outline:2px solid var(--u-brand);outline-offset:2px}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shimmer{to{background-position:-200% 0}}
@@ -167,7 +166,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .btn-dark{background:var(--u-dark);border-color:transparent;color:var(--u-on-dark)}
 .btn-ghost{background:var(--u-surf)}
 .btn-danger{background:var(--u-bad-bg);border-color:transparent;color:var(--u-bad)}
-.btn-wa{background:#25d366;border-color:transparent;color:#fff}
 .btn-block{display:flex;width:100%;min-height:60px;font-size:18px}
 .btn[disabled],.u-btn[disabled]{opacity:.5;cursor:default}
 .spinner{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:6px}
@@ -187,7 +185,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .section-card h4,.sia-card h4,.month-card h4,.pk-card h4,.day-card h4{margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:800 15px/1.3 var(--u-font)}
 .section-card h4 svg,.sia-card h4 svg,.pk-card h4 svg,.day-card h4 svg{color:var(--u-ink-3)}
 .hint{margin:0 0 10px;font:500 14px/1.4 var(--u-font);color:var(--u-ink-3)}
-.glare,.tl{display:none}
 .note{padding:12px 14px;border-radius:12px;background:var(--u-field);font:600 15px/1.4 var(--u-font);overflow-wrap:anywhere}
 .note b{font-weight:800}
 .note.bad{background:var(--u-bad-bg);color:var(--u-bad)}
@@ -353,7 +350,9 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .regcard>summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:60px;cursor:pointer;font:800 16px/1.3 var(--u-font)}
 .regcard>summary::-webkit-details-marker{display:none}
 .regcard>summary small{font:600 13px/1.3 var(--u-font);color:var(--u-ink-3)}
-#regBody .field{margin-bottom:12px}
+#regForm .field{margin-bottom:12px}
+.reg-acts{display:flex;gap:8px;margin-top:10px}
+.reg-acts .chip-link{min-height:44px}
 
 /* Dokumentu skatītājs, dialogs, paziņojumi */
 .viewer{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:rgba(10,16,14,.9)}
@@ -377,7 +376,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 .dlg-actions{display:flex;gap:10px;margin-top:8px}
 .dlg-actions .btn{flex:1;min-height:56px}
 .share-text{min-height:120px}
-.share-opts{display:grid;gap:8px;margin:12px 0}
+.share-opts{display:grid;gap:10px;margin:14px 0}
 .toasts{position:fixed;left:50%;bottom:calc(16px + var(--u-safe-b));transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 32px));pointer-events:none}
 .toast{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:12px;background:var(--u-dark);color:var(--u-on-dark);font:700 15px/1.35 var(--u-font);box-shadow:0 12px 30px -12px rgba(0,0,0,.45);animation:fadeUp .2s ease-out;transition:opacity .25s}
 .toast.err{background:#9b1c1c;color:#fff}
@@ -386,7 +385,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   </style>
 </head>
 <body class="u-app">
-<canvas id="flakes" hidden></canvas>
 
 <div class="app">
 <header class="khead">
@@ -493,7 +491,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     </div>
     <div id="odBox"></div>
     <div id="tasksContainer"></div>
-    <div hidden><div id="stats"></div><div id="matBox"></div><div id="monthBox"></div></div>
   </section>
 
   <!-- 9.4 KURJERS -->
@@ -638,9 +635,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
                   newAddr:'', mine:false, ai:false, aiA:null, aiSum:{}, carrierSort:'new', routeI:0, statMat:'all', histAll:false };
   const photos = {};
   let processing = 0;
-  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const LOW_POWER = REDUCED || !FINE || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 8) <= 4;
 
   const FLAKE = '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/>';
   const IC = {
@@ -750,16 +744,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     btn.innerHTML = busy ? '<span class="spinner"></span>' + esc(label) : esc(label);
   }
 
-  function countUp(el, to, dec){
-    if (REDUCED){ el.textContent = fmt(to, dec); return; }
-    const from = parseFloat(el.dataset.v || 0), t0 = performance.now(), dur = 900;
-    el.dataset.v = to;
-    (function step(t){
-      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(from + (to - from) * e, dec);
-      if (p < 1) requestAnimationFrame(step);
-    })(t0);
-  }
 
   // ---------- Tēma ----------
   (function initTheme(){
@@ -772,113 +756,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     document.documentElement.setAttribute('data-theme', t);
     try { localStorage.setItem('sh_theme', t); } catch(e){}
   }
-
-  // ---------- Sniegs fonā + sāls/smilšu graudu efekts ----------
-  const Flakes = (function(){
-    const c = document.getElementById('flakes'), ctx = c.getContext('2d', { alpha: true });
-    const snow = ['#9cc3e6','#b9d5ee','#7fb0db','#cfe2f3'];
-    const grain = ['#ffffff','#e2e8f0','#b8c6d4','#e2b56e','#c48a3a','#a8722c'];
-    let W = 0, H = 0, DPR = 1, arr = [], rafId = 0, last = 0, visible = true;
-
-    function resize(){
-      DPR = Math.min(1.5, window.devicePixelRatio || 1);
-      W = window.innerWidth; H = window.innerHeight;
-      c.width = W * DPR; c.height = H * DPR; c.style.width = W + 'px'; c.style.height = H + 'px';
-    }
-    function make(x, y, burst){
-      return {
-        x: x !== undefined ? x : Math.random() * W,
-        y: y !== undefined ? y : -20 - Math.random() * H,
-        s: burst ? 2 + Math.random() * 3 : 2 + Math.random() * 3.5,
-        vx: burst ? (Math.random() - .5) * 9 : (Math.random() - .5) * .4,
-        vy: burst ? -5 - Math.random() * 7 : .4 + Math.random() * .7,
-        ph: Math.random() * 6.28,
-        col: burst ? grain[Math.random() * grain.length | 0] : snow[Math.random() * snow.length | 0],
-        burst: !!burst, life: burst ? 110 : 0, a: burst ? 1 : .55
-      };
-    }
-    function draw(l){
-      ctx.globalAlpha = l.a; ctx.fillStyle = l.col;
-      ctx.beginPath(); ctx.arc(l.x, l.y, l.s, 0, 6.283); ctx.fill();
-      if (l.burst && (l.col === '#ffffff' || l.col === '#e2e8f0')){
-        ctx.strokeStyle = 'rgba(80,110,140,.35)'; ctx.lineWidth = .8; ctx.stroke();
-      }
-    }
-    function loop(t){
-      rafId = 0;
-      const hasBurst = arr.some(l => l.burst);
-      if (!hasBurst && t - last < 33){ schedule(); return; }
-      const dt = last ? Math.min(3, (t - last) / 16.7) : 1;
-      last = t;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, c.width, c.height);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      for (const l of arr){
-        if (l.burst){ l.vy += .25 * dt; l.vx *= .985; l.life -= dt; if (l.life < 40) l.a = Math.max(0, l.life / 40); }
-        else { l.ph += .02 * dt; l.x += Math.sin(l.ph) * .3 * dt; }
-        l.x += l.vx * dt; l.y += l.vy * dt;
-        if (!l.burst && l.y > H + 20) Object.assign(l, make(undefined, -20));
-        draw(l);
-      }
-      ctx.globalAlpha = 1;
-      if (hasBurst) arr = arr.filter(l => !l.burst || l.life > 0);
-      schedule();
-    }
-    function schedule(){
-      if (rafId || !visible) return;
-      if (!arr.length){ ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, c.width, c.height); last = 0; return; }
-      rafId = requestAnimationFrame(loop);
-    }
-    function start(){
-      return;
-      resize();
-      let rt;
-      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
-      document.addEventListener('visibilitychange', () => {
-        visible = !document.hidden;
-        if (visible){ last = 0; schedule(); }
-        else if (rafId){ cancelAnimationFrame(rafId); rafId = 0; }
-      });
-      if (!LOW_POWER){
-        for (let i = 0; i < 18; i++) arr.push(make());
-        schedule();
-      }
-    }
-    function burst(el){
-      if (true || REDUCED || !el) return;
-      if (!W) resize();
-      const r = el.getBoundingClientRect(), n = LOW_POWER ? 24 : 40;
-      for (let i = 0; i < n; i++) arr.push(make(r.left + r.width / 2 + (Math.random() - .5) * r.width * .6, r.top + r.height / 2, true));
-      schedule();
-    }
-    return { start, burst };
-  })();
-
-  // ---------- 3D sasvēršana kartītēm ----------
-  (function initTilt(){
-    return;
-    let cur = null, pending = null, raf = 0;
-    function reset(el){ el.style.transform = ''; el.classList.remove('tilting'); }
-    function apply(){
-      raf = 0;
-      const e = pending; if (!e) return;
-      const el = e.target.closest ? e.target.closest('.tilt') : null;
-      if (cur && cur !== el) reset(cur);
-      cur = el;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      const m = parseFloat(el.dataset.tilt || 6);
-      el.classList.add('tilting');
-      el.style.transform = `perspective(900px) rotateX(${(-y * m).toFixed(2)}deg) rotateY(${(x * m).toFixed(2)}deg) translateY(-3px)`;
-      el.style.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%');
-      el.style.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
-    }
-    document.addEventListener('pointermove', e => { pending = e; if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
-    document.addEventListener('pointerleave', () => { if (cur) reset(cur); cur = null; });
-    window.addEventListener('scroll', () => { if (cur){ reset(cur); cur = null; } }, { passive: true });
-  })();
-
 
   // ---------- Bildes ----------
   function dropzone(key, o){
@@ -1086,7 +963,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const dz = document.getElementById('dz-new'); if (dz){ dz.innerHTML = mdropzone('new'); renderThumbs('new'); }
     const rq = document.getElementById('requester'); if (rq && rq.options[0] && !rq.options[0].value && state.people.length) rq.options[0].textContent = L3('Izvēlieties pasūtītāju', 'Выберите заказчика', 'Choose who orders');
     if (state.addresses.length) AddrSearch.ready();
-    const st = document.getElementById('stats'); if (st) st.innerHTML = '';
     nearRender();
     if (state.loaded) renderAll();
     if (PANE.kind) renderPane(true);
@@ -1109,8 +985,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     el.textContent = state.tab === 'carrier' ? (siaMode() ? courierName() : L3('Kurjers (SIA)', 'Курьер (SIA)', 'Courier (SIA)'))
       : state.tab === 'analytics' ? L3('Statistika', 'Статистика', 'Statistics') : L3('Sāls · smiltis', 'Соль · песок', 'Salt · sand');
   }
-  function renderHeroStatic(){}
-  function renderHeroPending(n){}
 
   function switchTab(id){
     if (isGuest() && (id === 'new-task' || id === 'carrier')) id = 'task-list';
@@ -1201,7 +1075,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       .withSuccessHandler(res => {
         setBusy(btn, false, L3('Nosūtīt pieteikumu', 'Отправить заявку', 'Send request'));
         if (res && res.status === 'success'){
-          Flakes.burst(btn);
           toast(L3('Pieteikums izveidots', 'Заявка создана', 'Request created'));
           rememberMe(requester, address);
           document.getElementById('taskForm').reset();
@@ -1255,6 +1128,11 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
         state.loading = false;
         rb.classList.remove('spin');
         toast(L3('Ielādes kļūda: ', 'Ошибка загрузки: ', 'Loading error: ') + err.message, 'err');
+        if (!state.loaded){
+          const eh = `<div class="card empty"><div class="ic">${IC.alert}</div><b>${L3('Neizdevās ielādēt', 'Не удалось загрузить', 'Could not load')}</b>${esc(err.message || '')}<div style="margin-top:14px"><button type="button" class="u-btn line" onclick="renderSkeletons();loadTasks(true)">${L3('Mēģināt vēlreiz', 'Повторить', 'Try again')}</button></div></div>`;
+          document.getElementById('tasksContainer').innerHTML = eh;
+          if (state.unlocked || isAdmUI()) document.getElementById('carrierContainer').innerHTML = eh;
+        }
       })
       .getTasks();
   }
@@ -1262,10 +1140,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function renderAll(){
     const pending = state.tasks.filter(t => !isDone(t) && !isCancelled(t)).length;
     document.getElementById('pendingCount').textContent = pending || '';
-    renderHeroPending(pending);
-    renderStats();
-    renderMaterials();
-    renderMonthly();
     renderSia();
     renderTaskList();
     renderCarrierList();
@@ -1286,35 +1160,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     document.getElementById('carrierContainer').innerHTML = '<div class="list">' + sk + '</div>';
   }
 
-  function renderStats(){
-    const box = document.getElementById('stats');
-    if (!box.children.length){
-      box.innerHTML = `
-        <div class="card stat tilt" data-tilt="10"><span class="glare"></span><div class="badge b-all">${IC.list}</div><div class="k">${L3('Kopā', 'Всего', 'Total')}</div><div class="v" id="sAll">0</div></div>
-        <div class="card stat tilt" data-tilt="10"><span class="glare"></span><div class="badge b-pend">${IC.clock}</div><div class="k">${L3('Gaida', 'Ждут', 'Waiting')}</div><div class="v" id="sPend">0</div></div>
-        <div class="card stat tilt" data-tilt="10"><span class="glare"></span><div class="badge b-done">${IC.check}</div><div class="k">${L3('Piegādāti', 'Доставлены', 'Delivered')}</div><div class="v" id="sDone">0</div></div>
-        <div class="card stat tilt" data-tilt="10"><span class="glare"></span><div class="badge b-qty">${IC.scale20}</div><div class="k">${L3('Piegādāti maisi', 'Доставлено мешков', 'Bags delivered')}</div><div class="v" id="sQty">0</div><div class="kgsub" id="sKg"></div></div>`;
-    }
-    const t = state.tasks, done = t.filter(isDone);
-    const total = done.reduce((s, x) => s + delivered(x), 0);
-    countUp(document.getElementById('sAll'), t.length);
-    countUp(document.getElementById('sPend'), t.length - done.length);
-    countUp(document.getElementById('sDone'), done.length);
-    countUp(document.getElementById('sQty'), total);
-    document.getElementById('sKg').textContent = kg(total);
-  }
-
   // ---------- Pa materiāliem ----------
-  function matTotals(tasks){
-    const totals = {};
-    tasks.filter(isDone).forEach(t => {
-      const k = matOf(t);
-      const o = totals[k] || (totals[k] = { qty:0, n:0 });
-      o.qty += delivered(t); o.n++;
-    });
-    return Object.entries(totals).sort((a,b) => b[1].qty - a[1].qty);
-  }
-
   function matBarsHtml(rows){
     const max = Math.max(...rows.map(r => r[1].qty), 0.0001);
     return rows.map(([n, o]) => `
@@ -1328,84 +1174,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
   function animateBars(box){
     requestAnimationFrame(() => requestAnimationFrame(() => {
       box.querySelectorAll('.bar span[data-w]').forEach(s => s.style.width = s.dataset.w + '%');
-    }));
-  }
-
-  function renderMaterials(){
-    const box = document.getElementById('matBox');
-    const rows = matTotals(state.tasks);
-    if (!rows.length){ box.innerHTML = ''; return; }
-    box.innerHTML = `<div class="card sia-card"><h4>${IC.layers} ${L3('Piegādāts pa materiāliem', 'Доставлено по материалам', 'Delivered by material')}</h4>${matBarsHtml(rows)}</div>`;
-    animateBars(box);
-  }
-
-  // ---------- Pa mēnešiem ----------
-  const MONTHS_SHORT = ['Janv.','Febr.','Marts','Apr.','Maijs','Jūn.','Jūl.','Aug.','Sept.','Okt.','Nov.','Dec.'];
-  const MONTHS_FULL  = ['Janvāris','Februāris','Marts','Aprīlis','Maijs','Jūnijs','Jūlijs','Augusts','Septembris','Oktobris','Novembris','Decembris'];
-  let monthTableOpen = false;
-
-  function taskMonthKey(t){
-    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})/.exec(t.date || '');
-    return m ? m[3] + '-' + m[2].padStart(2, '0') : null;
-  }
-
-  function renderMonthly(){
-    const box = document.getElementById('monthBox');
-    const by = {};
-    state.tasks.filter(isDone).forEach(t => {
-      const k = taskMonthKey(t); if (!k) return;
-      const o = by[k] || (by[k] = { qty:0, count:0 });
-      o.qty += delivered(t); o.count++;
-    });
-    const keys = Object.keys(by).sort();
-    if (!keys.length){ box.innerHTML = ''; return; }
-
-    const now = new Date();
-    const nowKey = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-    const endKey = keys[keys.length - 1] > nowKey ? keys[keys.length - 1] : nowKey;
-    let [y, m] = endKey.split('-').map(Number);
-    const months = [];
-    for (let i = 0; i < 12; i++){
-      const k = y + '-' + String(m).padStart(2, '0');
-      if (k < keys[0]) break;
-      months.unshift(k);
-      if (--m === 0){ m = 12; y--; }
-    }
-
-    const max = Math.max(...months.map(k => (by[k] || {}).qty || 0), 1);
-    const label = (k, full) => { const [yy, mm] = k.split('-'), i = +mm - 1; return (full ? L3(MONTHS_FULL[i], cap(M_RU[i]), M_EN[i]) : L3(MONTHS_SHORT[i], cap(M_RU_S[i]), M_EN_S[i])) + (full ? ' ' + yy : ''); };
-    const tot = months.reduce((a, k) => { const o = by[k]; if (o){ a.qty += o.qty; a.count += o.count; } return a; }, { qty:0, count:0 });
-    const rowsDesc = months.slice().reverse().filter(k => by[k]);
-    const visibleRows = monthTableOpen ? rowsDesc : rowsDesc.slice(0, 4);
-
-    box.innerHTML = `
-      <div class="card month-card">
-        <h4>${IC.scale} ${L3('Piegādāts pa mēnešiem', 'Доставлено по месяцам', 'Delivered by month')}</h4>
-        <p class="hint">${L3(`Pēc pieteikuma datuma · piegādātie pieteikumi · maisi (1 maiss = ${BAG_KG} kg)`, `По дате заявки · доставленные заявки · мешки (1 мешок = ${BAG_KG} kg)`, `By request date · delivered requests · bags (1 bag = ${BAG_KG} kg)`)}</p>
-        <div class="mchart">
-          ${months.map(k => {
-            const o = by[k] || { qty:0, count:0 };
-            const cls = (k === nowKey ? ' now' : '') + (o.qty ? '' : ' zero');
-            return `<div class="mcol${cls}" title="${label(k, true)}: ${q(o.qty)}, ${L3(o.count + ' pieteikumi', PLN(o.count, [], ['заявка', 'заявки', 'заявок'], []), PLN(o.count, [], [], ['request', 'requests']))}">
-              <span class="val">${o.qty ? fmt(o.qty) : '–'}</span>
-              <span class="bar3d" data-h="${Math.round(o.qty / max * 120)}"></span>
-              <span class="lbl">${label(k)}</span>
-            </div>`;
-          }).join('')}
-        </div>
-        <div class="mtable">
-          <div class="mrow head"><span>${L3('Mēnesis', 'Месяц', 'Month')}</span><span>${L3('Maisi', 'Мешки', 'Bags')}</span><span>kg</span></div>
-          ${visibleRows.map(k => `
-            <div class="mrow"><span class="mn">${label(k, true)}</span><span class="q">${fmt(by[k].qty)}</span><span>${fmt(by[k].qty * BAG_KG)}</span></div>`).join('')}
-          <div class="mrow total"><span>${L3('Kopā', 'Итого', 'Total')}${months.length > 1 ? ' (' + months.length + ' ' + L3('mēn.', 'мес.', 'mo.') + ')' : ''}</span><span class="q">${fmt(tot.qty)}</span><span>${fmt(tot.qty * BAG_KG)}</span></div>
-        </div>
-        ${rowsDesc.length > 4 ? `<button class="mtoggle" onclick="monthTableOpen=!monthTableOpen;renderMonthly()">${monthTableOpen ? L3('Rādīt mazāk', 'Показать меньше', 'Show less') : L3('Rādīt visus mēnešus', 'Показать все месяцы', 'Show all months') + ' (' + rowsDesc.length + ')'}</button>` : ''}
-      </div>`;
-
-    const chart = box.querySelector('.mchart');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      chart.scrollLeft = chart.scrollWidth;
-      box.querySelectorAll('.bar3d').forEach(b => b.style.height = b.dataset.h + 'px');
     }));
   }
 
@@ -1697,7 +1465,7 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     p.classList.remove('white');
     p.innerHTML = `<div class="u-wrap"><button type="button" class="u-back" onclick="paneClose()">${CHEV_L}<span>${L3('Atpakaļ', 'Назад', 'Back')}</span></button>
       <div><h1 class="u-h1">${L3('Sezonas pieteikumi', 'Сезонные заявки', 'Seasonal requests')}</h1><p class="u-sub">${L3('Ziemā ik N dienas vai pēc sniega izsaukuma', 'Зимой каждые N дней или после вызова на снег', 'In winter every N days or after a snow call')}</p></div>
-      <div class="u-card pad" id="regBody">${L3('Lādē…', 'Загрузка…', 'Loading…')}</div></div>`;
+      <div id="regBody" style="display:flex;flex-direction:column;gap:14px"><div class="u-card pad">${L3('Lādē…', 'Загрузка…', 'Loading…')}</div></div></div>`;
     p.hidden = false; p.scrollTop = 0; document.body.style.overflow = 'hidden'; regLoad();
   }
   function paneStep(id, d){ const el = document.getElementById(id); if (!el) return; el.value = Math.max(0, (parseInt(el.value, 10) || 0) + d); }
@@ -1835,11 +1603,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
       </div>`;
     more.innerHTML = `
       ${matRows.length ? `<div class="card sia-card" id="statMat"><h4>${IC.layers} ${L3('Pa materiāliem', 'По материалам', 'By material')} · ${esc(periodName)}</h4>${matBarsHtml(matRows)}</div>` : ''}
-      <div class="card section-card" hidden>
-        <h4>${IC.scale} ${L3('Piegādāts pa mēnešiem', 'Доставлено по месяцам', 'Delivered by month')} · ${Y} <span style="font-weight:600;color:var(--ink-3);font-size:13px">(${L3('maisi', 'мешки', 'bags')})</span></h4>
-        <p class="hint">${L3('Pieskarieties mēnesim, lai redzētu tā adreses.', 'Нажмите на месяц, чтобы увидеть его адреса.', 'Tap a month to see its addresses.')} ${M !== 'all' ? `<a href="#" onclick="pickMonth('all');return false" style="color:var(--brand);font-weight:800">${L3('Rādīt visu gadu', 'Показать весь год', 'Show the whole year')}</a>` : ''}</p>
-        
-      </div>
       <div class="card section-card">
         <h4>${IC.list18} ${L3('Mēnešu kopsavilkums', 'Сводка по месяцам', 'Monthly summary')} · ${Y}</h4>
         <div class="tbl-wrap"><table class="tbl">
@@ -1988,25 +1751,26 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
 
   // ---------- Sezonas pieteikumi (Worker kais_reg) ----------
   const MN = ['jan', 'feb', 'mar', 'apr', 'mai', 'jūn', 'jūl', 'aug', 'sep', 'okt', 'nov', 'dec'];
-  function regLoad(){ google.script.run.withSuccessHandler(regDraw).withFailureHandler(e => { const b = document.getElementById('regBody'); if (b) b.textContent = e.message; }).regList(); }
+  function regLoad(){ google.script.run.withSuccessHandler(regDraw).withFailureHandler(e => { const b = document.getElementById('regBody'); if (b) b.innerHTML = '<div class="u-note bad">' + esc(e.message) + '</div>'; }).regList(); }
   function regDraw(r){
     const b = document.getElementById('regBody'); if (!b) return;
-    if (!r || r.status !== 'success'){ b.textContent = (r && r.message) || L3('Nav pieejams', 'Недоступно', 'Not available'); return; }
+    if (!r || r.status !== 'success'){ b.innerHTML = '<div class="u-note bad">' + esc((r && r.message) || L3('Nav pieejams', 'Недоступно', 'Not available')) + '</div>'; return; }
     state.reg = r.list || []; state.regR = r;
     const mn = i => L3(MN[i], M_RU_S[i], M_EN_S[i]);
     const mo = (v) => MN.map((m, i) => `<option value="${i + 1}" ${i + 1 === v ? 'selected' : ''}>${mn(i)}</option>`).join('');
-    b.innerHTML = (state.reg.length ? state.reg.map(x => `<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line,#e5e7eb)">
-        <div style="min-width:0"><b style="display:block;overflow-wrap:anywhere">${esc(x.adrese)}</b><small style="color:var(--ink-3)">${x.ik ? L3('ik ', 'каждые ', 'every ') + x.ik + L3(' d. · nākamais ', ' дн. · следующая ', ' d · next ') + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? L3('pēc sniega izsaukuma', 'после вызова на снег', 'after a snow call') : ''} · ${mn(x.no_men - 1)}–${mn(x.lidz_men - 1)} · ${esc(matName(x.materials))}${x.maisi ? ' ' + esc(x.maisi) + L3(' m.', ' м.', ' b.') : ''}${x.aktivs ? '' : ' · <b>' + L3('apturēts', 'приостановлено', 'paused') + '</b>'}</small></div>
-        <span style="display:flex;gap:6px;flex:none"><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regEdit(this.dataset.id)">${L3('Labot', 'Изменить', 'Edit')}</button><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regToggle(this.dataset.id)">${x.aktivs ? L3('Apturēt', 'Приостановить', 'Pause') : L3('Ieslēgt', 'Включить', 'Turn on')}</button></span></div>`).join('') : '<p style="color:var(--ink-3)">' + L3('Vēl nav neviena.', 'Пока ни одной.', 'None yet.') + '</p>')
-      + `<div id="regForm" style="margin-top:14px"><input type="hidden" id="rg_id">
+    b.innerHTML = '<div class="u-card klist">' + (state.reg.length ? state.reg.map(x => `<div class="u-row reg-row" style="cursor:default">
+        <span class="u-t"><b>${esc(x.adrese)}</b><small>${x.ik ? L3('ik ', 'каждые ', 'every ') + x.ik + L3(' d. · nākamais ', ' дн. · следующая ', ' d · next ') + esc(x.nakamais.split('-').reverse().join('.')) : ''}${x.ik && x.sniegs ? ' · ' : ''}${x.sniegs ? L3('pēc sniega izsaukuma', 'после вызова на снег', 'after a snow call') : ''} · ${mn(x.no_men - 1)}–${mn(x.lidz_men - 1)} · ${esc(matName(x.materials))}${x.maisi ? ' ' + esc(x.maisi) + L3(' m.', ' м.', ' b.') : ''}</small>
+        ${x.aktivs ? '' : '<span class="u-badge warn" style="margin-top:6px">' + L3('apturēts', 'приостановлено', 'paused') + '</span>'}
+        <span class="reg-acts"><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regEdit(this.dataset.id)">${L3('Labot', 'Изменить', 'Edit')}</button><button type="button" class="chip-link" data-id="${esc(x.id)}" onclick="regToggle(this.dataset.id)">${x.aktivs ? L3('Apturēt', 'Приостановить', 'Pause') : L3('Ieslēgt', 'Включить', 'Turn on')}</button></span></span></div>`).join('') : '<p class="hint" style="margin:14px 0">' + L3('Vēl nav neviena.', 'Пока ни одной.', 'None yet.') + '</p>')
+      + `</div><div class="u-card pad" id="regForm"><p class="u-cap" style="padding-top:0">${L3('Jauns vai labot', 'Новая или изменить', 'New or edit')}</p><input type="hidden" id="rg_id">
         <div class="field"><label class="label" for="rg_addr">${L3('Adrese', 'Адрес', 'Address')}</label><input class="input" id="rg_addr" list="rg_addrs" autocomplete="off"><datalist id="rg_addrs">${(state.addresses || []).map(a => '<option value="' + esc(a) + '">').join('')}</datalist></div>
         <div class="grid-2"><div class="field"><label class="label" for="rg_ik">${L3('Ik dienas', 'Каждые … дней', 'Every … days')} <span class="opt">${L3('· 0 = tikai pēc sniega', '· 0 = только после снега', '· 0 = only after snow')}</span></label><input class="input" id="rg_ik" type="number" min="0" max="90" value="14"></div>
           <div class="field"><label class="label" for="rg_next">${L3('Nākamais', 'Следующая', 'Next')}</label><input class="input" id="rg_next" type="date"></div></div>
         <div class="grid-2"><div class="field"><label class="label" for="rg_no">${L3('Sezona no', 'Сезон с', 'Season from')}</label><select class="select" id="rg_no">${mo(11)}</select></div><div class="field"><label class="label" for="rg_li">${L3('līdz', 'по', 'to')}</label><select class="select" id="rg_li">${mo(3)}</select></div></div>
         <div class="grid-2"><div class="field"><label class="label" for="rg_mat">${L3('Materiāls', 'Материал', 'Material')}</label><select class="select" id="rg_mat">${MATERIALS.map(m => '<option value="' + esc(m) + '">' + esc(matName(m)) + '</option>').join('')}</select></div>
           <div class="field"><label class="label" for="rg_mai">${L3('Maisi', 'Мешки', 'Bags')}</label><input class="input" id="rg_mai" type="number" min="0" value="4"></div></div>
-        <label style="display:flex;gap:8px;align-items:center;margin:4px 0 14px;font-weight:700"><input type="checkbox" id="rg_sn"> ${L3('Pieteikt automātiski pēc apstiprināta sniega izsaukuma', 'Создавать заявку автоматически после подтверждённого вызова на снег', 'Create a request automatically after a confirmed snow call')}</label>
-        <button type="button" class="btn btn-primary btn-block" id="rg_save" onclick="regSave()">${L3('Saglabāt', 'Сохранить', 'Save')}</button></div>`;
+        <label class="u-switch" style="border-top:0;margin:0 0 12px"><span class="u-t"><b>${L3('Pieteikt automātiski pēc apstiprināta sniega izsaukuma', 'Создавать заявку автоматически после подтверждённого вызова на снег', 'Create a request automatically after a confirmed snow call')}</b></span><input type="checkbox" id="rg_sn"></label>
+        <button type="button" class="u-btn green" id="rg_save" onclick="regSave()">${L3('Saglabāt', 'Сохранить', 'Save')}</button>`;
   }
   function regEdit(id){
     const x = (state.reg || []).find(r => r.id === id); if (!x) return; const S = (i, v) => { document.getElementById(i).value = v; };
@@ -2030,23 +1794,9 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     const k = matKey(matOf(t));
     return k === 'mix' ? [PICKUP.salt, PICKUP.sand] : PICKUP[k] ? [PICKUP[k]] : [];
   }
-  function pickupLinks(t){
-    return pickupFor(t).map(p => `<a class="chip-link pick" href="${esc(p.map)}" target="_blank" title="${esc(p.addr)}">${IC.bag} ${L3('Paņemt', 'Забрать', 'Pick up')} ${esc(PK(p.acc))}: ${esc(p.addr.split(',')[0])}</a>`).join('');
-  }
-  function pickupHtml(){
-    const rows = [PICKUP.salt, PICKUP.sand].map(p => `
-      <a class="pk-row" href="${esc(p.map)}" target="_blank">
-        ${matDot(p.name)}
-        <span class="pk-t"><b>${esc(matName(p.name))}</b>${p.who ? `<em>${esc(PK(p.who))}</em>` : ''}<span>${esc(p.addr)}</span>${p.hours ? `<small>${IC.clock.replace('width="20" height="20"','width="13" height="13"')} ${esc(PK(p.hours))}</small>` : ''}</span>
-        <span class="pk-go">${IC.pin}<span>${L3('Kartē', 'Карта', 'Map')}</span></span>
-      </a>`).join('');
-    return `<div class="card pk-card"><h4>${IC.truck} ${L3('Saņemšanas vietas', 'Где забрать', 'Pick-up points')} <span>${L3('1 maiss', '1 мешок', '1 bag')} = ${BAG_KG} kg</span></h4>${rows}</div>`;
-  }
-
   function docCardsHtml(){
     return DOCS.map((d, i) => `
-      <button class="card doc-card tilt" data-tilt="5" onclick="openDoc(${i})">
-        <span class="glare"></span>
+      <button class="card doc-card" onclick="openDoc(${i})">
         <span class="ic">PDF</span>
         <span class="t">
           <b>${esc(PK(d.title))}</b>
@@ -2114,7 +1864,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     stampPhotos('c' + r, t.address).then(list => google.script.run
       .withSuccessHandler(res => {
         if (res && res.status === 'success'){
-          Flakes.burst(btn);
           delete photos['c' + r]; delete photoT['c' + r];
           if (PANE.kind) paneClose();
           toast(L3('Piegāde atzīmēta', 'Доставка отмечена', 'Delivery marked'));
@@ -2496,17 +2245,6 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     if (t.accepted) out.push(`<span class="tag">${L3('Pieņemts', 'Принято', 'Accepted')} · ${esc(String(t.accepted).split(' · ')[0])}</span>`);
     return out.length ? `<div class="tags">${out.join('')}</div>` : '';
   }
-  function timelineHtml(t){
-    const short = s => { const m = /^(\d{1,2})\.(\d{1,2})/.exec(String(s || '')); return m ? m[1].padStart(2, '0') + '.' + m[2].padStart(2, '0') : ''; };
-    const acc = /(\d\d\.\d\d\.\d{4})/.exec(String(t.accepted || ''));
-    const steps = [`<div class="tl-s ok">${L3('Pieteikts', 'Заявлено', 'Requested')}<small>${short(t.date)}</small></div>`];
-    if (t.accepted) steps.push(`<div class="tl-s ok">${L3('Pieņemts', 'Принято', 'Accepted')}<small>${acc ? short(acc[1]) : '&nbsp;'}</small></div>`);
-    if (t.problem && !isCancelled(t)) steps.push(`<div class="tl-s warn">${L3('Problēma', 'Проблема', 'Problem')}<small>${short(t.problem)}</small></div>`);
-    if (isDone(t)) steps.push(`<div class="tl-s ok">${L3('Piegādāts', 'Доставлено', 'Delivered')}<small>${short(t.deliveredAt) || '&nbsp;'}</small></div>`);
-    else if (isCancelled(t)) steps.push(`<div class="tl-s bad">${L3('Atcelts', 'Отменено', 'Cancelled')}<small>${short(t.cancelled) || '&nbsp;'}</small></div>`);
-    else steps.push(`<div class="tl-s now">${L3('Gaida piegādi', 'Ждёт доставки', 'Awaiting delivery')}<small>${L3('līdz', 'до', 'by')} ${dueText(t)}</small></div>`);
-    return '<div class="tl">' + steps.join('') + '</div>';
-  }
   function historyHtml(t){
     let lines = String(t.history || '').split('\n').filter(Boolean);
     // Servera vēstures rindas paliek, kā ir (latviski); šeit pieliktās — lietotāja valodā
@@ -2593,9 +2331,9 @@ html[data-theme=dark] .drop.big .drop-empty{background:linear-gradient(135deg,#2
     dlgOpen(`<h3>${esc(title)}</h3>
       <textarea class="textarea share-text" id="shareTxt" readonly onclick="this.setSelectionRange(0, this.value.length)">${esc(text)}</textarea>
       <div class="share-opts">
-        <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
-        ${navigator.share ? `<button type="button" class="btn btn-primary" onclick="shareNative()">${L3('Dalīties citur…', 'Поделиться иначе…', 'Share elsewhere…')}</button>` : ''}
-        <button type="button" class="btn btn-ghost" onclick="copyShare()">${L3('Kopēt tekstu', 'Копировать текст', 'Copy text')}</button>
+        <a class="u-btn green" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a>
+        ${navigator.share ? `<button type="button" class="u-btn line" onclick="shareNative()">${L3('Dalīties citur…', 'Поделиться иначе…', 'Share elsewhere…')}</button>` : ''}
+        <button type="button" class="u-btn line" onclick="copyShare()">${L3('Kopēt tekstu', 'Копировать текст', 'Copy text')}</button>
       </div>
       <div class="dlg-actions"><button type="button" class="btn btn-ghost" onclick="dlgClose(false)">${L3('Aizvērt', 'Закрыть', 'Close')}</button></div>`);
   }
